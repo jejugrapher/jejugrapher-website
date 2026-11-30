@@ -583,7 +583,7 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
   async function loadBoard() {
     const list = $("boardList"); list.innerHTML = ""; list.append(el("div", "empty", "불러오는 중…"));
     let posts = [];
-    try { posts = (await call("board")).posts || []; }
+    try { posts = (await call("board")).posts || []; if (!adminPw) posts = posts.filter(p => !String(p["제목"] || "").startsWith("〔가족〕")); }
     catch (e) { list.innerHTML = ""; list.append(el("div", "empty", "목록을 불러오지 못했습니다.")); return; }
     list.innerHTML = "";
     if (!posts.length) { list.append(el("div", "empty", "아직 의뢰가 없습니다. '새 의뢰 쓰기'로 시작하세요.")); return; }

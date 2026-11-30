@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>우리 가족 영상</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#F7F2E9; --surface:#FCFAF4; --navy:#1F3A5F; --navy2:#13263E; --terra:#C97B5B; --ink:#2C2825;
+  --line:#E3DCCE; --muted:#6F675D; --ok:#3F6B4A; --err:#9A4A35;
+  --display:"Gowun Batang","AppleMyungjo",serif;
+  --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.75;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);font-weight:700;color:var(--navy);margin:0;letter-spacing:-.02em}
+.wrap{max-width:760px;margin:0 auto;padding:22px 18px 80px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+.top h1{font-size:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-size:18px;font-weight:600;padding:16px 26px;border:2px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer;border-radius:14px;min-height:58px}
+.btn:active{transform:translateY(1px)}
+.btn.terra{border-color:var(--terra);background:var(--terra)}
+.btn.ghost{background:transparent;color:var(--navy)}
+.btn.small{font-size:16px;padding:10px 16px;min-height:46px}
+.btn.wide{width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;margin:0 0 16px}
+label.f{display:block;font-weight:600;color:var(--navy);margin:18px 0 6px}
+.hint{font-size:15px;color:var(--muted);margin:2px 0 6px}
+input[type=text],input[type=password],input[type=tel],textarea{width:100%;font:inherit;font-size:18px;padding:14px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+textarea{min-height:150px;resize:vertical}
+input:focus,textarea:focus{outline:3px solid rgba(201,123,91,.35);border-color:var(--terra)}
+.choices{display:grid;gap:8px}
+.choices label{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;cursor:pointer}
+.choices input{width:22px;height:22px;accent-color:var(--terra)}
+.status-line{display:block;margin-top:12px;font-size:16px;color:var(--muted)}
+.status-line.err{color:var(--err);font-weight:600}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 12px;cursor:pointer;color:var(--ink)}
+.row .t{font-weight:600;font-size:18px}
+.row .d{display:block;font-size:14px;color:var(--muted);font-weight:400}
+.pill{flex:none;font-size:15px;font-weight:600;padding:6px 12px;border-radius:999px;background:#EDE6D8;color:var(--navy);white-space:nowrap}
+.pill.done{background:#DCEADF;color:var(--ok)}
+.pill.work{background:#F6E3D9;color:#9A4F31}
+.empty{color:var(--muted);text-align:center;padding:30px 10px}
+.steps{display:flex;gap:6px;margin:14px 0 4px;flex-wrap:wrap}
+.steps span{flex:1 1 0;min-width:70px;text-align:center;font-size:14px;padding:8px 4px;border-radius:10px;background:#EDE6D8;color:var(--muted)}
+.steps span.on{background:var(--navy);color:#fff;font-weight:600}
+.vid{position:relative;width:100%;height:0;padding-bottom:56.25%;border-radius:14px;overflow:hidden;background:#000;margin:10px 0 16px}
+.vid.v{padding-bottom:177.78%;max-width:340px;margin-left:auto;margin-right:auto}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.note{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:16.5px}
+.log{font-size:15px;color:var(--muted);border-top:1px solid var(--line);padding:8px 0}
+.log b{color:var(--ink);font-weight:500}
+.back{appearance:none;border:0;background:none;font:inherit;font-size:17px;color:var(--navy);cursor:pointer;padding:8px 0;margin-bottom:8px}
+.gate{max-width:420px;margin:12vh auto 0;text-align:center}
+.gate input{text-align:center;font-size:26px;letter-spacing:.3em}
+.up{font-size:15px;color:var(--muted);margin-top:8px}
+.bar{height:6px;background:#EDE6D8;border-radius:4px;overflow:hidden;margin:4px 0 8px}.bar i{display:block;height:100%;width:0;background:var(--terra)}
+</style>
+<!-- jg-visit -->
+<script>(function(){try{var EP='https://script.google.com/macros/s/AKfycbwYW8zN_7UyGnbeYpf3A5hSeSp4GVTc3N3Rj3c28WgnOiAZHVDuovvn4WvN5zHE6_WV/exec';var t=new Date(),day=t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate(),f='0';try{if(localStorage.getItem('jg-vday')!==day){f='1';localStorage.setItem('jg-vday',day);}}catch(e){}var h='';try{h=document.referrer?(new URL(document.referrer).hostname):'';}catch(e){}var u=EP+(EP.indexOf('?')<0?'?':'&')+'mode=hit&u='+f+'&p='+encodeURIComponent(location.pathname)+'&r='+encodeURIComponent(h);try{new Image().src=u;}catch(e){}}catch(e){}})();</script>
+<!-- /jg-visit -->
+</head>
+<body>
+
+<!-- 잠금 -->
+<div id="vGate" class="wrap">
+  <div class="gate card">
+    <h1 style="font-size:24px;margin-bottom:8px">우리 가족 영상</h1>
+    <p class="hint" style="margin-bottom:16px">비밀번호를 넣어 주세요.</p>
+    <input id="gPw" type="password" inputmode="numeric" autocomplete="current-password" aria-label="비밀번호">
+    <button class="btn wide" id="gBtn" style="margin-top:14px">들어가기</button>
+    <span class="status-line" id="gSt" role="status"></span>
+  </div>
+</div>
+
+<!-- 목록 -->
+<div id="vList" class="wrap" hidden>
+  <div class="top"><h1>우리 가족 영상</h1><button class="btn small ghost" id="btnReload">새로고침</button></div>
+  <button class="btn terra wide" id="btnNew" style="margin-bottom:22px">＋ 새 영상 만들기</button>
+  <h2 style="font-size:20px;margin:0 0 12px">내 영상</h2>
+  <div id="list"><div class="empty">불러오는 중…</div></div>
+</div>
+
+<!-- 새 영상 -->
+<div id="vNew" class="wrap" hidden>
+  <button class="back" data-back>← 목록으로</button>
+  <h1 style="font-size:24px">새 영상 만들기</h1>
+  <p class="hint">적어 주신 대로 바로 만들기 시작합니다. 다 되면 이 페이지에서 바로 보실 수 있습니다.</p>
+  <form id="form" class="card" novalidate>
+    <label class="f" for="nTitle">영상 제목</label>
+    <input id="nTitle" type="text" maxlength="80" placeholder="예: 손주 돌잔치, 고향 마을 이야기">
+    <label class="f" for="nTopic">무엇에 대한 영상인가요?</label>
+    <input id="nTopic" type="text" maxlength="120" placeholder="예: 우리 집 귤밭, 동창 모임, 할아버지 이야기">
+    <label class="f">어떤 영상인가요?</label>
+    <div class="choices" id="nType">
+      <label><input type="radio" name="t" value="가족·추억 기록" checked> 가족·추억 기록</label>
+      <label><input type="radio" name="t" value="행사·모임 기록"> 행사·모임 기록</label>
+      <label><input type="radio" name="t" value="장소 소개"> 장소 소개</label>
+      <label><input type="radio" name="t" value="인물·역사 이야기"> 인물·역사 이야기</label>
+      <label><input type="radio" name="t" value="기타"> 기타</label>
+    </div>
+    <label class="f">영상 모양</label>
+    <div class="choices" id="nForm">
+      <label><input type="radio" name="s" value="세로 짧은 영상(1분 안쪽)" checked> 휴대폰용 세로 짧은 영상 (1분 안쪽)</label>
+      <label><input type="radio" name="s" value="가로 영상(2~3분)"> 가로 영상 (2~3분)</label>
+      <label><input type="radio" name="s" value="가로+세로 둘 다"> 둘 다</label>
+    </div>
+    <label class="f">목소리 설명(나레이션)</label>
+    <div class="choices" id="nNarr">
+      <label><input type="radio" name="n" value="넣음" checked> 넣어 주세요</label>
+      <label><input type="radio" name="n" value="빼기"> 음악만</label>
+    </div>
+    <label class="f" for="nBody">하고 싶은 이야기</label>
+    <p class="hint">영상에 담고 싶은 내용, 꼭 들어갔으면 하는 말·이름·날짜를 편하게 적어 주세요.</p>
+    <textarea id="nBody" maxlength="1800"></textarea>
+    <label class="f" for="nFiles">사진·영상 올리기 (있으면)</label>
+    <p class="hint">휴대폰 사진을 여러 장 골라도 됩니다.</p>
+    <input id="nFiles" type="file" multiple accept="image/*,video/*">
+    <div id="nProg"></div>
+    <button class="btn terra wide" type="submit" id="nBtn" style="margin-top:20px">이대로 만들어 주세요</button>
+    <span class="status-line" id="nSt" role="status"></span>
+  </form>
+</div>
+
+<!-- 영상 보기 -->
+<div id="vPost" class="wrap" hidden>
+  <button class="back" data-back>← 목록으로</button>
+  <div id="post"></div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+  const API = "https://script.google.com/macros/s/AKfycbyOCuhtrvgt7BAz9dIvKQ26RgzEaOGScAamlxp-gm_vbhZ6prsEwFeuWIMfn8FJAMTQ/exec";
+  const H = "07f7a61b7777ad5fa4dc6ee0ae207e1ae4a9f84ccc7906ab422eab6f8e543356";
+  const TAG = "〔가족〕";   // 이 페이지에서 넣은 글 표시(공개 게시판 목록에서는 숨김)
+  const KEY = "fam_v1";
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; };
+  let PW = "";
+
+  async function sha(s) { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join(""); }
+  async function call(action, data) {
+    const res = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action, data: data || {} }) });
+    const j = await res.json();
+    if (!j.ok) { const e = new Error(j.message || j.error || "error"); e.code = j.error; throw e; }
+    return j;
+  }
+  const errText = (e) => e.code === "wrong_password" ? "비밀번호가 맞지 않습니다." : (e.message && e.code === "server" ? e.message : "연결하지 못했습니다. 잠시 뒤 다시 눌러 주세요.");
+  const fmt = (v) => {
+    const s = String(v || ""); if (!/^\d{4}-\d{2}-\d{2}T/.test(s)) return s;
+    const k = new Date(new Date(s).getTime() + 9 * 3600e3), p = (n) => String(n).padStart(2, "0");
+    return k.getUTCFullYear() + "-" + p(k.getUTCMonth() + 1) + "-" + p(k.getUTCDate()) + " " + p(k.getUTCHours()) + ":" + p(k.getUTCMinutes());
+  };
+  const ytScan = (s) => { const out = []; const re = /https?:\/\/(?:www\.|m\.)?(?:youtu\.be\/([\w-]{11})|youtube\.com\/(?:watch\?(?:[^\s"']*&)?v=([\w-]{11})|embed\/([\w-]{11})|shorts\/([\w-]{11})))/g; let m; while ((m = re.exec(String(s || "")))) { const id = m[1] || m[2] || m[3] || m[4]; if (id && !out.some(o => o.id === id)) out.push({ id, v: /\/shorts\//.test(m[0]) }); } return out; };
+  const ytStrip = (s) => String(s || "").replace(/https?:\/\/\S+/g, "").replace(/\n{3,}/g, "\n\n").trim();
+  const showTitle = (t) => String(t || "").replace(TAG, "").trim() || "(제목 없음)";
+
+  // 상태 → 쉬운 말
+  const STAGE = { "접수": 0, "제작요청": 0, "제작중": 1, "수정중": 1, "검수중": 2, "완료": 3, "보류": 1 };
+  const WORD = { "접수": "시작 대기", "제작요청": "시작 대기", "제작중": "만드는 중", "수정중": "고치는 중", "검수중": "마무리 중", "완료": "완성", "보류": "잠시 멈춤" };
+  const pill = (st) => { const p = el("span", "pill" + (st === "완료" ? " done" : (st === "제작중" || st === "수정중" || st === "검수중") ? " work" : ""), WORD[st] || st || "시작 대기"); return p; };
+
+  const views = ["vGate", "vList", "vNew", "vPost"];
+  const show = (v) => { views.forEach(x => $(x).hidden = x !== v); window.scrollTo(0, 0); };
+  document.querySelectorAll("[data-back]").forEach(b => b.addEventListener("click", () => { show("vList"); load(); }));
+
+  /* 잠금 */
+  async function enter(pw, remember) {
+    if (await sha(pw) !== H) return false;
+    PW = pw; if (remember) try { localStorage.setItem(KEY, pw); } catch (e) {}
+    show("vList"); load(); return true;
+  }
+  $("gBtn").addEventListener("click", async () => { const ok = await enter($("gPw").value.trim(), true); if (!ok) { const s = $("gSt"); s.className = "status-line err"; s.textContent = "비밀번호가 맞지 않습니다."; } });
+  $("gPw").addEventListener("keydown", e => { if (e.key === "Enter") $("gBtn").click(); });
+  (async () => { let s = ""; try { s = localStorage.getItem(KEY) || ""; } catch (e) {} if (!(s && await enter(s, false))) { show("vGate"); setTimeout(() => $("gPw").focus(), 50); } })();
+
+  /* 목록 */
+  let cache = {};
+  async function load() {
+    const list = $("list"); list.innerHTML = ""; list.append(el("div", "empty", "불러오는 중…"));
+    let posts = [];
+    try { posts = ((await call("board")).posts || []).filter(p => String(p["제목"] || "").startsWith(TAG)); }
+    catch (e) { list.innerHTML = ""; list.append(el("div", "empty", "목록을 불러오지 못했습니다. 새로고침을 눌러 주세요.")); return; }
+    list.innerHTML = "";
+    if (!posts.length) { list.append(el("div", "empty", "아직 만든 영상이 없습니다. 위의 「새 영상 만들기」를 눌러 주세요.")); return; }
+    for (const p of posts) {
+      const row = el("button", "row"); row.type = "button";
+      const left = el("span"); left.append(el("span", "t", showTitle(p["제목"]))); left.append(el("span", "d", fmt(p["접수일시"])));
+      row.append(left, pill(p["상태"]));
+      row.addEventListener("click", () => openPost(p.id));
+      list.append(row);
+    }
+  }
+  $("btnReload").addEventListener("click", load);
+
+  /* 보기 */
+  async function openPost(id) {
+    show("vPost"); const box = $("post"); box.innerHTML = ""; box.append(el("div", "empty", "여는 중…"));
+    try { const j = await call("open", { id, pw: PW }); cache[id] = j.post; render(j.post); }
+    catch (e) { box.innerHTML = ""; box.append(el("div", "empty", errText(e))); }
+  }
+  function render(p) {
+    const box = $("post"); box.innerHTML = "";
+    const st = p["상태"] || "접수";
+    const head = el("div", "card");
+    const h = el("h1", null, showTitle(p["제목"])); h.style.fontSize = "24px"; head.append(h);
+    head.append(el("div", "hint", "신청 " + fmt(p["접수일시"]) + (p["갱신일시"] ? " · 최근 " + fmt(p["갱신일시"]) : "")));
+    const steps = el("div", "steps"); ["신청", "만드는 중", "마무리", "완성"].forEach((w, i) => { const s = el("span", i <= (STAGE[st] ?? 0) ? "on" : "", w); steps.append(s); });
+    head.append(steps);
+    head.append(el("div", "hint", "지금: " + (WORD[st] || st)));
+    box.append(head);
+
+    const vids = ytScan((p["완성본링크"] || "") + "\n" + (p["제주그래퍼메모"] || ""));
+    if (vids.length) {
+      const c = el("div", "card"); c.append(el("h2", null, st === "완료" ? "완성된 영상" : "지금까지 만든 영상"));
+      vids.forEach(v => { const w = el("div", "vid" + (v.v ? " v" : "")); const f = document.createElement("iframe"); f.src = "https://www.youtube-nocookie.com/embed/" + v.id + "?rel=0&playsinline=1"; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.title = "영상"; w.append(f); c.append(w); });
+      box.append(c);
+    }
+    const memo = ytStrip(p["제주그래퍼메모"]);
+    if (memo) { const c = el("div", "card"); c.append(el("h2", null, "알림")); const n = el("div", "note", memo); n.style.marginTop = "10px"; c.append(n); box.append(c); }
+
+    // 수정 요청
+    if (vids.length || st === "완료" || st === "검수중") {
+      const c = el("div", "card"); c.append(el("h2", null, "고쳐 주세요"));
+      c.append(el("p", "hint", "바꾸고 싶은 곳을 적어 주시면 바로 고치기 시작합니다. (예: 2번째 사진 빼기, 음악 더 밝게, 이름 글자 틀림)"));
+      const ta = document.createElement("textarea"); ta.maxLength = 1800; c.append(ta);
+      const b = el("button", "btn wide", "이렇게 고쳐 주세요"); b.style.marginTop = "12px"; const s = el("span", "status-line"); s.setAttribute("role", "status");
+      b.addEventListener("click", async () => {
+        const text = ta.value.trim(); if (!text) { s.className = "status-line err"; s.textContent = "고칠 내용을 적어 주세요."; return; }
+        b.disabled = true; s.className = "status-line"; s.textContent = "보내는 중…";
+        try { await call("revise", { id: p.id, pw: PW, text }); s.textContent = "보냈습니다. 곧 고치기 시작합니다."; ta.value = ""; setTimeout(() => openPost(p.id), 900); }
+        catch (e) { s.className = "status-line err"; s.textContent = errText(e); b.disabled = false; }
+      });
+      c.append(b, s); box.append(c);
+    }
+    // 사진 더 올리기
+    { const c = el("div", "card"); c.append(el("h2", null, "사진·영상 더 보내기"));
+      const inp = document.createElement("input"); inp.type = "file"; inp.multiple = true; inp.accept = "image/*,video/*"; inp.style.marginTop = "10px";
+      const prog = el("div"); inp.addEventListener("change", async () => { const fs = [...inp.files]; if (!fs.length) return; inp.disabled = true; await uploadList(p.id, fs, prog); inp.disabled = false; inp.value = ""; });
+      c.append(inp, prog);
+      if ((p.uploads || []).length) c.append(el("div", "up", "보낸 자료 " + p.uploads.length + "개"));
+      box.append(c); }
+
+    // 진행 기록
+    const logs = (p.logs || []).slice().reverse();
+    if (logs.length) { const c = el("div", "card"); c.append(el("h2", null, "진행 기록")); logs.forEach(l => { const d = el("div", "log"); d.append(el("b", null, fmt(l["일시"]) + " ")); d.append(document.createTextNode(String(l["내용"] || "").replace(TAG, ""))); c.append(d); }); box.append(c); }
+  }
+
+  /* 올리기 */
+  function put(url, file, onP) {
+    return new Promise((resolve, reject) => {
+      const x = new XMLHttpRequest(); x.open("PUT", url, true);
+      x.upload.onprogress = (e) => { if (e.lengthComputable) onP(e.loaded / e.total); };
+      x.onload = () => { if (x.status === 200 || x.status === 201) { let r = null; try { r = JSON.parse(x.responseText); } catch (e) {} resolve(r || {}); } else reject(new Error("upload " + x.status)); };
+      x.onerror = () => reject(new Error("network"));
+      x.setRequestHeader("Content-Type", file.type || "application/octet-stream"); x.send(file);
+    });
+  }
+  async function uploadList(id, files, wrap) {
+    wrap.innerHTML = ""; let ok = 0;
+    for (const f of files) {
+      const line = el("div", "up", f.name + " · 준비 중…"), bar = el("div", "bar"), i = el("i"); bar.append(i); wrap.append(line, bar);
+      try {
+        const init = await call("uploadInit", { id, pw: PW, name: f.name, size: f.size, mimeType: f.type || "application/octet-stream", origin: location.origin });
+        const r = await put(init.uploadUrl, f, (q) => { i.style.width = Math.round(q * 100) + "%"; line.textContent = f.name + " · " + Math.round(q * 100) + "%"; });
+        if (r && r.id) { await call("uploadDone", { id, pw: PW, fileId: r.id }); ok++; line.textContent = f.name + " · 보냄"; } else line.textContent = f.name + " · 다시 보내 주세요";
+        i.style.width = "100%";
+      } catch (e) { line.textContent = f.name + " · 실패(다시 보내 주세요)"; }
+    }
+    return ok;
+  }
+
+  /* 새 영상 */
+  $("btnNew").addEventListener("click", () => { $("form").reset(); $("nSt").textContent = ""; $("nProg").innerHTML = ""; $("nBtn").disabled = false; show("vNew"); });
+  const radio = (n) => (document.querySelector('input[name="' + n + '"]:checked') || {}).value || "";
+  $("form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const st = $("nSt"); st.className = "status-line";
+    const title = $("nTitle").value.trim(), topic = $("nTopic").value.trim(), body = $("nBody").value.trim();
+    if (!title) { st.className = "status-line err"; st.textContent = "영상 제목을 적어 주세요."; $("nTitle").focus(); return; }
+    const files = [...$("nFiles").files];
+    const extra = (body ? body + "\n\n" : "") + "[영상 모양] " + radio("s") + "\n[나레이션] " + radio("n") + "\n[가족 전용] 공개 SNS 올리지 않음";
+    $("nBtn").disabled = true; st.textContent = "보내는 중…";
+    try {
+      const j = await call("submit", { title: TAG + " " + title, pw: PW, placeName: topic || title, region: "", placeType: radio("t"), extra, snsUpload: false, platforms: ["가족 전용"] });
+      if (files.length) { st.textContent = "사진·영상을 보내는 중…"; await uploadList(j.id, files, $("nProg")); }
+      await call("requestProduction", { id: j.id, pw: PW });
+      st.textContent = "신청됐습니다. 곧 만들기 시작합니다.";
+      setTimeout(() => openPost(j.id), 900);
+    } catch (e2) { st.className = "status-line err"; st.textContent = errText(e2); $("nBtn").disabled = false; }
+  });
+})();
+</script>
+<!-- jg-copyright-notice -->
+<div id="jg-copyright" role="contentinfo" style="all:initial;display:block;box-sizing:border-box;width:100%;background:#14110F;color:#CFC6B8;border-top:3px solid #C97B5B;padding:22px 16px 26px;font:400 13px/1.75 'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all;text-align:center">
+<div style="max-width:880px;margin:0 auto">
+<strong style="display:block;color:#F3D9A4;font-size:14px;font-weight:700;margin-bottom:6px;letter-spacing:.02em">⚠ 무단 복제 · 도용 금지 — 저작권 경고</strong>
+이 사이트의 모든 사진 · 영상 · 글 · 음악 · 디자인 · 프로그램은 <b style="color:#fff">제주그래퍼(JEJUGRAPHER)</b>와 원저작자에게 저작권이 있으며 「저작권법」의 보호를 받습니다.
+저작권자의 <b style="color:#fff">사전 서면 동의 없이</b> 복제 · 다운로드 후 재배포 · 전송 · 게시 · 편집 · 2차 가공 · 캡처 사용 · 상업적 이용 · AI 학습 데이터로 사용하는 행위를 <b style="color:#fff">엄격히 금지</b>합니다.
+사진과 영상 속 인물의 초상권도 함께 보호됩니다.
+무단 도용이 확인되면 사전 경고 없이 「저작권법」 제136조(5년 이하의 징역 또는 5천만 원 이하의 벌금)에 따른 <b style="color:#fff">형사 고소와 민사상 손해배상 청구</b>를 진행합니다.
+<span style="display:block;margin-top:8px;color:#9E9488;font-size:12px">이용 문의 · 허락 요청 — <a href="https://jejugrapher.com/inquiry.html" style="color:#F3D9A4;text-decoration:underline">jejugrapher.com/inquiry.html</a> · © JEJUGRAPHER. All rights reserved.</span>
+</div></div>
+<!-- /jg-copyright-notice -->
+</body>
+</html>
