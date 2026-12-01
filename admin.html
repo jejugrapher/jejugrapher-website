@@ -520,8 +520,10 @@ document.addEventListener('click', async e => {
   else if (role === 'see') { row.dataset.shown = row.dataset.shown === '1' ? '' : '1'; paintPw(); }
   else if (role === 'open') {
     const pw = pwOf(row); if (!pw) { say('먼저 비밀번호를 넣어 주세요.'); return; }
-    try { await navigator.clipboard.writeText(pw); } catch (e) {}   /* 자동 입력이 막혀도 붙여넣기 한 번이면 되게 */
-    window.open('/' + path + '#pw=' + encodeURIComponent(pw), '_blank', 'noopener');
+    const url = '/' + path + '#pw=' + encodeURIComponent(pw);
+    const w = window.open(url, '_blank', 'noopener');              /* 먼저 동기로 연다 — 모바일은 await 뒤 window.open 을 팝업으로 막는다 */
+    if (!w) { location.href = url; }                               /* 새 탭이 막히면 현재 탭에서 연다 */
+    try { navigator.clipboard.writeText(pw); } catch (e) {}        /* await 없이: 자동 입력이 막혀도 붙여넣기 한 번이면 되게 */
   }
 });
 
