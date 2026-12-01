@@ -407,10 +407,11 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
       <div class="sec-head"><div class="eyebrow">요금</div></div>
       <div class="price-wrap">
         <div class="price feature"><span class="name">기본 패키지</span><span class="desc">소개 웹페이지 + 영상 1분 분량<br>가로 롱폼 1분 한 편 <b>또는</b> 세로 숏폼 30초 두 편</span><span class="amt">50,000<small>원</small></span></div>
-        <div class="price"><span class="name">수정</span><span class="desc">한 번은 무료<br>그 뒤로는 한 번에</span><span class="amt">10,000<small>원</small></span></div>
+        <div class="price"><span class="name">수정</span><span class="desc">한 번은 무료<br>그 뒤로는 영상 1분당</span><span class="amt">10,000<small>원</small></span></div>
       </div>
       <div class="fine">
         <p><b>기본 5만 원에는 영상 1분 분량이 들어갑니다</b> — 가로 롱폼은 1분까지, 세로 숏폼은 30초 두 편까지. 영상이 1분을 넘으면 <b>1분당 5만 원</b>이 더해집니다. 예) 롱폼 2분 10만 원, 롱폼 1분 + 숏폼 2편 10만 원. 소개 웹페이지는 따로 받지 않고 함께 드립니다.</p>
+        <p><b>수정은 한 번 무료</b>이고, 그 뒤로는 <b>고치는 영상 길이 1분당 1만 원</b>입니다. 1분이 안 되는 부분은 1분으로 셉니다. 예) 1분 20초 영상 → 2만 원, 세로 30초 → 1만 원.</p>
         <p>지금은 시범 테스트 기간입니다. 낮은 비용으로 제작을 시험해 보는 때라, 작업이 어느 정도 쌓이면 가격을 다시 정해 올릴 예정입니다.</p>
         <p>의뢰가 접수되면 제주그래퍼가 확인해 안내드리고, 입금이 확인되면 제작을 시작합니다. 완성된 영상은 '내 의뢰' 게시판에서 열어 확인하고 받으실 수 있습니다.</p>
         <p>자료는 의뢰 한 건에 5GB까지 올리실 수 있습니다. 보내 주신 실사 자료를 바탕으로 AI가 자동 제작합니다. <b>현장 촬영·맞춤 제작·편집 의뢰는 <a href="https://jejugrapher.com">제주그래퍼</a>에서 따로 진행해 주세요.</b></p>
@@ -428,7 +429,7 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
       <!-- 목록 -->
       <div id="viewBoard">
         <div class="rev-entry">
-          <div><strong>받은 영상, 고칠 곳이 있나요?</strong><span class="sub">영상을 보다가 고칠 장면에서 버튼만 누르면 <b>시각이 저절로 적힙니다.</b> 첫 수정은 <b>무료</b>, 그다음부터 1회 10,000원.</span></div>
+          <div><strong>받은 영상, 고칠 곳이 있나요?</strong><span class="sub">영상을 보다가 고칠 장면에서 버튼만 누르면 <b>시각이 저절로 적힙니다.</b> 첫 수정은 <b>무료</b>, 그다음부터 영상 1분당 10,000원.</span></div>
           <button class="btn terra big" type="button" id="btnRevStart">수정 요청하기</button>
         </div>
         <div class="board-top">
@@ -794,7 +795,7 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
     const hasVid = !!(finLink || mains.length || extra.length);
     if (!isAdmin && cur && typeof cur.pw === "string" && (hasVid || !["접수", "제작요청", "제작중"].includes(post["상태"] || "접수"))) {
       const rc = el("div", "rev-cta");
-      rc.append(el("span", null, "고칠 곳이 있으면 영상을 보면서 장면마다 바로 적어 보내세요. 첫 수정 무료 · 그다음 1회 10,000원"));
+      rc.append(el("span", null, "고칠 곳이 있으면 영상을 보면서 장면마다 바로 적어 보내세요. 첫 수정 무료 · 그다음 영상 1분당 10,000원"));
       const rb = el("button", "btn terra", "이 영상 수정 요청하기"); rb.type = "button";
       rb.addEventListener("click", () => renderRevise(post));
       rc.append(rb); block1.append(rc);
@@ -877,7 +878,26 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
        1) 0:12 · 가로 영상 · 글자·자막 — 상호 철자를 고쳐 주세요
        2) 전체 · 소리·음악 — 음악을 조금 작게
      revParse 가 다시 풀어 의뢰자·관리자 화면에 시각·항목별로 보인다. */
-  const REV_PRICE_TXT = "10,000원";
+  const REV_PER_MIN = 10000; // 두 번째 수정부터: 고치는 영상 길이 1분당(1분 단위 올림)
+  const REV_RULE = "고치는 영상 길이 1분당 10,000원(1분이 안 되는 부분은 1분으로)";
+  const durs = {}; // 영상id → 길이(초), 플레이어가 알려 주면 채운다
+  const revMin = (sec) => Math.max(1, Math.ceil(sec / 60));
+  // 이번 수정 예상 금액: 항목이 걸린 영상(‘전체’ 항목이 있으면 모든 영상)의 길이로 계산
+  function revEstimate() {
+    if (!rv) return null;
+    const all = rv.items.some(it => it.t == null || !it.v);
+    const used = rv.vids.filter(v => all || rv.items.some(it => it.v === v.label));
+    const list = used.length ? used : [rv.vids[rv.sel]].filter(Boolean);
+    let amt = 0, unknown = 0; const parts = [];
+    list.forEach(v => { const d = durs[v.id]; if (d) { const m = revMin(d); amt += m * REV_PER_MIN; parts.push(v.label + " " + tfmt(d) + " → " + m + "분"); } else unknown++; });
+    return { amt, unknown, parts };
+  }
+  function updateRevPrice() {
+    if (!rv || !rv.priceBox || rv.nth === 1) return;
+    const e = revEstimate(); if (!e) return;
+    rv.priceBox.innerHTML = "이번은 <b>" + rv.nth + "번째 수정 요청</b>입니다. 첫 수정은 무료였고, 그다음부터 <b>" + REV_RULE + "</b>이며 입금 확인 후 반영합니다."
+      + (e.parts.length ? "<br>예상 금액 · <b>" + won(e.amt) + "</b>" + (e.unknown ? " + 길이 확인 중인 영상" : "") + " <span style=\"color:var(--muted)\">(" + e.parts.join(", ") + ")</span>" : "");
+  }
   const REV_CATS = ["글자·자막", "사진·장면 바꾸기", "빼 주세요", "소리·음악", "순서·길이", "기타"];
   const REV_FLOW = ["접수", "제작중", "검수중", "수정중", "완료"];
   const REV_MAX = 1850; // 백엔드가 2000자에서 자른다(앞머리 포함)
@@ -1046,7 +1066,9 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
     const ok = await loadYT();
     if (!ok || !rv || rv.box !== box || !box.contains(f)) return;
     const noCap = (p) => { try { p.unloadModule("captions"); } catch (e) {} try { p.unloadModule("cc"); } catch (e) {} };
-    try { rv.yt = new YT.Player(f, { events: { onReady: e => noCap(e.target), onApiChange: e => noCap(e.target) } }); } catch (e) { rv.yt = null; }
+    const vid = v.id;
+    const takeDur = (p) => { try { const d = p.getDuration(); if (d > 0 && durs[vid] !== d) { durs[vid] = d; updateRevPrice(); } } catch (x) {} };
+    try { rv.yt = new YT.Player(f, { events: { onReady: e => { noCap(e.target); takeDur(e.target); }, onApiChange: e => noCap(e.target), onStateChange: e => takeDur(e.target) } }); } catch (e) { rv.yt = null; }
   }
   const nowTime = () => { try { const t = rv.yt && rv.yt.getCurrentTime ? rv.yt.getCurrentTime() : null; return typeof t === "number" && !isNaN(t) ? t : null; } catch (e) { return null; } };
   function seekTo(label, t) {
@@ -1086,8 +1108,9 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
     rv = { post, vids, sel: 0, items: loadDraft(post.id), yt: null, isPublic };
     const price = el("div", "rv-price");
     price.innerHTML = nth === 1
-      ? "이번이 <b>첫 번째 수정 요청</b>이라 <b>무료</b>입니다. (그다음부터는 1회 " + REV_PRICE_TXT + ")"
-      : "이번은 <b>" + nth + "번째 수정 요청</b>입니다. 첫 수정은 무료였고, 그다음부터 <b>1회 " + REV_PRICE_TXT + "</b>이며 입금 확인 후 반영합니다.";
+      ? "이번이 <b>첫 번째 수정 요청</b>이라 <b>무료</b>입니다. (그다음부터는 " + REV_RULE + ")"
+      : "이번은 <b>" + nth + "번째 수정 요청</b>입니다. 첫 수정은 무료였고, 그다음부터 <b>" + REV_RULE + "</b>이며 입금 확인 후 반영합니다.";
+    rv.priceBox = price; rv.nth = nth;
     c.append(price);
 
     if (vids.length) {
@@ -1154,7 +1177,7 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
       const it = { t: st.t, v: st.v, c: st.c, x };
       if (item.idx != null) rv.items[item.idx] = it; else rv.items.push(it);
       rv.items.sort((a, b) => (a.t == null) - (b.t == null) || String(a.v).localeCompare(String(b.v)) || (a.t || 0) - (b.t || 0));
-      saveDraft(); ed.hidden = true; ed.innerHTML = ""; renderItems();
+      saveDraft(); ed.hidden = true; ed.innerHTML = ""; renderItems(); updateRevPrice();
       rv.list.scrollIntoView({ behavior: "smooth", block: "start" });
     });
     cancel.addEventListener("click", () => { ed.hidden = true; ed.innerHTML = ""; });
@@ -1177,7 +1200,7 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
       body.append(el("div", "tx", it.x));
       const acts = el("div", "acts");
       const e = el("button", "linkbtn", "고치기"); e.type = "button"; e.addEventListener("click", () => openEditor(Object.assign({}, it, { idx: i })));
-      const d = el("button", "linkbtn", "지우기"); d.type = "button"; d.addEventListener("click", () => { if (!confirm("이 항목을 지울까요?")) return; rv.items.splice(i, 1); saveDraft(); renderItems(); });
+      const d = el("button", "linkbtn", "지우기"); d.type = "button"; d.addEventListener("click", () => { if (!confirm("이 항목을 지울까요?")) return; rv.items.splice(i, 1); saveDraft(); renderItems(); updateRevPrice(); });
       acts.append(e, d); r.append(tb, body, acts); box.append(r);
     });
     L.append(box);
@@ -1207,24 +1230,26 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
       return;
     }
     const nth = (Number(post["수정요청"]) || 0) + 1;
-    if (!confirm(n + "건의 수정 요청을 보냅니다.\n" + (nth === 1 ? "이번 수정은 무료입니다." : "이번 수정은 " + REV_PRICE_TXT + "입니다(입금 확인 후 반영).") + "\n보낼까요?")) return;
+    const est = revEstimate();
+    const feeTxt = nth === 1 ? "이번 수정은 무료입니다." : "이번 수정은 " + REV_RULE + "입니다" + (est && est.parts.length ? " — 예상 " + won(est.amt) + (est.unknown ? " + 길이 확인 중인 영상" : "") : "") + "(입금 확인 후 반영).";
+    if (!confirm(n + "건의 수정 요청을 보냅니다.\n" + feeTxt + "\n보낼까요?")) return;
     rv.send.disabled = true; rv.sendSt.classList.remove("err"); rv.sendSt.textContent = "보내는 중…";
     try {
       const j = await call("revise", { id: cur.id, pw: cur.pw, text });
       clearDraft(post.id);
       const sent = rv.items.slice(), vids = rv.vids;
       let fresh = post; try { fresh = (await call("open", { id: cur.id, pw: cur.pw })).post; } catch (e) {}
-      renderRevDone(fresh, j.count || nth, sent, vids);
+      renderRevDone(fresh, j.count || nth, sent, vids, est);
     } catch (e) { rv.sendSt.classList.add("err"); rv.sendSt.textContent = errText(e); rv.send.disabled = false; }
   }
-  function renderRevDone(post, count, sent, vids) {
+  function renderRevDone(post, count, sent, vids, est) {
     killPlayer();
     const c = $("viewRevise"); c.innerHTML = "";
     const head = el("div", "panel-head"); head.append(el("h3", null, "수정 요청 · " + (post["제목"] || ""))); c.append(head, steps3(3));
     const d = el("div", "rv-done");
     d.append(el("h3", null, "✓ 수정 요청이 접수되었습니다"));
     d.append(el("p", null, count + "번째 수정 요청 · " + sent.length + "건을 받았습니다. 제주그래퍼가 확인하고 고친 영상을 이 게시물에 다시 올려 드립니다."));
-    if (count > 1) d.append(el("p", null, "이번 수정은 " + REV_PRICE_TXT + "입니다. 입금이 확인되면 반영합니다."));
+    if (count > 1) d.append(el("p", null, "이번 수정은 " + REV_RULE + "입니다" + (est && est.parts.length ? " — 예상 " + won(est.amt) + (est.unknown ? " + 길이 확인 중인 영상" : "") : "") + ". 입금이 확인되면 반영합니다."));
     d.append(el("div", "hint", "지금 진행 상태"), flowBar(post["상태"]));
     d.append(el("p", "hint", "같은 제목·비밀번호로 이 게시물을 열면 언제든 진행 상태와 고친 영상을 볼 수 있어요."));
     const b1 = el("button", "btn", "내 게시물 보기"); b1.type = "button"; b1.addEventListener("click", () => renderPost(post, false));
@@ -1472,7 +1497,7 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
     const memo = document.createElement("textarea"); memo.value = post["제주그래퍼메모"] || ""; memo.placeholder = "의뢰자에게 보일 메모";
     const row = (label, node) => { const r = el("div", "admin-row"); r.append(el("span", "label", label), node); return r; };
     box.append(row("상태", sel), row("결제", paySel), row("완성본 링크", deliver), row("메모", memo));
-    if (post["상태"] === "수정중") box.append(el("div", "hint", "수정 요청을 반영해 고친 영상을 올렸으면 상태를 '검수중'으로 바꾸고, 메모에 무엇을 고쳤는지 적어 주세요. 두 번째 수정부터는 결제(10,000원)를 확인하세요."));
+    if (post["상태"] === "수정중") box.append(el("div", "hint", "수정 요청을 반영해 고친 영상을 올렸으면 상태를 '검수중'으로 바꾸고, 메모에 무엇을 고쳤는지 적어 주세요. 두 번째 수정부터는 결제(고친 영상 길이 1분당 10,000원, 1분 단위 올림)를 확인하세요."));
     const save = el("button", "btn small", "저장"); save.type = "button";
     const rst = el("span", "status-line");
     save.addEventListener("click", async () => {
