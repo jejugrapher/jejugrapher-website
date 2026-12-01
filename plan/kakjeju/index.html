@@ -186,7 +186,14 @@ footer b { color:var(--ink); }
   }catch(e){}
   /* 주소 뒤에 #pw=… 가 붙어 들어와도 열지 않는다.
      다만 주소창·방문기록에 비밀번호가 남지 않도록 그 조각만 지운다. */
-  try{ if(/[#&]pw=/.test(location.hash||"")) history.replaceState(null,"",location.pathname+location.search); }catch(e){}
+  try{
+    var hm=(location.hash||"").match(/[#&]pw=([^&]*)/);
+    if(hm){
+      history.replaceState(null,"",location.pathname+location.search);
+      var pw0=decodeURIComponent(hm[1]||"");
+      if(pw0){ document.getElementById("lkm").textContent="여는 중…"; open_(pw0).catch(function(){document.getElementById("lkm").textContent="";}); }
+    }
+  }catch(e){}
 })();
 </script>
 <!-- /jg-page-gate --><footer>

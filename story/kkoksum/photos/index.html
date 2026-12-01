@@ -73,6 +73,15 @@ footer a{color:var(--terra)}
     try{ await open_(document.getElementById("pw").value.trim()) }
     catch(err){ m.textContent="비밀번호가 맞지 않습니다."; }
   });
+  /* 주소 뒤에 #pw=… 로 들어오면 바로 열고, 주소창에서 그 조각을 즉시 지운다(관리자 「바로 열기」용, 2026-12-01). */
+  try{
+    var hm=(location.hash||"").match(/[#&]pw=([^&]*)/);
+    if(hm){
+      history.replaceState(null,"",location.pathname+location.search);
+      var pw0=decodeURIComponent(hm[1]||"");
+      if(pw0){ try{document.getElementById("msg").textContent="여는 중…";}catch(e){} open_(pw0).catch(function(){try{document.getElementById("msg").textContent="";}catch(e){}}); }
+    }
+  }catch(e){}
 })();
 </script>
 
