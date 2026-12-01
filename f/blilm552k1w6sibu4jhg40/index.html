@@ -189,11 +189,7 @@ input:focus,textarea:focus{outline:3px solid rgba(201,123,91,.35);border-color:v
   async function load() {
     const list = $("list"); list.innerHTML = ""; list.append(el("div", "empty", "불러오는 중…"));
     let posts = [];
-    try {
-      // 공개 게시판(board)에는 가족 글이 보이지 않게 바뀐다 → 가족 비밀번호로 가족 글만 받는 famBoard 를 먼저 쓴다
-      let src; try { src = (await call("famBoard", { pw: PW })).posts; } catch (e) { if (e.code !== "unknown_action") throw e; src = (await call("board")).posts; }
-      posts = (src || []).filter(p => String(p["제목"] || "").startsWith(TAG));
-    }
+    try { posts = ((await call("board")).posts || []).filter(p => String(p["제목"] || "").startsWith(TAG)); }
     catch (e) { list.innerHTML = ""; list.append(el("div", "empty", "목록을 불러오지 못했습니다. 새로고침을 눌러 주세요.")); return; }
     list.innerHTML = "";
     if (!posts.length) { list.append(el("div", "empty", "아직 만든 영상이 없습니다. 위의 「새 영상 만들기」를 눌러 주세요.")); return; }
@@ -213,6 +209,18 @@ input:focus,textarea:focus{outline:3px solid rgba(201,123,91,.35);border-color:v
     try { const j = await call("open", { id, pw: PW }); cache[id] = j.post; render(j.post); }
     catch (e) { box.innerHTML = ""; box.append(el("div", "empty", errText(e))); }
   }
+  /* 영상 재생 시각(이 페이지 전용 — 다른 사이트 도구에 기대지 않는다) */
+  const vt = new WeakMap();
+  window.addEventListener("message", (e) => {
+    if (!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin)) return;
+    let d; try { d = typeof e.data === "string" ? JSON.parse(e.data) : e.data; } catch (x) { return; }
+    if (!d || !d.info || typeof d.info.currentTime !== "number") return;
+    for (const f of document.getElementsByTagName("iframe")) if (f.contentWindow === e.source) { vt.set(f, d.info.currentTime); break; }
+  });
+  const vHello = (f) => { const h = () => { try { f.contentWindow.postMessage(JSON.stringify({ event: "listening", id: "fam" }), "*"); } catch (e) {} }; f.addEventListener("load", () => { h(); setTimeout(h, 1500); }); setTimeout(h, 2500); };
+  const vTime = (f) => { const t = vt.get(f); return typeof t === "number" ? Math.floor(t) : null; };
+  const vPause = (f) => { try { f.contentWindow.postMessage(JSON.stringify({ event: "command", func: "pauseVideo", args: [] }), "*"); } catch (e) {} };
+
   /* 장면별 고칠 곳(2026-12-01) */
   let fixes = [], fixBox = null;
   function drawFix() {
@@ -247,10 +255,10 @@ input:focus,textarea:focus{outline:3px solid rgba(201,123,91,.35);border-color:v
       const nth = { 가로: 0, 세로: 0 };
       vids.forEach(v => { const k = v.v ? "세로" : "가로"; nth[k]++; v.label = k + " 영상" + (cnt[k] > 1 ? " " + nth[k] : "");
         const w = el("div", "vid" + (v.v ? " v" : "")); const f = document.createElement("iframe"); f.src = "https://www.youtube-nocookie.com/embed/" + v.id + "?rel=0&playsinline=1&enablejsapi=1"; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.title = "영상"; w.append(f); c.append(w);
-        if (window.sjKit) window.sjKit.ensureApi(f);
+        vHello(f);
         if (vids.length || st === "완료" || st === "검수중") {
           const nb = el("button", "btn terra wide fix-now", "⏸ 지금 이 장면 고치기"); nb.type = "button";
-          nb.addEventListener("click", () => { const t = window.sjKit ? window.sjKit.time(f) : null; if (window.sjKit) window.sjKit.pause(f); addFix(t, v.label); });
+          nb.addEventListener("click", () => { const t = vTime(f); vPause(f); addFix(t, v.label); });
           c.append(nb);
         } });
       c.append(el("p", "hint", "영상을 보다가 고칠 장면에서 「지금 이 장면 고치기」를 누르면 그 시각이 아래 「고쳐 주세요」에 적힙니다."));
@@ -352,6 +360,5 @@ input:focus,textarea:focus{outline:3px solid rgba(201,123,91,.35);border-color:v
 </div></div>
 <!-- /jg-copyright-notice -->
 <script src="/yt-nocaptions.js" defer></script><!-- jg-nocap -->
-<script src="/sj-kit.js" defer></script>
 </body>
 </html>
