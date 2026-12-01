@@ -225,6 +225,83 @@ dl.kv dt{color:var(--muted)}dl.kv dd{margin:0;white-space:pre-wrap}
 .pwgate .row{display:flex;gap:10px}
 .adminbadge{font-size:12px;color:#fff;background:var(--terra);padding:3px 10px}
 
+/* ---- 수정 요청 (2026-12-01) ---- */
+.head-rev{font-size:13.5px;padding:10px 18px;background:transparent;color:var(--terra);border-color:var(--terra)}
+.head-rev:hover{background:var(--terra);color:#fff}
+.head-cta,.head-rev{white-space:nowrap}
+@media(max-width:860px){.nav-wrap{gap:8px}}
+@media(max-width:480px){header .in{padding:0 16px;gap:10px}.brand{white-space:nowrap}.brand small{display:none}.head-cta,.head-rev{padding:8px 13px;font-size:13px}}
+.rev-entry{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:#fff;border:2px solid var(--terra);border-radius:20px;padding:22px 24px;margin:0 0 30px}
+.rev-entry strong{display:block;font-family:var(--display);font-weight:400;font-size:22px;color:var(--navy);line-height:1.4}
+.rev-entry .sub{display:block;font-size:15px;color:var(--ink);margin-top:6px}
+.rev-entry .sub b{color:var(--terra)}
+.btn.big{padding:17px 34px;font-size:17px;font-weight:600}
+@media(max-width:560px){.rev-entry{padding:18px}.rev-entry .btn.big{width:100%;justify-content:center}}
+.rv{font-size:16.5px}
+.rv-edit,.rv-listbox,.rv-pwrap,.rv-sms{scroll-margin-top:92px}
+.rv .steps3{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px;font-size:13.5px;color:var(--muted)}
+.rv .steps3 span{padding:6px 12px;border-radius:999px;background:var(--soft)}
+.rv .steps3 span.on{background:var(--navy);color:#fff}
+.rv .lead2{font-size:16px;margin:0 0 14px}
+.rv-find input[type=search]{width:100%;font:inherit;font-size:17px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#fff;margin-top:6px}
+.rv-list{display:grid;gap:10px;margin-top:14px}
+.rv-pick{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;font:inherit;font-size:17px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;cursor:pointer;min-height:62px}
+.rv-pick:hover,.rv-pick:focus{border-color:var(--navy)}
+.rv-pick small{display:block;font-size:13px;color:var(--muted)}
+.rv-pick .go{color:var(--terra);font-weight:600;white-space:nowrap;font-size:15px}
+.rv-price{background:#FFF7F1;border:1px solid #EBC9B6;border-radius:14px;padding:14px 16px;font-size:15.5px;margin:0 0 18px}
+.rv-price b{color:var(--terra)}
+.rv-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.rv-tab{font:inherit;font-size:16px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer;min-height:46px}
+.rv-tab.on{border-color:var(--navy);background:var(--navy);color:#fff}
+.rv-player{position:relative;width:100%;height:0;border-radius:14px;overflow:hidden;background:#000}
+.rv-player.wide{padding-bottom:56.25%}
+.rv-player.tall{padding-bottom:177.78%}
+.rv-pwrap.tall{max-width:320px;margin:0 auto}
+.rv-player iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+.rv-now{width:100%;justify-content:center;margin-top:14px;font-size:18px;padding:18px 20px;min-height:62px}
+.rv-alt{display:block;margin:14px auto 0;font-size:15px}
+.rv-edit{background:#fff;border:2px solid var(--navy);border-radius:16px;padding:18px;margin-top:16px;display:grid;gap:14px}
+.rv-time{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rv-time .tm{font-size:26px;font-weight:600;color:var(--navy);font-variant-numeric:tabular-nums;min-width:72px}
+.rv-time .vl{font-size:14px;color:var(--muted);flex:1 1 120px}
+.rv-sbtn{font:inherit;font-size:15px;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--navy);cursor:pointer;min-height:44px}
+.rv-cats{display:flex;flex-wrap:wrap;gap:8px}
+.rv-cat{font:inherit;font-size:15.5px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;min-height:44px}
+.rv-cat.on{border-color:var(--terra);background:var(--terra);color:#fff}
+.rv textarea{width:100%;min-height:100px;font:inherit;font-size:17px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;resize:vertical}
+.rv-listbox{margin-top:26px}
+.rv-listbox h4{margin:0 0 10px;font-size:15px;color:var(--navy);font-weight:600}
+.rv-items{display:grid;gap:10px}
+.rv-item{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.rv-item .t{font:inherit;font-size:17px;font-weight:600;color:var(--navy);background:var(--soft);border:0;border-radius:10px;padding:8px 12px;cursor:pointer;font-variant-numeric:tabular-nums;min-height:44px}
+.rv-item .tx{font-size:16px;white-space:pre-wrap}
+.rv-item .tg{font-size:13px;color:var(--muted)}
+.rv-item .acts{grid-column:1/-1;display:flex;gap:18px;justify-content:flex-end}
+.rv-item .acts .linkbtn{font-size:15px;padding:6px 2px}
+.rv-send{width:100%;justify-content:center;font-size:18px;padding:19px 20px;min-height:62px;margin-top:18px}
+.rv-done{background:#F1F6F0;border:1px solid #BFD3C2;border-radius:16px;padding:22px}
+.rv-done h3{color:var(--ok);font-size:24px;margin-bottom:6px}
+.rv-done p{margin:6px 0}
+.rv-flow{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 16px;font-size:13.5px}
+.rv-flow span{padding:6px 11px;border-radius:999px;background:var(--soft);color:var(--muted)}
+.rv-flow span.on{background:var(--terra);color:#fff}
+.rv-flow span.past{background:#E3EADF;color:var(--ok)}
+.rv-sms{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px;display:grid;gap:12px}
+.rvh{display:grid;gap:12px}
+.rvh-round{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.rvh-round.new{border:2px solid var(--terra)}
+.rvh-head{font-size:13.5px;color:var(--muted);margin-bottom:6px}
+.rvh-head b{color:var(--terra)}
+.rvh-row{display:grid;grid-template-columns:82px 1fr;gap:10px;padding:8px 0;border-top:1px dashed var(--line);font-size:15px}
+.rvh-head+.rvh-row{border-top:0}
+.rvh-row .tm{font-weight:600;color:var(--navy);font-variant-numeric:tabular-nums}
+.rvh-row .tg{display:block;font-size:12.5px;color:var(--muted)}
+.rev-cta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#FFF7F1;border:1px solid #EBC9B6;border-radius:16px;padding:16px 18px;margin-top:16px}
+.rev-cta span{font-size:15px;flex:1 1 220px}
+@media(max-width:560px){.rev-cta .btn{width:100%;justify-content:center}}
+.post-row .rvb{display:inline-block;font-size:12px;color:#fff;background:var(--terra);border-radius:999px;padding:1px 9px;margin-left:8px;white-space:nowrap;vertical-align:middle}
+
 footer{padding:56px 0;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line)}
 footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
@@ -244,6 +321,7 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
         <a href="#price">요금</a>
         <a href="#order">의뢰</a>
       </nav>
+      <a class="btn head-rev" href="#revise" id="ctaRevTop">수정 요청</a>
       <a class="btn head-cta" href="#order" id="ctaTop">영상 의뢰하기</a>
     </div>
   </div>
@@ -257,7 +335,7 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
         <div class="eyebrow">실사 자료 기반 · AI 자동 영상 제작</div>
         <h1>남기고 싶은 순간을<br>영상으로 만들어 드려요.</h1>
         <p class="lead">무엇이든 맡기시면 <b>소개 웹페이지</b>와 <b>영상</b>을 함께 만들어 드립니다 — 장소·매장 홍보뿐 아니라 행사·모임 기록, 인물·역사 이야기, 자료·발표 해설까지. 영상은 <b>가로 롱폼 한 편</b>이나 <b>세로 숏폼 두 편</b> 중에서 고르세요. 보내 주신 <b>실사 사진·영상·자료</b>로 제작하고, 온라인으로 진행하니 어디에 계시든 괜찮습니다. <b>현장에 찾아가 촬영하거나 손으로 편집을 대행하는 서비스는 아니에요</b> — 현장 촬영·맞춤 제작 의뢰는 <a href="https://jejugrapher.com">제주그래퍼</a>에서 따로 진행해 주세요. 자세히 주시면 좋지만, <b>무엇에 대한 영상인지만 정확히 알려 주셔도</b> 만들 수 있습니다.</p>
-        <div class="cta"><a class="btn" href="#order" id="ctaHero">영상 의뢰하기</a><a class="btn ghost" href="#how">만드는 법</a></div>
+        <div class="cta"><a class="btn" href="#order" id="ctaHero">영상 의뢰하기</a><a class="btn ghost" href="#revise" id="ctaRevHero">받은 영상 수정 요청</a></div>
         <div class="trust">
           <span><b>제주그래퍼</b>가 운영</span><span class="dot"></span>
           <span>완성본은 <b>내 게시판</b>에서</span><span class="dot"></span>
@@ -339,10 +417,14 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
   <!-- 게시판 / 의뢰 -->
   <section class="band board-band" id="order">
     <div class="in board-wrap">
-      <div class="sec-head" style="margin-bottom:28px"><div class="eyebrow">의뢰 · 내 의뢰</div><h2>의뢰하고, 내 게시물에서 받으세요.</h2><p>의뢰할 때 <b>제목과 비밀번호</b>를 직접 정합니다. 나중에 게시판에서 내 제목을 눌러 비밀번호로 열어 진행을 보고, 완성 영상을 받고, 수정도 요청합니다. <b>비밀번호를 정하지 않으면</b> 공개 게시물이 되어 누구나 열어볼 수 있습니다.</p></div>
+      <div class="sec-head" style="margin-bottom:28px"><div class="eyebrow">수정 요청 · 의뢰 · 내 의뢰</div><h2>받은 영상 고치기도, 새 의뢰도 여기서.</h2><p>의뢰할 때 <b>제목과 비밀번호</b>를 직접 정합니다. 나중에 게시판에서 내 제목을 눌러 비밀번호로 열어 진행을 보고, 완성 영상을 받고, 수정도 요청합니다. <b>비밀번호를 정하지 않으면</b> 공개 게시물이 되어 누구나 열어볼 수 있습니다.</p></div>
 
       <!-- 목록 -->
       <div id="viewBoard">
+        <div class="rev-entry">
+          <div><strong>받은 영상, 고칠 곳이 있나요?</strong><span class="sub">영상을 보다가 고칠 장면에서 버튼만 누르면 <b>시각이 저절로 적힙니다.</b> 첫 수정은 <b>무료</b>, 그다음부터 1회 10,000원.</span></div>
+          <button class="btn terra big" type="button" id="btnRevStart">수정 요청하기</button>
+        </div>
         <div class="board-top">
           <button class="btn" type="button" id="btnNew">새 의뢰 쓰기</button>
           <div class="right">
@@ -487,6 +569,20 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
         </div>
       </div>
 
+      <!-- 수정 요청 ① 내 의뢰 찾기 -->
+      <div id="viewRevFind" class="panel rv" hidden>
+        <div class="panel-head"><h3>수정 요청하기</h3><button class="linkbtn" type="button" data-back>← 목록으로</button></div>
+        <div class="steps3"><span class="on">① 내 의뢰 찾기</span><span>② 영상 보며 고칠 곳 적기</span><span>③ 보내기</span></div>
+        <div class="rv-find">
+          <label class="label" for="rvq">의뢰할 때 정한 제목을 찾아 눌러 주세요</label>
+          <input type="search" id="rvq" placeholder="제목 일부를 적으면 찾기 쉬워요" autocomplete="off">
+          <div class="rv-list" id="rvList"></div>
+        </div>
+      </div>
+
+      <!-- 수정 요청 ②③ 영상 보며 적기 · 보내기 -->
+      <div id="viewRevise" class="panel rv" hidden></div>
+
       <!-- 게시물 보기 -->
       <div id="viewPost" class="panel" hidden></div>
     </div>
@@ -571,8 +667,9 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
     : (e.message || "연결하지 못했습니다. 잠시 후 다시 시도해 주세요.");
 
   /* ---- 화면 전환 ---- */
-  const views = ["viewBoard", "viewNew", "viewGate", "viewPost"];
-  function show(which) { views.forEach(v => $(v).hidden = (v !== which)); }
+  const views = ["viewBoard", "viewNew", "viewGate", "viewPost", "viewRevFind", "viewRevise"];
+  function show(which) { if (which !== "viewRevise") killPlayer(); views.forEach(v => $(v).hidden = (v !== which)); }
+  const toOrder = () => { const v = views.map($).find(n => !n.hidden); const y = v ? v.getBoundingClientRect().top + window.scrollY - 86 : $("order").offsetTop - 60; window.scrollTo({ top: y, behavior: "smooth" }); };
   document.querySelectorAll("[data-back]").forEach(b => b.addEventListener("click", () => { show("viewBoard"); loadBoard(); }));
   $("ctaTop").addEventListener("click", goNew);
   $("ctaHero").addEventListener("click", goNew);
@@ -585,11 +682,15 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
     let posts = [];
     try { posts = (await call("board")).posts || []; if (!adminPw) posts = posts.filter(p => !String(p["제목"] || "").startsWith("〔가족〕")); }
     catch (e) { list.innerHTML = ""; list.append(el("div", "empty", "목록을 불러오지 못했습니다.")); return; }
+    if (adminPw && !window.__adminCache) { try { await loadAdmin(); } catch (e) {} }
     list.innerHTML = "";
     if (!posts.length) { list.append(el("div", "empty", "아직 의뢰가 없습니다. '새 의뢰 쓰기'로 시작하세요.")); return; }
     for (const p of posts) {
       const row = el("button", "post-row"); row.type = "button";
-      row.append(el("span", "t", p["제목"] || "(제목 없음)"));
+      const tt = el("span", "t", p["제목"] || "(제목 없음)");
+      const full = adminPw && window.__adminCache ? window.__adminCache[p.id] : null;
+      if (full && Number(full["수정요청"]) > 0) tt.append(el("span", "rvb", "수정 요청 " + Number(full["수정요청"]) + "회"));
+      row.append(tt);
       row.append(el("span", "d", fmtDate(p["접수일시"])));
       const pill = el("span", "pill s-" + (p["상태"] || "접수"), p["상태"] || "접수");
       row.append(pill);
@@ -622,7 +723,7 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
     try {
       const j = await call("open", { id: cur.id, pw });
       cur.pw = pw; st.textContent = "";
-      openResolved(j.post, false);
+      if (cur.mode === "rev") { cur.mode = ""; renderRevise(j.post); } else openResolved(j.post, false);
     } catch (e) { st.classList.add("err"); st.textContent = errText(e); }
   }
 
@@ -679,7 +780,20 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
     } else {
       block1.append(el("div", "hint", "아직 준비 중입니다. 완성되면 여기에서 열어 받으실 수 있습니다."));
     }
+    // 수정 요청 입구(의뢰자·공개 게시물 열람자) — 완성 영상이 나온 뒤에만
+    const hasVid = !!(finLink || mains.length || extra.length);
+    if (!isAdmin && cur && typeof cur.pw === "string" && (hasVid || !["접수", "제작요청", "제작중"].includes(post["상태"] || "접수"))) {
+      const rc = el("div", "rev-cta");
+      rc.append(el("span", null, "고칠 곳이 있으면 영상을 보면서 장면마다 바로 적어 보내세요. 첫 수정 무료 · 그다음 1회 10,000원"));
+      const rb = el("button", "btn terra", "이 영상 수정 요청하기"); rb.type = "button";
+      rb.addEventListener("click", () => renderRevise(post));
+      rc.append(rb); block1.append(rc);
+    }
+    // 관리자: 수정 요청 내역을 맨 위에(시각·항목별)
+    const hist = revHistory(post, postVideos(post));
+    if (hist && isAdmin) { const bH = el("div", "block"); bH.append(el("h4", null, "수정 요청 내역 · " + (Number(post["수정요청"]) || 0) + "회 (시각을 누르면 그 장면부터 재생)")); bH.append(hist); c.append(bH); }
     c.append(block1);
+    if (hist && !isAdmin) { const bH = el("div", "block"); bH.append(el("h4", null, "보낸 수정 요청 · " + (Number(post["수정요청"]) || 0) + "회")); bH.append(hist); c.append(bH); }
 
     // 제주그래퍼 메모 — 위에서 임베드한 유튜브 URL은 지우고 남은 글만 보인다
     const memoText = ytStrip(memoRaw);
@@ -732,34 +846,374 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
       c.append(bR);
     }
 
-    // 수정 요청(의뢰자) / 관리(관리자)
-    if (!isAdmin && cur && cur.pw) {
-      const b4 = el("div", "block"); b4.append(el("h4", null, "수정 요청 · " + (Number(post["수정요청"]) || 0) + "회"));
-      const ta = el("textarea"); ta.placeholder = "고치고 싶은 곳을 적어 주세요. (한 번은 무료, 그 뒤 1회 10,000원)";
-      const btn = el("button", "btn small terra", "수정 요청 보내기"); btn.type = "button";
-      const rst = el("span", "status-line");
-      btn.addEventListener("click", async () => {
-        const text = ta.value.trim(); if (!text) { rst.textContent = "내용을 적어 주세요."; return; }
-        btn.disabled = true; rst.textContent = "보내는 중…";
-        try {
-          const j = await call("revise", { id: cur.id, pw: cur.pw, text }); ta.value = "";
-          const j2 = await call("open", { id: cur.id, pw: cur.pw }); renderPost(j2.post, false);
-        }
-        catch (e) { rst.textContent = errText(e); } finally { btn.disabled = false; }
-      });
-      b4.append(ta, el("div", "rowf", null)); b4.lastChild.append(btn, rst); c.append(b4);
-    }
     if (isAdmin) c.append(adminPanel(post));
 
     // 진행 기록
     if ((post.logs || []).length) {
       const b5 = el("div", "block"); b5.append(el("h4", null, "진행 기록"));
       const lg = el("div", "log-list");
-      post.logs.forEach(l => lg.append(el("div", null, fmtDate(l["일시"]) + " · " + l["작성"] + " — " + l["내용"])));
+      post.logs.forEach(l => { const m = String(l["내용"] || "").match(/^수정 요청\((\d+)회\):\s*([\s\S]*)$/); const txt = m ? "수정 요청(" + m[1] + "회) " + revParse(m[2]).length + "건 — 내용은 위 수정 요청 내역에" : l["내용"]; lg.append(el("div", null, fmtDate(l["일시"]) + " · " + l["작성"] + " — " + txt)); });
       b5.append(lg); c.append(b5);
     }
     show("viewPost");
     window.scrollTo({ top: $("order").offsetTop - 60, behavior: "smooth" });
+  }
+
+  /* ---- 수정 요청 (2026-12-01) ----
+     의뢰자가 영상을 보며 「지금 이 장면 고치기」로 시각을 자동 기록 → 항목 여러 건을 목록으로 → 한 번에 보낸다.
+     백엔드는 기존 revise(텍스트 한 칸)를 그대로 쓰고, 항목을 아래 형식의 글로 묶어 보낸다(시트에서도 사람이 읽힘):
+       [수정요청서] 2건
+       1) 0:12 · 가로 영상 · 글자·자막 — 상호 철자를 고쳐 주세요
+       2) 전체 · 소리·음악 — 음악을 조금 작게
+     revParse 가 다시 풀어 의뢰자·관리자 화면에 시각·항목별로 보인다. */
+  const REV_PRICE_TXT = "10,000원";
+  const REV_CATS = ["글자·자막", "사진·장면 바꾸기", "빼 주세요", "소리·음악", "순서·길이", "기타"];
+  const REV_FLOW = ["접수", "제작중", "검수중", "수정중", "완료"];
+  const REV_MAX = 1850; // 백엔드가 2000자에서 자른다(앞머리 포함)
+  const tfmt = (s) => { s = Math.max(0, Math.floor(Number(s) || 0)); const hh = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (hh ? hh + ":" + String(m).padStart(2, "0") : m) + ":" + String(x).padStart(2, "0"); };
+  const tparse = (t) => /^\d+(:\d{1,2}){1,2}$/.test(t || "") ? t.split(":").reduce((a, b) => a * 60 + Number(b), 0) : null;
+  const cleanLab = (s) => String(s || "").replace(/[·—\n]/g, " ").replace(/\s+/g, " ").trim();
+
+  // 게시물의 완성 영상 목록 [{id, shorts, label}] — 완성본링크·메모 속 유튜브. 메모 줄 앞 글자를 이름으로 쓴다
+  // (예: "영상회고록 가로(3분…): https://youtu.be/…" → "영상회고록 가로").
+  function postVideos(post) {
+    const seen = new Set(), list = [];
+    const add = (v, lab) => { if (seen.has(v.id)) return; seen.add(v.id); v.name = lab; list.push(v); };
+    ytScan(post["완성본링크"]).forEach(v => add(v, ""));
+    String(post["제주그래퍼메모"] || "").split("\n").forEach(line => {
+      const i = line.search(/https?:\/\//);
+      const lab = i > 0 ? cleanLab(line.slice(0, i).replace(/\([^)]*\)|（[^）]*）/g, "").replace(/[:：\-–\s]+$/, "")).slice(0, 22) : "";
+      ytScan(line).forEach(v => add(v, lab));
+    });
+    return labelVideos(list);
+  }
+  function labelVideos(list) {
+    const kind = (v) => v.shorts === true ? "세로 영상" : v.shorts === false ? "가로 영상" : "영상";
+    const base = list.map(v => v.name || kind(v)), cnt = {}, n = {};
+    base.forEach(b => cnt[b] = (cnt[b] || 0) + 1);
+    list.forEach((v, i) => { const b = base[i]; n[b] = (n[b] || 0) + 1; v.label = cnt[b] > 1 ? b + " " + n[b] : b; });
+    return list;
+  }
+  // 메모에 유튜브 주소가 없으면 소개 페이지(/shortjeju/<slug>/)에 실린 영상을 읽어 온다(.short 안이면 세로)
+  async function postVideosFull(post) {
+    const list = postVideos(post), du = detailURL(post);
+    if (list.length || !du) return list;
+    try {
+      const doc = new DOMParser().parseFromString(await (await fetch(du, { cache: "no-cache" })).text(), "text/html");
+      const seen = new Set();
+      doc.querySelectorAll("iframe[src]").forEach(f => {
+        const m = f.getAttribute("src").match(/youtube(?:-nocookie)?\.com\/(?:embed|shorts)\/([\w-]{11})/);
+        if (m && !seen.has(m[1])) { seen.add(m[1]); list.push({ id: m[1], shorts: !!f.closest(".short,.shorts,.v"), name: cleanLab((f.getAttribute("title") || "").replace(/\([^)]*\)/g, "")).slice(0, 22) }); }
+      });
+    } catch (e) {}
+    return labelVideos(list);
+  }
+
+  function revCompose(items) {
+    return "[수정요청서] " + items.length + "건\n" + items.map((it, i) =>
+      (i + 1) + ") " + [it.t == null ? "전체" : tfmt(it.t), cleanLab(it.v), it.c].filter(Boolean).join(" · ") + " — " + String(it.x).trim().replace(/\s*\n+\s*/g, " / ")
+    ).join("\n");
+  }
+  function revParse(text) {
+    const s = String(text || "").trim();
+    if (!/^\[수정요청서\]/.test(s)) return s ? [{ t: null, tl: "", tags: [], x: s }] : [];
+    return s.split("\n").slice(1).map(l => {
+      const m = l.match(/^\d+\)\s+(.*?)\s+—\s+([\s\S]*)$/);
+      if (!m) return l.trim() ? { t: null, tl: "", tags: [], x: l.trim() } : null;
+      const parts = m[1].split(" · "), t0 = parts.shift();
+      return { t: t0 === "전체" ? null : tparse(t0), tl: t0, tags: parts, x: m[2] };
+    }).filter(Boolean);
+  }
+  // 진행 기록에서 수정 요청만 → [{n, when, items}]
+  const revRounds = (post) => (post.logs || []).map(l => {
+    const m = String(l["내용"] || "").match(/^수정 요청\((\d+)회\):\s*([\s\S]*)$/);
+    return m ? { n: Number(m[1]), when: fmtDate(l["일시"]), items: revParse(m[2]) } : null;
+  }).filter(Boolean);
+
+  // 수정 요청 내역(의뢰자·관리자 공용) — 시각을 누르면 유튜브에서 그 장면부터
+  function revHistory(post, vids) {
+    const rounds = revRounds(post); if (!rounds.length) return null;
+    const byLabel = {}; (vids || []).forEach(v => byLabel[v.label] = v);
+    const wrap = el("div", "rvh");
+    rounds.slice().reverse().forEach((r, i) => {
+      const box = el("div", "rvh-round" + (i === 0 && post["상태"] === "수정중" ? " new" : ""));
+      const hd = el("div", "rvh-head"); hd.append(el("b", null, r.n + "번째 수정 요청"), document.createTextNode(" · " + r.when + " · " + r.items.length + "건" + (i === 0 && post["상태"] === "수정중" ? " · 반영 중" : "")));
+      box.append(hd);
+      r.items.forEach(it => {
+        const row = el("div", "rvh-row");
+        const v = it.tags.map(t => byLabel[t]).find(Boolean) || ((vids || []).length === 1 ? vids[0] : null);
+        let tm;
+        if (it.t != null && v) { tm = document.createElement("a"); tm.className = "tm"; tm.href = "https://youtu.be/" + v.id + "?t=" + it.t; tm.target = "_blank"; tm.rel = "noopener"; tm.title = "이 장면부터 보기"; tm.textContent = "▶ " + it.tl; }
+        else tm = el("span", "tm", it.t != null ? it.tl : "전체");
+        const body = el("div");
+        if (it.tags.length) body.append(el("span", "tg", it.tags.join(" · ")));
+        body.append(document.createTextNode(it.x));
+        row.append(tm, body); box.append(row);
+      });
+      wrap.append(box);
+    });
+    return wrap;
+  }
+  function flowBar(state) {
+    const f = el("div", "rv-flow"), st = state === "제작요청" ? "제작중" : (state || "접수"), idx = REV_FLOW.indexOf(st);
+    REV_FLOW.forEach((s, i) => f.append(el("span", i === idx ? "on" : (idx > i ? "past" : ""), s)));
+    if (idx < 0) f.append(el("span", "on", st));
+    return f;
+  }
+  const steps3 = (k) => { const s = el("div", "steps3"); ["① 내 의뢰 찾기", "② 영상 보며 고칠 곳 적기", "③ 보내기"].forEach((t, i) => s.append(el("span", i + 1 === k ? "on" : "", t))); return s; };
+
+  // 임시 저장(보내기 전 새로고침해도 목록 유지) — 이 기기에만
+  const draftKey = (id) => "sj_rev_" + id;
+  const loadDraft = (id) => { try { const a = JSON.parse(localStorage.getItem(draftKey(id)) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
+  const saveDraft = () => { try { if (rv) { if (rv.items.length) localStorage.setItem(draftKey(rv.post.id), JSON.stringify(rv.items)); else localStorage.removeItem(draftKey(rv.post.id)); } } catch (e) {} };
+  const clearDraft = (id) => { try { localStorage.removeItem(draftKey(id)); } catch (e) {} };
+
+  /* ① 내 의뢰 찾기 */
+  let rvPosts = [];
+  async function goRevise() {
+    show("viewRevFind"); toOrder();
+    const list = $("rvList"); list.innerHTML = ""; list.append(el("div", "empty", "불러오는 중…"));
+    try { rvPosts = (await call("board")).posts || []; }
+    catch (e) { list.innerHTML = ""; list.append(el("div", "empty", "목록을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.")); return; }
+    renderRvList();
+  }
+  function renderRvList() {
+    const q = $("rvq").value.trim().replace(/\s+/g, "").toLowerCase();
+    const list = $("rvList"); list.innerHTML = "";
+    // 〔가족〕 글은 목록에 늘 보이지 않고, 제목을 두 글자 이상 적어 찾을 때만 보인다
+    const hit = rvPosts.filter(p => {
+      const t = String(p["제목"] || ""), k = t.replace(/\s+/g, "").toLowerCase();
+      if (q) return q.length >= (t.startsWith("〔가족〕") ? 2 : 1) && k.includes(q);
+      return !t.startsWith("〔가족〕") || adminPw;
+    });
+    if (!hit.length) { list.append(el("div", "empty", q ? "찾는 제목이 없습니다. 다른 낱말로 찾아보세요." : "아직 의뢰가 없습니다.")); return; }
+    hit.forEach(p => {
+      const b = el("button", "rv-pick"); b.type = "button";
+      const l = el("span"); l.append(document.createTextNode(p["제목"] || "(제목 없음)")); l.append(el("small", null, fmtDate(p["접수일시"]) + " · 상태 " + (p["상태"] || "접수")));
+      b.append(l, el("span", "go", "고르기 ›"));
+      b.addEventListener("click", () => pickRevPost(p));
+      list.append(b);
+    });
+  }
+  $("rvq").addEventListener("input", renderRvList);
+  function pickRevPost(p) {
+    if (adminPw) { const f = (window.__adminCache || {})[p.id]; if (f) return openResolved(f, true); }
+    if (p["공개"]) { cur = { id: p.id, pw: "" }; return call("open", { id: p.id, pw: "" }).then(j => renderRevise(j.post)).catch(e => alert(errText(e))); }
+    cur = { id: p.id, mode: "rev" };
+    $("gateTitle").textContent = "「" + (p["제목"] || "") + "」 수정 요청 — 의뢰할 때 정한 비밀번호를 넣어 주세요";
+    $("g-pw").value = ""; $("gateStatus").textContent = "";
+    show("viewGate"); setTimeout(() => $("g-pw").focus(), 30);
+  }
+  $("btnRevStart").addEventListener("click", goRevise);
+  ["ctaRevTop", "ctaRevHero"].forEach(k => $(k).addEventListener("click", (e) => { e.preventDefault(); history.replaceState(null, "", "#revise"); goRevise(); }));
+
+  /* ② 영상 보며 적기 */
+  let rv = null; // { post, vids, sel, items, yt, box, ed, list, send, ... }
+  function killPlayer() { if (rv && rv.yt) { try { rv.yt.destroy(); } catch (e) {} rv.yt = null; } }
+  function loadYT() {
+    return new Promise(res => {
+      if (window.YT && YT.Player) return res(true);
+      if (!document.querySelector('script[src*="iframe_api"]')) { const s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api"; document.head.append(s); }
+      let n = 0; const iv = setInterval(() => { if (window.YT && YT.Player) { clearInterval(iv); res(true); } else if (++n > 80) { clearInterval(iv); res(false); } }, 100);
+    });
+  }
+  async function mountPlayer(startAt, autoplay) {
+    killPlayer();
+    const v = rv.vids[rv.sel], box = rv.box; box.innerHTML = "";
+    box.className = "rv-player " + (v.shorts ? "tall" : "wide"); rv.pwrap.className = "rv-pwrap " + (v.shorts ? "tall" : "wide");
+    const f = document.createElement("iframe");
+    f.__nocap = true; // 자막 끄기 스크립트(yt-nocaptions.js)와 플레이어가 겹치지 않게 — 자막은 아래 onReady 에서 직접 끈다
+    f.src = "https://www.youtube.com/embed/" + v.id + "?rel=0&playsinline=1&enablejsapi=1&cc_load_policy=0" + (startAt ? "&start=" + Math.floor(startAt) : "") + (autoplay ? "&autoplay=1" : "") + "&origin=" + encodeURIComponent(location.origin);
+    f.title = v.label; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true;
+    box.append(f);
+    const ok = await loadYT();
+    if (!ok || !rv || rv.box !== box || !box.contains(f)) return;
+    const noCap = (p) => { try { p.unloadModule("captions"); } catch (e) {} try { p.unloadModule("cc"); } catch (e) {} };
+    try { rv.yt = new YT.Player(f, { events: { onReady: e => noCap(e.target), onApiChange: e => noCap(e.target) } }); } catch (e) { rv.yt = null; }
+  }
+  const nowTime = () => { try { const t = rv.yt && rv.yt.getCurrentTime ? rv.yt.getCurrentTime() : null; return typeof t === "number" && !isNaN(t) ? t : null; } catch (e) { return null; } };
+  function seekTo(label, t) {
+    const i = rv.vids.findIndex(v => v.label === label);
+    if (i >= 0 && i !== rv.sel) { rv.sel = i; renderTabs(); mountPlayer(t, true); }
+    else if (rv.yt && rv.yt.seekTo) { try { rv.yt.seekTo(t, true); rv.yt.playVideo(); } catch (e) {} }
+    else mountPlayer(t, true);
+    rv.pwrap.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+  function renderTabs() {
+    const T = rv.tabs; T.innerHTML = ""; T.hidden = rv.vids.length < 2;
+    rv.vids.forEach((v, i) => {
+      const b = el("button", "rv-tab" + (i === rv.sel ? " on" : ""), v.label); b.type = "button";
+      b.addEventListener("click", () => { if (i === rv.sel) return; rv.sel = i; renderTabs(); mountPlayer(0, false); });
+      T.append(b);
+    });
+  }
+
+  async function renderRevise(post) {
+    killPlayer();
+    const c = $("viewRevise"); c.innerHTML = "";
+    show("viewRevise"); toOrder();
+    const head = el("div", "panel-head");
+    head.append(el("h3", null, "수정 요청 · " + (post["제목"] || "")));
+    const back = el("button", "linkbtn", "← 내 게시물"); back.type = "button";
+    back.addEventListener("click", () => renderPost(post, false));
+    head.append(back); c.append(head, steps3(2));
+    const stLine = el("div", "hint", "지금 진행 상태"); c.append(stLine, flowBar(post["상태"]));
+    const loading = el("div", "empty", "영상을 불러오는 중…"); c.append(loading);
+    const vids = await postVideosFull(post);
+    loading.remove();
+    if (!vids.length && ["접수", "제작요청", "제작중"].includes(post["상태"] || "접수")) {
+      c.append(el("div", "rv-price", "아직 완성 영상이 나오지 않았어요. 영상이 이 게시물에 올라온 뒤에 수정 요청을 해 주세요."));
+      return;
+    }
+    const nth = (Number(post["수정요청"]) || 0) + 1, isPublic = !(cur && cur.pw);
+    rv = { post, vids, sel: 0, items: loadDraft(post.id), yt: null, isPublic };
+    const price = el("div", "rv-price");
+    price.innerHTML = nth === 1
+      ? "이번이 <b>첫 번째 수정 요청</b>이라 <b>무료</b>입니다. (그다음부터는 1회 " + REV_PRICE_TXT + ")"
+      : "이번은 <b>" + nth + "번째 수정 요청</b>입니다. 첫 수정은 무료였고, 그다음부터 <b>1회 " + REV_PRICE_TXT + "</b>이며 입금 확인 후 반영합니다.";
+    c.append(price);
+
+    if (vids.length) {
+      c.append(el("p", "lead2", "영상을 틀어 보다가 고칠 장면이 나오면 아래 「지금 이 장면 고치기」를 누르세요. 영상이 멈추고 그 시각이 저절로 적힙니다."));
+      rv.tabs = el("div", "rv-tabs"); c.append(rv.tabs);
+      rv.pwrap = el("div", "rv-pwrap"); rv.box = el("div", "rv-player wide"); rv.pwrap.append(rv.box); c.append(rv.pwrap);
+      const now = el("button", "btn terra rv-now", "⏸ 지금 이 장면 고치기"); now.type = "button";
+      now.addEventListener("click", () => {
+        let t = nowTime(); const manual = t == null;
+        try { rv.yt && rv.yt.pauseVideo(); } catch (e) {}
+        openEditor({ t: manual ? 0 : Math.floor(t), v: rv.vids[rv.sel].label, manual });
+      });
+      c.append(now);
+      renderTabs(); mountPlayer(0, false);
+    } else {
+      c.append(el("p", "lead2", "이 게시물에서 재생할 영상을 찾지 못했어요. 아래 「전체에 대한 요청 적기」로 고칠 내용을 적어 주세요."));
+    }
+    const alt = el("button", "linkbtn rv-alt", "장면과 상관없는 요청 적기 (영상 전체)"); alt.type = "button";
+    alt.addEventListener("click", () => openEditor({ t: null, v: "" }));
+    c.append(alt);
+    rv.ed = el("div", "rv-edit"); rv.ed.hidden = true; c.append(rv.ed);
+    rv.list = el("div", "rv-listbox"); c.append(rv.list);
+    rv.send = el("button", "btn rv-send", ""); rv.send.type = "button"; rv.send.addEventListener("click", sendRevise);
+    rv.sendSt = el("div", "status-line"); rv.sendSt.setAttribute("role", "status");
+    rv.smsBox = el("div"); c.append(rv.send, rv.sendSt, rv.smsBox);
+    const prev = revHistory(post, vids);
+    if (prev) { const b = el("div", "block"); b.style.marginTop = "28px"; b.append(el("h4", null, "이전에 보낸 수정 요청")); b.append(prev); c.append(b); }
+    renderItems();
+  }
+
+  function openEditor(item) {
+    const ed = rv.ed; ed.innerHTML = ""; ed.hidden = false;
+    const st = { t: item.t, v: item.v || "", c: item.c || "" };
+    const tr = el("div", "rv-time"), tm = el("span", "tm"), vl = el("span", "vl");
+    const upd = () => { tm.textContent = st.t == null ? "전체" : tfmt(st.t); vl.textContent = st.t == null ? "영상 전체에 대한 요청" : (item.manual ? "시각을 버튼으로 맞춰 주세요" : (st.v ? st.v + " · 이 시각 장면" : "이 시각 장면")); };
+    tr.append(tm, vl);
+    if (st.t != null) {
+      const mk = (lab, d) => { const b = el("button", "rv-sbtn", lab); b.type = "button"; b.addEventListener("click", () => { st.t = Math.max(0, st.t + d); upd(); }); return b; };
+      if (item.manual) tr.append(mk("−10초", -10), mk("+10초", 10));
+      tr.append(mk("−1초", -1), mk("+1초", 1));
+      const re = el("button", "rv-sbtn", "▶ 이 장면 다시 보기"); re.type = "button";
+      re.addEventListener("click", () => seekTo(st.v, Math.max(0, st.t - 2)));
+      tr.append(re);
+    }
+    upd();
+    const lab = el("div", "label", "무엇을 고칠까요? (골라도 되고, 안 골라도 돼요)");
+    const cats = el("div", "rv-cats");
+    REV_CATS.forEach(k => {
+      const b = el("button", "rv-cat" + (st.c === k ? " on" : ""), k); b.type = "button";
+      b.addEventListener("click", () => { st.c = st.c === k ? "" : k; [...cats.children].forEach(x => x.classList.toggle("on", x.textContent === st.c)); });
+      cats.append(b);
+    });
+    const ta = el("textarea"); ta.value = item.x || "";
+    ta.placeholder = "어떻게 고칠지 적어 주세요.\n예) 이 자막의 '종달리'를 '종달리 해변'으로 / 이 사진은 빼 주세요";
+    const err = el("span", "status-line");
+    const ok = el("button", "btn terra", item.idx != null ? "고친 내용 저장" : "목록에 넣기"); ok.type = "button";
+    const cancel = el("button", "linkbtn", "취소"); cancel.type = "button";
+    ok.addEventListener("click", () => {
+      const x = ta.value.trim();
+      if (!x) { err.classList.add("err"); err.textContent = "고칠 내용을 적어 주세요."; ta.focus(); return; }
+      const it = { t: st.t, v: st.v, c: st.c, x };
+      if (item.idx != null) rv.items[item.idx] = it; else rv.items.push(it);
+      rv.items.sort((a, b) => (a.t == null) - (b.t == null) || String(a.v).localeCompare(String(b.v)) || (a.t || 0) - (b.t || 0));
+      saveDraft(); ed.hidden = true; ed.innerHTML = ""; renderItems();
+      rv.list.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    cancel.addEventListener("click", () => { ed.hidden = true; ed.innerHTML = ""; });
+    const rf = el("div", "rowf"); rf.append(ok, cancel, err);
+    ed.append(tr, lab, cats, ta, rf);
+    ed.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function renderItems() {
+    const L = rv.list; L.innerHTML = "";
+    L.append(el("h4", null, "고칠 내용 · " + rv.items.length + "건"));
+    if (!rv.items.length) L.append(el("div", "hint", "아직 없습니다. 영상을 보다가 「지금 이 장면 고치기」를 눌러 하나씩 넣으세요. 여러 건을 넣은 뒤 한 번에 보냅니다."));
+    const box = el("div", "rv-items");
+    rv.items.forEach((it, i) => {
+      const r = el("div", "rv-item");
+      const tb = el("button", "t", it.t == null ? "전체" : "▶ " + tfmt(it.t)); tb.type = "button"; tb.title = "이 장면 보기";
+      tb.addEventListener("click", () => { if (it.t != null) seekTo(it.v, Math.max(0, it.t - 2)); });
+      const body = el("div");
+      const tg = [it.v, it.c].filter(Boolean).join(" · "); if (tg) body.append(el("div", "tg", tg));
+      body.append(el("div", "tx", it.x));
+      const acts = el("div", "acts");
+      const e = el("button", "linkbtn", "고치기"); e.type = "button"; e.addEventListener("click", () => openEditor(Object.assign({}, it, { idx: i })));
+      const d = el("button", "linkbtn", "지우기"); d.type = "button"; d.addEventListener("click", () => { if (!confirm("이 항목을 지울까요?")) return; rv.items.splice(i, 1); saveDraft(); renderItems(); });
+      acts.append(e, d); r.append(tb, body, acts); box.append(r);
+    });
+    L.append(box);
+    const n = rv.items.length, len = n ? revCompose(rv.items).length : 0;
+    rv.send.className = "btn rv-send " + (n ? "terra" : "");
+    rv.send.textContent = rv.isPublic ? "문자로 수정 요청 보내기 (" + n + "건)" : "수정 요청 보내기 (" + n + "건)";
+    rv.send.disabled = !n || len > REV_MAX;
+    rv.sendSt.classList.toggle("err", len > REV_MAX);
+    rv.sendSt.textContent = len > REV_MAX ? "내용이 너무 깁니다(" + len + "자). 항목을 줄이거나 두 번에 나눠 보내 주세요." : (n ? "다 적으셨으면 보내기를 누르세요. 보내기 전까지는 이 기기에 임시로 남아 있습니다." : "");
+    rv.smsBox.innerHTML = "";
+  }
+
+  /* ③ 보내기 */
+  async function sendRevise() {
+    const n = rv.items.length; if (!n) return;
+    const text = revCompose(rv.items), post = rv.post;
+    if (rv.isPublic) { // 비밀번호 없는 공개 게시물 — 게시판으로는 못 보내므로 문자로(같은 내용)
+      const body = "[숏제주 수정 요청] " + (post["제목"] || "") + " (" + post.id + ")\n" + text;
+      const box = rv.smsBox; box.innerHTML = "";
+      const w = el("div", "rv-sms");
+      w.append(el("div", null, "이 게시물은 비밀번호 없이 만든 공개 게시물이라, 수정 요청을 문자로 받습니다. 아래 단추를 누르면 내용이 채워진 문자 창이 열립니다."));
+      const a = document.createElement("a"); a.className = "btn terra"; a.href = "sms:010-6778-9199?&body=" + encodeURIComponent(body); a.textContent = "문자 창 열기 (010-6778-9199)";
+      const cp = el("button", "btn ghost small", "내용 복사"); cp.type = "button";
+      cp.addEventListener("click", async () => { try { await navigator.clipboard.writeText(body); cp.textContent = "복사했습니다"; } catch (e) { prompt("아래 내용을 복사해 주세요", body); } });
+      const rf = el("div", "rowf"); rf.append(a, cp); w.append(rf);
+      box.append(w); w.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    const nth = (Number(post["수정요청"]) || 0) + 1;
+    if (!confirm(n + "건의 수정 요청을 보냅니다.\n" + (nth === 1 ? "이번 수정은 무료입니다." : "이번 수정은 " + REV_PRICE_TXT + "입니다(입금 확인 후 반영).") + "\n보낼까요?")) return;
+    rv.send.disabled = true; rv.sendSt.classList.remove("err"); rv.sendSt.textContent = "보내는 중…";
+    try {
+      const j = await call("revise", { id: cur.id, pw: cur.pw, text });
+      clearDraft(post.id);
+      const sent = rv.items.slice(), vids = rv.vids;
+      let fresh = post; try { fresh = (await call("open", { id: cur.id, pw: cur.pw })).post; } catch (e) {}
+      renderRevDone(fresh, j.count || nth, sent, vids);
+    } catch (e) { rv.sendSt.classList.add("err"); rv.sendSt.textContent = errText(e); rv.send.disabled = false; }
+  }
+  function renderRevDone(post, count, sent, vids) {
+    killPlayer();
+    const c = $("viewRevise"); c.innerHTML = "";
+    const head = el("div", "panel-head"); head.append(el("h3", null, "수정 요청 · " + (post["제목"] || ""))); c.append(head, steps3(3));
+    const d = el("div", "rv-done");
+    d.append(el("h3", null, "✓ 수정 요청이 접수되었습니다"));
+    d.append(el("p", null, count + "번째 수정 요청 · " + sent.length + "건을 받았습니다. 제주그래퍼가 확인하고 고친 영상을 이 게시물에 다시 올려 드립니다."));
+    if (count > 1) d.append(el("p", null, "이번 수정은 " + REV_PRICE_TXT + "입니다. 입금이 확인되면 반영합니다."));
+    d.append(el("div", "hint", "지금 진행 상태"), flowBar(post["상태"]));
+    d.append(el("p", "hint", "같은 제목·비밀번호로 이 게시물을 열면 언제든 진행 상태와 고친 영상을 볼 수 있어요."));
+    const b1 = el("button", "btn", "내 게시물 보기"); b1.type = "button"; b1.addEventListener("click", () => renderPost(post, false));
+    const b2 = el("button", "linkbtn", "목록으로"); b2.type = "button"; b2.addEventListener("click", () => { show("viewBoard"); loadBoard(); });
+    const rf = el("div", "rowf"); rf.append(b1, b2); d.append(rf);
+    c.append(d);
+    const hist = revHistory(post, vids);
+    if (hist) { const b = el("div", "block"); b.style.marginTop = "24px"; b.append(el("h4", null, "보낸 수정 요청")); b.append(hist); c.append(b); }
+    rv = null; toOrder();
   }
 
   /* ---- 업로드 ---- */
@@ -951,7 +1405,7 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
     }
     const code = prompt("관리자 코드");
     if (!code) return;
-    try { await call("adminAll", { adminPw: code }); adminPw = code; try { localStorage.setItem("sj_admin", code); } catch (e) {} markAdmin(); await loadAdmin(); }
+    try { await call("adminAll", { adminPw: code }); adminPw = code; try { localStorage.setItem("sj_admin", code); } catch (e) {} markAdmin(); await loadAdmin(); loadBoard(); }
     catch (e) { alert("관리자 코드가 맞지 않습니다."); }
   });
   function markAdmin() { $("adminBadge").hidden = false; $("adminToggle").textContent = "관리자 끄기"; }
@@ -971,6 +1425,7 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
     const memo = document.createElement("textarea"); memo.value = post["제주그래퍼메모"] || ""; memo.placeholder = "의뢰자에게 보일 메모";
     const row = (label, node) => { const r = el("div", "admin-row"); r.append(el("span", "label", label), node); return r; };
     box.append(row("상태", sel), row("결제", paySel), row("완성본 링크", deliver), row("메모", memo));
+    if (post["상태"] === "수정중") box.append(el("div", "hint", "수정 요청을 반영해 고친 영상을 올렸으면 상태를 '검수중'으로 바꾸고, 메모에 무엇을 고쳤는지 적어 주세요. 두 번째 수정부터는 결제(10,000원)를 확인하세요."));
     const save = el("button", "btn small", "저장"); save.type = "button";
     const rst = el("span", "status-line");
     save.addEventListener("click", async () => {
@@ -992,7 +1447,7 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
       { id: "SJ20261030-153000", "제목": "구좌 작은 카페 '봄'", "접수일시": "2026-10-30 15:30", "상태": "완료" }
     ], full: {
       "SJ20261031-100000": { id: "SJ20261031-100000", "제목": "종달리 돌담 스테이", "접수일시": "2026-10-31 10:00", "상태": "제작중", "완성본링크": "", "제주그래퍼메모": "아침 햇살 컷 좋아요. 2~3일 안에 1차 보여드릴게요.", "장소이름": "종달리 돌담 스테이", "지역": "구좌읍 종달리", "장소종류": "숙소", "링크": "instagram.com/stay_example", "스타일": "잔잔한 감성, 자연·힐링", "취향설명": "아침 햇살 드는 객실, 돌담과 귤밭이 보이게", "올릴곳": "인스타 릴스", "넣을문구": "종달리 바다까지 걸어서 5분", "참고영상": "", "추가내용": "", "희망게시일": "2026-11-10", "SNS업로드": "동의", "작성자": "김제주", "연락처": "010-0000-0000", "수정요청": 0, "usedBytes": 734003200, "uploads": [{ "파일명": "front.jpg", "크기": 3200000 }, { "파일명": "room_morning.mp4", "크기": 730803200 }], "logs": [{ "일시": "2026-10-31 10:00", "작성": "의뢰자", "내용": "의뢰 접수: 종달리 돌담 스테이" }, { "일시": "2026-10-31 11:20", "작성": "제주그래퍼", "내용": "관리 업데이트: 상태=제작중" }] },
-      "SJ20261030-153000": { id: "SJ20261030-153000", "제목": "구좌 작은 카페 '봄'", "접수일시": "2026-10-30 15:30", "상태": "완료", "완성본링크": "https://drive.google.com/", "제주그래퍼메모": "완성본 올렸습니다. 확인 부탁드려요!", "장소이름": "카페 봄", "지역": "구좌읍", "장소종류": "카페", "링크": "", "스타일": "밝고 경쾌", "취향설명": "", "올릴곳": "인스타 릴스, 유튜브 쇼츠", "넣을문구": "", "참고영상": "", "추가내용": "", "희망게시일": "", "SNS업로드": "동의", "작성자": "", "연락처": "", "수정요청": 1, "usedBytes": 52428800, "uploads": [{ "파일명": "menu.jpg", "크기": 52428800 }], "logs": [{ "일시": "2026-10-30 15:30", "작성": "의뢰자", "내용": "의뢰 접수" }, { "일시": "2026-10-31 09:00", "작성": "제주그래퍼", "내용": "관리 업데이트: 상태=완료 · 완성본링크=..." }] }
+      "SJ20261030-153000": { id: "SJ20261030-153000", "제목": "구좌 작은 카페 '봄'", "접수일시": "2026-10-30 15:30", "상태": "완료", "완성본링크": "https://drive.google.com/", "제주그래퍼메모": "완성본 올렸습니다. 확인 부탁드려요!\n가로: https://youtu.be/sDFzmvzF8dk\n세로: https://youtube.com/shorts/9-3Rq7w7qgs", "장소이름": "카페 봄", "지역": "구좌읍", "장소종류": "카페", "링크": "", "스타일": "밝고 경쾌", "취향설명": "", "올릴곳": "인스타 릴스, 유튜브 쇼츠", "넣을문구": "", "참고영상": "", "추가내용": "", "희망게시일": "", "SNS업로드": "동의", "작성자": "", "연락처": "", "수정요청": 1, "usedBytes": 52428800, "uploads": [{ "파일명": "menu.jpg", "크기": 52428800 }], "logs": [{ "일시": "2026-10-30 15:30", "작성": "의뢰자", "내용": "의뢰 접수" }, { "일시": "2026-10-31 09:00", "작성": "제주그래퍼", "내용": "관리 업데이트: 상태=완료 · 완성본링크=..." }] }
     } };
     return new Promise((res) => setTimeout(() => {
       if (action === "board") res({ ok: true, posts: window.__demo.posts });
@@ -1009,7 +1464,7 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
       else if (action === "uploadDone") { const p = window.__demo.full[d.id]; res({ ok: true, usedBytes: p ? (p.usedBytes || 0) : 0 }); } // 데모는 uploadInit에서 이미 기록(이중 집계 방지)
       else if (action === "adminAll") res({ ok: true, posts: Object.values(window.__demo.full), states: ["접수", "제작중", "검수중", "수정중", "완료", "보류"], pays: ["미결제", "결제완료", "부분결제", "환불"] });
       else if (action === "adminSet") res({ ok: true });
-      else if (action === "revise") res({ ok: true, count: 1 });
+      else if (action === "revise") { const p = window.__demo.full[d.id]; const n = (Number(p && p["수정요청"]) || 0) + 1; if (p) { p["수정요청"] = n; p["상태"] = "수정중"; (p.logs = p.logs || []).push({ "일시": "방금", "작성": "의뢰자", "내용": "수정 요청(" + n + "회): " + d.text }); } res({ ok: true, count: n }); }
       else if (action === "requestProduction") { const p = window.__demo.full[d.id] || (window.__demo.full[d.id] = { id: d.id, "제목": "(데모) 새 의뢰", "접수일시": "방금", "상태": "접수", "SNS업로드": "동의", "수정요청": 0, usedBytes: 0, uploads: [], logs: [] }); p["상태"] = "제작중"; (p.logs = p.logs || []).push({ "일시": "방금", "작성": "의뢰자", "내용": "제작 요청 — 자동 제작 시작(취소 불가)" }); res({ ok: true }); }
       else res({ ok: true });
     }, 180));
@@ -1026,6 +1481,7 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
     cur = { id: openId }; $("gateTitle").textContent = ""; $("g-pw").value = ""; $("gateStatus").textContent = "";
     show("viewGate"); setTimeout(() => $("g-pw").focus(), 30);
   }
+  if (location.hash === "#revise") goRevise();
   loadBoard();
 })();
 </script>
