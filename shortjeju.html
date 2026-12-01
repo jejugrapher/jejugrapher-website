@@ -303,6 +303,9 @@ dl.kv dt{color:var(--muted)}dl.kv dd{margin:0;white-space:pre-wrap}
 .rev-cta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#FFF7F1;border:1px solid #EBC9B6;border-radius:16px;padding:16px 18px;margin-top:16px}
 .rev-cta span{font-size:15px;flex:1 1 220px}
 @media(max-width:560px){.rev-cta .btn{width:100%;justify-content:center}}
+.dl-zip{margin:6px 0 14px}.dl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin:8px 0 16px}
+.dl-ph{display:block;text-decoration:none;color:var(--ink);font-size:12px;line-height:1.4}.dl-ph img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;background:var(--soft);border:1px solid var(--line)}.dl-ph span{display:block;margin-top:4px;color:var(--muted)}
+.dl-vids{display:grid;gap:8px}.dl-v{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--ink);font-size:15px}.dl-v small{color:var(--muted)}.dl-v .fin{font-size:12px;color:#fff;background:var(--ok);border-radius:999px;padding:1px 9px}.dl-v .go{margin-left:auto;color:var(--navy);font-weight:600;white-space:nowrap}
 .post-row .rvb{display:inline-block;font-size:12px;color:#fff;background:var(--terra);border-radius:999px;padding:1px 9px;margin-left:8px;white-space:nowrap;vertical-align:middle}
 
 footer{padding:56px 0;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line)}
@@ -800,6 +803,7 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
     const hist = revHistory(post, postVideos(post));
     if (hist && isAdmin) { const bH = el("div", "block"); bH.append(el("h4", null, "수정 요청 내역 · " + (Number(post["수정요청"]) || 0) + "회 (시각을 누르면 그 장면부터 재생)")); bH.append(hist); c.append(bH); }
     c.append(block1);
+    if (du) { const bD = el("div", "block"); bD.hidden = true; c.append(bD); loadDownloads(du, bD); }
     if (hist && !isAdmin) { const bH = el("div", "block"); bH.append(el("h4", null, "보낸 수정 요청 · " + (Number(post["수정요청"]) || 0) + "회")); bH.append(hist); c.append(bH); }
 
     // 제주그래퍼 메모 — 위에서 임베드한 유튜브 URL은 지우고 남은 글만 보인다
@@ -1232,6 +1236,33 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
     rv = null; toOrder();
   }
 
+  /* ---- 받을 수 있는 파일: 소개 페이지 폴더의 downloads.json (없으면 아무것도 안 보임) ----
+     {"zip":{"label","url"}, "photos":[{"label","url","thumb"}], "videos":[{"label","date","final","url"}]} */
+  async function loadDownloads(du, box) {
+    let j;
+    try { const u = new URL(du.replace(/\/?$/, "/") + "downloads.json", location.href); const r = await fetch(u.href, { cache: "no-cache" }); if (!r.ok) return; j = await r.json(); } catch (e) { return; }
+    const safe = (u) => { if (!u || !String(u).trim()) return ""; try { const x = new URL(String(u), location.href); return /^https:$/.test(x.protocol) || x.origin === location.origin ? x.href : ""; } catch (e) { return ""; } };
+    const own = (u) => { try { return new URL(u).origin === location.origin; } catch (e) { return false; } };
+    const link = (u, cls) => { const a = document.createElement("a"); a.href = u; a.className = cls || ""; if (own(u)) a.download = ""; else { a.target = "_blank"; a.rel = "noopener"; } return a; };
+    const photos = (j.photos || []).filter(p => safe(p.url)), videos = (j.videos || []).filter(v => safe(v.url)), zip = j.zip && safe(j.zip.url) ? j.zip : null;
+    if (!zip && !photos.length && !videos.length) return;
+    box.append(el("h4", null, "받을 수 있는 파일" + (j.updated ? " · " + j.updated : "")));
+    if (zip) { const a = link(safe(zip.url), "btn terra dl-zip"); a.textContent = "⬇ " + (zip.label || "전체 받기"); box.append(a); }
+    if (photos.length) {
+      box.append(el("div", "hint", "사진 " + photos.length + "장 — 누르면 한 장씩 받습니다"));
+      const g = el("div", "dl-grid");
+      photos.forEach(p => { const a = link(safe(p.url), "dl-ph"); const im = document.createElement("img"); im.loading = "lazy"; im.alt = p.label || ""; im.src = safe(p.thumb) || safe(p.url); a.append(im, el("span", null, p.label || "")); g.append(a); });
+      box.append(g);
+    }
+    if (videos.length) {
+      box.append(el("div", "hint", "영상 파일 " + videos.length + "개"));
+      const L = el("div", "dl-vids");
+      videos.forEach(v => { const a = link(safe(v.url), "dl-v"); const t = el("span", null, v.label || "영상"); a.append(t); if (v.final) a.append(el("span", "fin", "최종")); if (v.date) a.append(el("small", null, v.date)); a.append(el("span", "go", "⬇ 받기")); L.append(a); });
+      box.append(L);
+    }
+    box.hidden = false;
+  }
+
   /* ---- 업로드 ---- */
   // 고른 파일들을 현재 글(cur.id/cur.pw)에 차례로 올리며 진행률을 progWrap에 보여 준다.
   // 접수 양식의 '올리기'와 게시물 안의 '더 올리기'가 함께 쓴다.
@@ -1463,7 +1494,7 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
       { id: "SJ20261030-153000", "제목": "구좌 작은 카페 '봄'", "접수일시": "2026-10-30 15:30", "상태": "완료" }
     ], full: {
       "SJ20261031-100000": { id: "SJ20261031-100000", "제목": "종달리 돌담 스테이", "접수일시": "2026-10-31 10:00", "상태": "제작중", "완성본링크": "", "제주그래퍼메모": "아침 햇살 컷 좋아요. 2~3일 안에 1차 보여드릴게요.", "장소이름": "종달리 돌담 스테이", "지역": "구좌읍 종달리", "장소종류": "숙소", "링크": "instagram.com/stay_example", "스타일": "잔잔한 감성, 자연·힐링", "취향설명": "아침 햇살 드는 객실, 돌담과 귤밭이 보이게", "올릴곳": "인스타 릴스", "넣을문구": "종달리 바다까지 걸어서 5분", "참고영상": "", "추가내용": "", "희망게시일": "2026-11-10", "SNS업로드": "동의", "작성자": "김제주", "연락처": "010-0000-0000", "수정요청": 0, "usedBytes": 734003200, "uploads": [{ "파일명": "front.jpg", "크기": 3200000 }, { "파일명": "room_morning.mp4", "크기": 730803200 }], "logs": [{ "일시": "2026-10-31 10:00", "작성": "의뢰자", "내용": "의뢰 접수: 종달리 돌담 스테이" }, { "일시": "2026-10-31 11:20", "작성": "제주그래퍼", "내용": "관리 업데이트: 상태=제작중" }] },
-      "SJ20261030-153000": { id: "SJ20261030-153000", "제목": "구좌 작은 카페 '봄'", "접수일시": "2026-10-30 15:30", "상태": "완료", "완성본링크": "https://drive.google.com/", "제주그래퍼메모": "완성본 올렸습니다. 확인 부탁드려요!\n가로: https://youtu.be/sDFzmvzF8dk\n세로: https://youtube.com/shorts/9-3Rq7w7qgs", "장소이름": "카페 봄", "지역": "구좌읍", "장소종류": "카페", "링크": "", "스타일": "밝고 경쾌", "취향설명": "", "올릴곳": "인스타 릴스, 유튜브 쇼츠", "넣을문구": "", "참고영상": "", "추가내용": "", "희망게시일": "", "SNS업로드": "동의", "작성자": "", "연락처": "", "수정요청": 1, "usedBytes": 52428800, "uploads": [{ "파일명": "menu.jpg", "크기": 52428800 }], "logs": [{ "일시": "2026-10-30 15:30", "작성": "의뢰자", "내용": "의뢰 접수" }, { "일시": "2026-10-31 09:00", "작성": "제주그래퍼", "내용": "관리 업데이트: 상태=완료 · 완성본링크=..." }] }
+      "SJ20261030-153000": { id: "SJ20261030-153000", "제목": "구좌 작은 카페 '봄'", "접수일시": "2026-10-30 15:30", "상태": "완료", "완성본링크": "/shortjeju/gosan/", "제주그래퍼메모": "완성본 올렸습니다. 확인 부탁드려요!\n가로: https://youtu.be/sDFzmvzF8dk\n세로: https://youtube.com/shorts/9-3Rq7w7qgs", "장소이름": "카페 봄", "지역": "구좌읍", "장소종류": "카페", "링크": "", "스타일": "밝고 경쾌", "취향설명": "", "올릴곳": "인스타 릴스, 유튜브 쇼츠", "넣을문구": "", "참고영상": "", "추가내용": "", "희망게시일": "", "SNS업로드": "동의", "작성자": "", "연락처": "", "수정요청": 1, "usedBytes": 52428800, "uploads": [{ "파일명": "menu.jpg", "크기": 52428800 }], "logs": [{ "일시": "2026-10-30 15:30", "작성": "의뢰자", "내용": "의뢰 접수" }, { "일시": "2026-10-31 09:00", "작성": "제주그래퍼", "내용": "관리 업데이트: 상태=완료 · 완성본링크=..." }] }
     } };
     return new Promise((res) => setTimeout(() => {
       if (action === "board") res({ ok: true, posts: window.__demo.posts });
