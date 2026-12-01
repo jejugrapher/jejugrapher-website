@@ -82,17 +82,9 @@
     try{ await open_(document.getElementById("lkp").value.trim()) }
     catch(err){ m.textContent="비밀번호가 맞지 않습니다."; }
   });
-  /* 관리자 「바로 열기」 — 주소 뒤 #pw=... 로 들어오면 자동으로 연다.
-     비밀번호를 아는 경우에만 통하고, # 뒤 값은 서버로 가지 않는다. 열고 나면 주소에서 지운다. */
-  try{
-    var hm=(location.hash||"").match(/[#&]pw=([^&]+)/);
-    if(hm){
-      history.replaceState(null,"",location.pathname+location.search);
-      var pw=decodeURIComponent(hm[1]);
-      document.getElementById("lkm").textContent="여는 중…";
-      open_(pw).catch(function(){document.getElementById("lkm").textContent="비밀번호가 맞지 않습니다.";});
-    }
-  }catch(e){}
+  /* 주소 뒤에 #pw=… 가 붙어 들어와도 열지 않는다.
+     다만 주소창·방문기록에 비밀번호가 남지 않도록 그 조각만 지운다. */
+  try{ if(/[#&]pw=/.test(location.hash||"")) history.replaceState(null,"",location.pathname+location.search); }catch(e){}
 })();
 </script>
 <!-- /jg-page-gate --><footer>© 2026 JEJUGRAPHER · 비공개 기획 — 무단 복제·배포 금지</footer>
