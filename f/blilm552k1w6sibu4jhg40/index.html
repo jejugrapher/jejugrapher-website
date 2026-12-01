@@ -189,7 +189,11 @@ input:focus,textarea:focus{outline:3px solid rgba(201,123,91,.35);border-color:v
   async function load() {
     const list = $("list"); list.innerHTML = ""; list.append(el("div", "empty", "불러오는 중…"));
     let posts = [];
-    try { posts = ((await call("board")).posts || []).filter(p => String(p["제목"] || "").startsWith(TAG)); }
+    try {
+      // 공개 게시판(board)에는 가족 글이 보이지 않게 바뀐다 → 가족 비밀번호로 가족 글만 받는 famBoard 를 먼저 쓴다
+      let src; try { src = (await call("famBoard", { pw: PW })).posts; } catch (e) { if (e.code !== "unknown_action") throw e; src = (await call("board")).posts; }
+      posts = (src || []).filter(p => String(p["제목"] || "").startsWith(TAG));
+    }
     catch (e) { list.innerHTML = ""; list.append(el("div", "empty", "목록을 불러오지 못했습니다. 새로고침을 눌러 주세요.")); return; }
     list.innerHTML = "";
     if (!posts.length) { list.append(el("div", "empty", "아직 만든 영상이 없습니다. 위의 「새 영상 만들기」를 눌러 주세요.")); return; }

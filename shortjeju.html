@@ -649,6 +649,8 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
     return s;
   };
   const LIMIT = 5 * 1024 ** 3;
+  // 가족 전용 페이지에서 들어온 글(제목 앞 〔가족〕)은 공개 게시판·찾기·바로가기 어디에도 보이지 않는다(관리자만)
+  const isFam = (p) => String((p && p["제목"]) || "").startsWith("〔가족〕");
 
   let adminPw = ""; // 기기 기억(localStorage)
   try { adminPw = localStorage.getItem("sj_admin") || ""; } catch (e) {}
@@ -687,7 +689,7 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
   async function loadBoard() {
     const list = $("boardList"); list.innerHTML = ""; list.append(el("div", "empty", "불러오는 중…"));
     let posts = [];
-    try { posts = (await call("board")).posts || []; if (!adminPw) posts = posts.filter(p => !String(p["제목"] || "").startsWith("〔가족〕")); }
+    try { posts = (await call("board")).posts || []; if (!adminPw) posts = posts.filter(p => !isFam(p)); }
     catch (e) { list.innerHTML = ""; list.append(el("div", "empty", "목록을 불러오지 못했습니다.")); return; }
     if (adminPw && !window.__adminCache) { try { await loadAdmin(); } catch (e) {} }
     list.innerHTML = "";
@@ -1001,10 +1003,11 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
 
   /* ① 내 의뢰 찾기 */
   let rvPosts = [], rvPre = null;
+  // 가족 전용 페이지에서 들어온 글(제목 앞 〔가족〕)은 공개 게시판·찾기·바로가기 어디에도 보이지 않는다(관리자만)
   async function goRevise(pre) {
     show("viewRevFind"); toOrder();
     const list = $("rvList"); list.innerHTML = ""; list.append(el("div", "empty", "불러오는 중…"));
-    try { rvPosts = (await call("board")).posts || []; }
+    try { rvPosts = ((await call("board")).posts || []).filter(p => adminPw || !isFam(p)); }
     catch (e) { list.innerHTML = ""; list.append(el("div", "empty", "목록을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.")); return; }
     // 소개 페이지의 「이 영상 수정 요청하기」에서 왔으면(#revise=<id>&v=&t=) 그 게시물로 바로
     const hit = pre && pre.id ? rvPosts.find(p => String(p.id) === pre.id) : null;
@@ -1014,11 +1017,10 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
   function renderRvList() {
     const q = $("rvq").value.trim().replace(/\s+/g, "").toLowerCase();
     const list = $("rvList"); list.innerHTML = "";
-    // 〔가족〕 글은 목록에 늘 보이지 않고, 제목을 두 글자 이상 적어 찾을 때만 보인다
     const hit = rvPosts.filter(p => {
-      const t = String(p["제목"] || ""), k = t.replace(/\s+/g, "").toLowerCase();
-      if (q) return q.length >= (t.startsWith("〔가족〕") ? 2 : 1) && k.includes(q);
-      return !t.startsWith("〔가족〕") || adminPw;
+      if (isFam(p) && !adminPw) return false;
+      const k = String(p["제목"] || "").replace(/\s+/g, "").toLowerCase();
+      return !q || k.includes(q);
     });
     if (!hit.length) { list.append(el("div", "empty", q ? "찾는 제목이 없습니다. 다른 낱말로 찾아보세요." : "아직 의뢰가 없습니다.")); return; }
     hit.forEach(p => {
