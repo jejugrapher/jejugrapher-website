@@ -140,7 +140,7 @@ input:focus,textarea:focus{outline:3px solid rgba(201,123,91,.35);border-color:v
 <script>
 (() => {
   "use strict";
-  const API = "https://script.google.com/macros/s/AKfycbyOCuhtrvgt7BAz9dIvKQ26RgzEaOGScAamlxp-gm_vbhZ6prsEwFeuWIMfn8FJAMTQ/exec";
+  const API = "https://script.google.com/macros/s/AKfycbys5eX6G25RdYZwjwB4GUJv7p4yN4IXT_ZCvZVwsRdWCo-nvdpuZTRNtb_Ja0LzOR4VDQ/exec";   // 가족 전용 게시판(숏제주와 분리, 2026-12-01)
   const H = "07f7a61b7777ad5fa4dc6ee0ae207e1ae4a9f84ccc7906ab422eab6f8e543356";
   const TAG = "〔가족〕";   // 이 페이지에서 넣은 글 표시(공개 게시판 목록에서는 숨김)
   const KEY = "fam_v1";
@@ -189,7 +189,7 @@ input:focus,textarea:focus{outline:3px solid rgba(201,123,91,.35);border-color:v
   async function load() {
     const list = $("list"); list.innerHTML = ""; list.append(el("div", "empty", "불러오는 중…"));
     let posts = [];
-    try { posts = ((await call("board")).posts || []).filter(p => String(p["제목"] || "").startsWith(TAG)); }
+    try { posts = (await call("famBoard", { pw: PW })).posts || []; }   // 가족 전용 게시판의 글 전부
     catch (e) { list.innerHTML = ""; list.append(el("div", "empty", "목록을 불러오지 못했습니다. 새로고침을 눌러 주세요.")); return; }
     list.innerHTML = "";
     if (!posts.length) { list.append(el("div", "empty", "아직 만든 영상이 없습니다. 위의 「새 영상 만들기」를 눌러 주세요.")); return; }
@@ -339,7 +339,7 @@ input:focus,textarea:focus{outline:3px solid rgba(201,123,91,.35);border-color:v
     const extra = (body ? body + "\n\n" : "") + "[영상 모양] " + radio("s") + "\n[나레이션] " + radio("n") + "\n[가족 전용] 공개 SNS 올리지 않음";
     $("nBtn").disabled = true; st.textContent = "보내는 중…";
     try {
-      const j = await call("submit", { title: TAG + " " + title, pw: PW, placeName: topic || title, region: "", placeType: radio("t"), extra, snsUpload: false, platforms: ["가족 전용"] });
+      const j = await call("submit", { title: title, pw: PW, placeName: topic || title, region: "", placeType: radio("t"), extra, snsUpload: false, platforms: ["가족 전용"] });
       if (files.length) { st.textContent = "사진·영상을 보내는 중…"; await uploadList(j.id, files, $("nProg")); }
       await call("requestProduction", { id: j.id, pw: PW });
       st.textContent = "신청됐습니다. 곧 만들기 시작합니다.";
