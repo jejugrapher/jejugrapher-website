@@ -825,7 +825,7 @@ function sjRevBox(p, n) {
     const i = line.search(/https?:\/\//);
     const lab = i > 0 ? line.slice(0, i).replace(/\([^)]*\)/g, '').replace(/[·—]/g, ' ').replace(/[:：\-–\s]+$/, '').replace(/\s+/g, ' ').trim().slice(0, 22) : '';
     const re = /(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:[^\s"']*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/g; let m;
-    while ((m = re.exec(line))) if (!seen.has(m[1])) { seen.add(m[1]); vids.push({ id: m[1], shorts: /shorts\//.test(m[0]), name: lab }); }
+    while ((m = re.exec(line))) { if (seen.has(m[1])) { const o = vids.find(x => x.id === m[1]); if (o && !o.name && lab) o.name = lab; continue; } seen.add(m[1]); vids.push({ id: m[1], shorts: /shorts\//.test(m[0]), name: lab }); }
   });
   const base = vids.map(v => v.name || (v.shorts ? '세로 영상' : '가로 영상')), cnt = {}, k = {}, byLab = {};
   base.forEach(b => cnt[b] = (cnt[b] || 0) + 1);
