@@ -55,6 +55,7 @@ input:focus,textarea:focus{outline:3px solid rgba(201,123,91,.35);border-color:v
 .vid{position:relative;width:100%;height:0;padding-bottom:56.25%;border-radius:14px;overflow:hidden;background:#000;margin:10px 0 16px}
 .vid.v{padding-bottom:177.78%;max-width:340px;margin-left:auto;margin-right:auto}
 .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.fix-now{margin:-6px 0 18px}.fix-item{display:grid;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}.fix-item .tm{font-size:20px;font-weight:700;color:var(--navy)}.fix-item textarea{min-height:80px}.fix-del{justify-self:end;background:none;border:0;font:inherit;font-size:15px;color:var(--muted);text-decoration:underline;cursor:pointer;padding:6px}
 .note{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:16.5px}
 .log{font-size:15px;color:var(--muted);border-top:1px solid var(--line);padding:8px 0}
 .log b{color:var(--ink);font-weight:500}
@@ -208,6 +209,22 @@ input:focus,textarea:focus{outline:3px solid rgba(201,123,91,.35);border-color:v
     try { const j = await call("open", { id, pw: PW }); cache[id] = j.post; render(j.post); }
     catch (e) { box.innerHTML = ""; box.append(el("div", "empty", errText(e))); }
   }
+  /* 장면별 고칠 곳(2026-12-01) */
+  let fixes = [], fixBox = null;
+  function drawFix() {
+    if (!fixBox) return; fixBox.innerHTML = "";
+    fixes.forEach((x, i) => {
+      const d = el("div", "fix-item");
+      d.append(el("div", "tm", (x.t == null ? "장면" : Math.floor(x.t / 60) + ":" + String(x.t % 60).padStart(2, "0")) + " · " + x.v));
+      x.ta = x.ta || Object.assign(document.createElement("textarea"), { placeholder: "이 장면에서 무엇을 고칠까요?", maxLength: 600 });
+      const del = el("button", "fix-del", "지우기"); del.type = "button"; del.addEventListener("click", () => { fixes.splice(i, 1); drawFix(); });
+      d.append(x.ta, del); fixBox.append(d);
+    });
+  }
+  function addFix(t, label) {
+    fixes.push({ t: t, v: label }); drawFix();
+    const last = fixes[fixes.length - 1]; if (last.ta) { last.ta.scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(() => last.ta.focus({ preventScroll: true }), 350); }
+  }
   function render(p) {
     const box = $("post"); box.innerHTML = "";
     const st = p["상태"] || "접수";
@@ -222,7 +239,17 @@ input:focus,textarea:focus{outline:3px solid rgba(201,123,91,.35);border-color:v
     const vids = ytScan((p["완성본링크"] || "") + "\n" + (p["제주그래퍼메모"] || ""));
     if (vids.length) {
       const c = el("div", "card"); c.append(el("h2", null, st === "완료" ? "완성된 영상" : "지금까지 만든 영상"));
-      vids.forEach(v => { const w = el("div", "vid" + (v.v ? " v" : "")); const f = document.createElement("iframe"); f.src = "https://www.youtube-nocookie.com/embed/" + v.id + "?rel=0&playsinline=1"; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.title = "영상"; w.append(f); c.append(w); });
+      const cnt = { 가로: 0, 세로: 0 }; vids.forEach(v => cnt[v.v ? "세로" : "가로"]++);
+      const nth = { 가로: 0, 세로: 0 };
+      vids.forEach(v => { const k = v.v ? "세로" : "가로"; nth[k]++; v.label = k + " 영상" + (cnt[k] > 1 ? " " + nth[k] : "");
+        const w = el("div", "vid" + (v.v ? " v" : "")); const f = document.createElement("iframe"); f.src = "https://www.youtube-nocookie.com/embed/" + v.id + "?rel=0&playsinline=1&enablejsapi=1"; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.title = "영상"; w.append(f); c.append(w);
+        if (window.sjKit) window.sjKit.ensureApi(f);
+        if (vids.length || st === "완료" || st === "검수중") {
+          const nb = el("button", "btn terra wide fix-now", "⏸ 지금 이 장면 고치기"); nb.type = "button";
+          nb.addEventListener("click", () => { const t = window.sjKit ? window.sjKit.time(f) : null; if (window.sjKit) window.sjKit.pause(f); addFix(t, v.label); });
+          c.append(nb);
+        } });
+      c.append(el("p", "hint", "영상을 보다가 고칠 장면에서 「지금 이 장면 고치기」를 누르면 그 시각이 아래 「고쳐 주세요」에 적힙니다."));
       box.append(c);
     }
     const memo = ytStrip(p["제주그래퍼메모"]);
@@ -231,13 +258,22 @@ input:focus,textarea:focus{outline:3px solid rgba(201,123,91,.35);border-color:v
     // 수정 요청
     if (vids.length || st === "완료" || st === "검수중") {
       const c = el("div", "card"); c.append(el("h2", null, "고쳐 주세요"));
-      c.append(el("p", "hint", "바꾸고 싶은 곳을 적어 주시면 바로 고치기 시작합니다. (예: 2번째 사진 빼기, 음악 더 밝게, 이름 글자 틀림)"));
-      const ta = document.createElement("textarea"); ta.maxLength = 1800; c.append(ta);
+      c.append(el("p", "hint", "장면마다 고칠 곳을 적어 주세요. 영상 전체에 대한 말씀은 맨 아래 칸에 적으시면 됩니다. (예: 이 사진 빼기, 음악 더 밝게, 이름 글자 틀림)"));
+      fixBox = el("div"); c.append(fixBox); fixes = []; drawFix();
+      c.append(el("div", "hint", "영상 전체에 대해"));
+      const ta = document.createElement("textarea"); ta.maxLength = 1800; ta.style.minHeight = "100px"; c.append(ta);
       const b = el("button", "btn wide", "이렇게 고쳐 주세요"); b.style.marginTop = "12px"; const s = el("span", "status-line"); s.setAttribute("role", "status");
       b.addEventListener("click", async () => {
-        const text = ta.value.trim(); if (!text) { s.className = "status-line err"; s.textContent = "고칠 내용을 적어 주세요."; return; }
+        fixes.forEach(x => x.x = x.ta.value.trim());
+        const items = fixes.filter(x => x.x).map(x => ({ t: x.t, v: x.v, x: x.x }));
+        if (ta.value.trim()) items.push({ t: null, v: "", x: ta.value.trim() });
+        if (!items.length) { s.className = "status-line err"; s.textContent = "고칠 내용을 적어 주세요."; return; }
+        const tf = (n) => Math.floor(n / 60) + ":" + String(n % 60).padStart(2, "0");
+        const text = items.length === 1 && items[0].t == null ? items[0].x
+          : "[수정요청서] " + items.length + "건\n" + items.map((it, i) => (i + 1) + ") " + [it.t == null ? "전체" : tf(it.t), it.v].filter(Boolean).join(" · ") + " — " + it.x.replace(/\s*\n+\s*/g, " / ")).join("\n");
+        if (text.length > 1850) { s.className = "status-line err"; s.textContent = "내용이 너무 깁니다. 조금 줄여 주세요."; return; }
         b.disabled = true; s.className = "status-line"; s.textContent = "보내는 중…";
-        try { await call("revise", { id: p.id, pw: PW, text }); s.textContent = "보냈습니다. 곧 고치기 시작합니다."; ta.value = ""; setTimeout(() => openPost(p.id), 900); }
+        try { await call("revise", { id: p.id, pw: PW, text }); s.textContent = "보냈습니다. 곧 고치기 시작합니다."; ta.value = ""; fixes = []; drawFix(); setTimeout(() => openPost(p.id), 900); }
         catch (e) { s.className = "status-line err"; s.textContent = errText(e); b.disabled = false; }
       });
       c.append(b, s); box.append(c);
@@ -312,5 +348,6 @@ input:focus,textarea:focus{outline:3px solid rgba(201,123,91,.35);border-color:v
 </div></div>
 <!-- /jg-copyright-notice -->
 <script src="/yt-nocaptions.js" defer></script><!-- jg-nocap -->
+<script src="/sj-kit.js" defer></script>
 </body>
 </html>

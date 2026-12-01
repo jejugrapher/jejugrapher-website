@@ -309,7 +309,7 @@ footer{padding:56px 0;font-size:12.5px;color:var(--muted);border-top:1px solid v
 footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 </style>
-<script src="/yt-nocaptions.js" defer></script><!-- jg-visit -->
+<script src="/yt-nocaptions.js" defer></script><script src="/sj-kit.js" defer></script><!-- jg-visit -->
 <script>(function(){try{var EP='https://script.google.com/macros/s/AKfycbwYW8zN_7UyGnbeYpf3A5hSeSp4GVTc3N3Rj3c28WgnOiAZHVDuovvn4WvN5zHE6_WV/exec';var t=new Date(),day=t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate(),f='0';try{if(localStorage.getItem('jg-vday')!==day){f='1';localStorage.setItem('jg-vday',day);}}catch(e){}var h='';try{h=document.referrer?(new URL(document.referrer).hostname):'';}catch(e){}var u=EP+(EP.indexOf('?')<0?'?':'&')+'mode=hit&u='+f+'&p='+encodeURIComponent(location.pathname)+'&r='+encodeURIComponent(h);try{new Image().src=u;}catch(e){}}catch(e){}})();</script>
 <!-- /jg-visit -->
 </head>
@@ -762,6 +762,10 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
       cap.append(el("strong", null, "완성 영상 · 소개 페이지"));
       cap.append(el("span", null, "눌러서 영상을 보고 받으세요"));
       card.append(th, cap); block1.append(card);
+      const sv = el("button", "btn small ghost", "⬇ 소개 페이지 HTML로 받기"); sv.type = "button"; sv.style.marginTop = "12px";
+      sv.title = "사진과 글이 든 HTML 파일 하나로 저장합니다(인터넷 없이 열림, 영상은 온라인일 때 재생)";
+      sv.addEventListener("click", () => { if (window.sjKit) window.sjKit.savePage(du, null, sv); });
+      block1.append(sv);
       if (dlink) { const d = el("div", "deliver"); const a = document.createElement("a"); a.href = dlink; a.target = "_blank"; a.rel = "noopener"; a.className = "btn small"; a.textContent = "영상 다운로드"; d.append(a); block1.append(d); }
     } else if (mains.length || extra.length) {  // ② 소개 페이지가 없으면 기존처럼 인라인 임베드
       mains.forEach((v, i) => block1.append(ytEmbed(v.id, v.shorts, v.shorts ? "세로 (Shorts)" : null, i === 0)));
@@ -972,12 +976,15 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
   const clearDraft = (id) => { try { localStorage.removeItem(draftKey(id)); } catch (e) {} };
 
   /* ① 내 의뢰 찾기 */
-  let rvPosts = [];
-  async function goRevise() {
+  let rvPosts = [], rvPre = null;
+  async function goRevise(pre) {
     show("viewRevFind"); toOrder();
     const list = $("rvList"); list.innerHTML = ""; list.append(el("div", "empty", "불러오는 중…"));
     try { rvPosts = (await call("board")).posts || []; }
     catch (e) { list.innerHTML = ""; list.append(el("div", "empty", "목록을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.")); return; }
+    // 소개 페이지의 「이 영상 수정 요청하기」에서 왔으면(#revise=<id>&v=&t=) 그 게시물로 바로
+    const hit = pre && pre.id ? rvPosts.find(p => String(p.id) === pre.id) : null;
+    if (hit) return pickRevPost(hit, pre);
     renderRvList();
   }
   function renderRvList() {
@@ -999,7 +1006,8 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
     });
   }
   $("rvq").addEventListener("input", renderRvList);
-  function pickRevPost(p) {
+  function pickRevPost(p, pre) {
+    rvPre = pre && pre.id === String(p.id) ? pre : null;
     if (adminPw) { const f = (window.__adminCache || {})[p.id]; if (f) return openResolved(f, true); }
     if (p["공개"]) { cur = { id: p.id, pw: "" }; return call("open", { id: p.id, pw: "" }).then(j => renderRevise(j.post)).catch(e => alert(errText(e))); }
     cur = { id: p.id, mode: "rev" };
@@ -1007,7 +1015,9 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
     $("g-pw").value = ""; $("gateStatus").textContent = "";
     show("viewGate"); setTimeout(() => $("g-pw").focus(), 30);
   }
-  $("btnRevStart").addEventListener("click", goRevise);
+  $("btnRevStart").addEventListener("click", () => goRevise());
+  const revHash = () => { const q = new URLSearchParams(location.hash.slice(1)); if (!q.has("revise")) return null; const t = parseInt(q.get("t"), 10); return { id: q.get("revise") || "", v: q.get("v") || "", t: isNaN(t) ? null : t }; };
+  window.addEventListener("hashchange", () => { const r = revHash(); if (r) goRevise(r); });
   ["ctaRevTop", "ctaRevHero"].forEach(k => $(k).addEventListener("click", (e) => { e.preventDefault(); history.replaceState(null, "", "#revise"); goRevise(); }));
 
   /* ② 영상 보며 적기 */
@@ -1087,7 +1097,10 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
         openEditor({ t: manual ? 0 : Math.floor(t), v: rv.vids[rv.sel].label, manual });
       });
       c.append(now);
-      renderTabs(); mountPlayer(0, false);
+      const pre = rvPre && rvPre.id === String(post.id) ? rvPre : null; rvPre = null;
+      if (pre && pre.v) { const k = vids.findIndex(v => v.id === pre.v); if (k >= 0) rv.sel = k; }
+      renderTabs(); mountPlayer(pre && pre.t ? pre.t : 0, false);
+      if (pre && pre.t) setTimeout(() => openEditor({ t: pre.t, v: rv.vids[rv.sel].label }), 400);
     } else {
       c.append(el("p", "lead2", "이 게시물에서 재생할 영상을 찾지 못했어요. 아래 「전체에 대한 요청 적기」로 고칠 내용을 적어 주세요."));
     }
@@ -1484,7 +1497,7 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
     cur = { id: openId }; $("gateTitle").textContent = ""; $("g-pw").value = ""; $("gateStatus").textContent = "";
     show("viewGate"); setTimeout(() => $("g-pw").focus(), 30);
   }
-  if (location.hash === "#revise") goRevise();
+  { const r = revHash(); if (r) goRevise(r); }
   loadBoard();
 })();
 </script>
