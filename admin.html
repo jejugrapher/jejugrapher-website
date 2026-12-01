@@ -521,8 +521,9 @@ document.addEventListener('click', async e => {
   else if (role === 'open') {
     const pw = pwOf(row); if (!pw) { say('먼저 비밀번호를 넣어 주세요.'); return; }
     const url = '/' + path + '#pw=' + encodeURIComponent(pw);
-    const w = window.open(url, '_blank', 'noopener');              /* 먼저 동기로 연다 — 모바일은 await 뒤 window.open 을 팝업으로 막는다 */
-    if (!w) { location.href = url; }                               /* 새 탭이 막히면 현재 탭에서 연다 */
+    const w = window.open(url, '_blank');                          /* 동기로 먼저 연다(모바일은 await 뒤 window.open 을 팝업으로 막는다). noopener 를 세 번째 인자로 주면 성공해도 반환이 null 이라 빼고, 아래에서 opener 를 끊는다 */
+    if (w) { try { w.opener = null; } catch (e) {} }               /* 보안: 새 창이 이 창을 못 건드리게 */
+    else { location.href = url; }                                  /* 팝업이 막힌 경우에만 현재 탭에서 연다 */
     try { navigator.clipboard.writeText(pw); } catch (e) {}        /* await 없이: 자동 입력이 막혀도 붙여넣기 한 번이면 되게 */
   }
 });
