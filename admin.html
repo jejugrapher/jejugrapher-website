@@ -230,7 +230,7 @@ $('#t2').addEventListener('click', () => setTab(2));
 $('#t3').addEventListener('click', () => { setTab(3); });
 $('#t4').addEventListener('click', () => { setTab(4); visStart(); });
 $('#refresh').addEventListener('click', async () => {
-  PAGES = []; try { sessionStorage.removeItem('jg-pages'); } catch (e) {}
+  PAGES = []; try { sessionStorage.removeItem('jg-pages2'); } catch (e) {}
   $('#pages').textContent = '다시 읽는 중…'; await loadPages(); say('목록을 다시 읽었습니다.');
 });
 
@@ -355,7 +355,7 @@ const GATE = /class="(?:gate|gate-box|lockwrap)"|id="(?:pwf|lkf|locked)"/;
 async function fetchPages(force) {
   if (!force) {
     try {
-      const c = JSON.parse(sessionStorage.getItem('jg-pages') || 'null');
+      const c = JSON.parse(sessionStorage.getItem('jg-pages2') || 'null');
       if (c && c.t > Date.now() - 30*60*1000) return c.v;
     } catch (e) {}
   }
@@ -407,11 +407,22 @@ async function fetchPages(force) {
       }
     } catch (e) { it.title = it.path; it.date = ''; it.lock = ''; it.pw = ''; }
   }));
-  list.forEach(it => { it.shot = SHOT.test(it.file); if (!it.shot) it.date = ''; });
-  list.sort((a, b) => (b.shot - a.shot)
-    || (b.date || '').localeCompare(a.date || '')
+  // 제작/수정 날짜(깃 커밋 기반) 매니페스트 — 최신 제작물이 위로
+  let MD = {};
+  try { MD = await (await fetch('/_meta/pagedates.json', {cache:'no-cache'})).json(); } catch (e) {}
+  list.forEach(it => {
+    const m = MD[it.path] || {};
+    it.created = m.c || '';            // 제작일(첫 커밋)
+    it.modified = m.m || '';           // 수정일(마지막 커밋)
+    it.date = it.created || it.date || '';  // 표시·정렬용: 제작일 우선, 없으면 본문 날짜
+  });
+  // 제작일 내림차순(매니페스트에 없는 새 페이지는 맨 위) → 수정일 내림차순 → 경로
+  const TOP = '9999-99-99';
+  list.sort((a, b) =>
+       (b.created || TOP).localeCompare(a.created || TOP)
+    || (b.modified || '').localeCompare(a.modified || '')
     || a.path.localeCompare(b.path));
-  try { sessionStorage.setItem('jg-pages', JSON.stringify({t: Date.now(), v: list})); } catch (e) {}
+  try { sessionStorage.setItem('jg-pages2', JSON.stringify({t: Date.now(), v: list})); } catch (e) {}
   return list;
 }
 
@@ -432,14 +443,14 @@ async function loadPages() {
     if (d && d.ok) PWSHEET = d.items || {};
   } catch (e) {}
 
-  let shown = true;
   $('#pages').innerHTML = PAGES.map(p => {
-    let sep = '';
-    if (shown && !p.shot) { shown = false;
-      sep = '<div class="sub2x">그 밖의 페이지</div>'; }
     const s = STATE[p.path] || {};
-    return sep + `<div class="card"><div class="row">
-      <div><div class="t">${p.date ? `<span style="color:var(--mute);font-size:.82rem">${esc(p.date)}</span>  ` : ''}${esc(p.title)}
+    const dlabel = p.created
+      ? `<span style="color:var(--mute);font-size:.82rem" title="제작일 ${esc(p.created)}${p.modified && p.modified !== p.created ? ' · 수정 ' + esc(p.modified) : ''}">${esc(p.created)}</span>  `
+      : (p.date ? `<span style="color:var(--mute);font-size:.82rem">${esc(p.date)}</span>  `
+                : `<span style="color:#1a7f37;font-size:.82rem" title="새로 올린 페이지">새 페이지</span>  `);
+    return `<div class="card"><div class="row">
+      <div><div class="t">${dlabel}${esc(p.title)}
         ${p.lock === 'enc' ? '<span class="state lock" title="비밀번호 없이는 내용이 보이지 않습니다 (본문 암호화)">🔒 비밀번호 · 본문 암호화</span>' : ''}
         ${p.lock === 'gate' ? '<span class="state lock2" title="화면은 가리지만, 사진 주소 같은 일부는 소스에 남습니다">🔑 비밀번호</span>' : ''}
         ${s.hidden ? '<span class="state hid">가려짐</span>' : ''}
