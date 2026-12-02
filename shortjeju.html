@@ -1374,6 +1374,7 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
     const nth = (Number(post["수정요청"]) || 0) + 1;
     const est = revEstimate();
     const feeTxt = nth === 1 ? "이번 수정은 무료입니다." : "이번 수정은 " + REV_RULE + "입니다" + (est && est.parts.length ? " — 예상 " + won(est.amt) + (est.unknown ? " + 길이 확인 중인 영상" : "") : "") + "(입금 확인 후 반영).";
+    if (rv.busy || attGroups().some(g => attList(g).some(e => e.st === "up"))) { rv.sendSt.textContent = "파일을 올리는 중입니다. 끝난 뒤 다시 눌러 주세요."; return; }
     const todo = []; attGroups().forEach(g => attList(g).forEach(e => { if (e.st !== "ok") todo.push([g, e]); }));
     if (!rv.ed.hidden) { rv.sendSt.classList.add("err"); rv.sendSt.textContent = "적고 있는 항목이 있습니다. 「목록에 넣기」나 「취소」를 먼저 눌러 주세요."; rv.ed.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
     if (!confirm(n + "건의 수정 요청을 보냅니다." + (todo.length ? " 파일 " + todo.length + "개를 먼저 올립니다." : "") + "\n" + feeTxt + "\n보낼까요?")) return;
