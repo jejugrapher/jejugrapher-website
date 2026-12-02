@@ -848,18 +848,24 @@ function sjRevBox(p, n) {
   const box = document.createElement('div');
   box.style.cssText = 'margin-top:.6rem;padding:.6rem .8rem;border:2px solid ' + (p['상태'] === '수정중' ? '#C97B5B' : 'var(--line,#ddd)') + ';border-radius:10px;font-size:.92rem';
   let html = '<b style="color:#C97B5B">수정 요청 ' + n + '회' + (p['상태'] === '수정중' ? ' · 반영 대기' : '') + '</b>';
+  /* 첨부(2026-12-02): 파일명 앞머리 수정<회차>-<묶음>_ (0=요청 전체) */
+  const attHtml = (n, g) => { const pre = '수정' + n + '-' + g + '_'; const a = (p.uploads || []).filter(u => String(u['파일명'] || '').startsWith(pre)); return a.length ? '<div style="display:flex;flex-wrap:wrap;gap:.3rem .7rem;margin-top:.2rem">' + a.map(u => { const id = String(u['파일id'] || ''), nm = '📎 ' + esc(String(u['파일명']).slice(pre.length)) + ' <span class="hint">' + Math.max(0.1, (Number(u['크기']) || 0) / 1048576).toFixed(1) + 'MB</span>'; return /^[A-Za-z0-9_-]{15,}$/.test(id) ? '<a href="https://drive.google.com/file/d/' + id + '/view" target="_blank" rel="noopener">' + nm + '</a>' : '<span>' + nm + '</span>'; }).join('') + '</div>' : ''; };
+  const linkHtml = (t) => esc(t).replace(/https?:[/][/][^ <>"']+/g, u => '<a href="' + u + '" target="_blank" rel="noopener noreferrer">' + u + '</a>');
   rounds.slice(-2).reverse().forEach(r => {
     html += '<div class="hint" style="margin-top:.4rem">' + esc(r.n) + '번째 · ' + esc(r.when) + '</div>';
     const lines = /^\[수정요청서\]/.test(r.text) ? r.text.split('\n').slice(1) : [r.text];
     lines.forEach(l => {
       const m = l.match(/^\d+\)\s+(.*?)\s+—\s+([\s\S]*)$/);
       if (!m) { if (l.trim()) html += '<div>· ' + esc(l.trim()) + '</div>'; return; }
+      const am = m[2].match(/ *〔첨부 [0-9]+-([0-9]+) · [0-9]+개〕$/), tx = am ? m[2].slice(0, am.index) : m[2];
       const parts = m[1].split(' · '), t0 = parts.shift();
       const sec = /^\d+(:\d{1,2}){1,2}$/.test(t0) ? t0.split(':').reduce((a, b) => a * 60 + Number(b), 0) : null;
       const v = parts.map(t => byLab[t]).find(Boolean) || (vids.length === 1 ? vids[0] : null);
       const tm = sec != null && v ? '<a href="https://youtu.be/' + v.id + '?t=' + sec + '" target="_blank" rel="noopener"><b>▶ ' + esc(t0) + '</b></a>' : '<b>' + esc(t0) + '</b>';
-      html += '<div style="display:grid;grid-template-columns:4.6rem 1fr;gap:.5rem;padding:.25rem 0;border-top:1px dashed #e4dccd">' + tm + '<span>' + (parts.length ? '<span class="hint">' + esc(parts.join(' · ')) + '</span><br>' : '') + esc(m[2]) + '</span></div>';
+      html += '<div style="display:grid;grid-template-columns:4.6rem 1fr;gap:.5rem;padding:.25rem 0;border-top:1px dashed #e4dccd">' + tm + '<span>' + (parts.length ? '<span class="hint">' + esc(parts.join(' · ')) + '</span><br>' : '') + linkHtml(tx) + (am ? attHtml(r.n, am[1]) : '') + '</span></div>';
     });
+    const all = attHtml(r.n, 0);
+    if (all) html += '<div style="padding:.25rem 0;border-top:1px dashed #e4dccd"><span class="hint">요청 전체에 붙인 파일</span>' + all + '</div>';
   });
   box.innerHTML = html;
   return box;
