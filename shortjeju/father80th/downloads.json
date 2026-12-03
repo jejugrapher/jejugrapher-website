@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01",
+ "updated": "2026-12-04",
  "zip": {
   "label": "컬러 사진 전체 받기 (27장 · ZIP 43MB)",
   "url": "https://drive.usercontent.google.com/download?id=1hb5OKk3TotObfGfUO4MG91byqcJtcVX-&export=download&confirm=t"
@@ -142,6 +142,18 @@
   }
  ],
  "videos": [
+  {
+   "label": "팔순 기념 영상 · 시나리오판 (6분 10초)",
+   "date": "2026-12-04",
+   "final": false,
+   "url": "https://drive.usercontent.google.com/download?id=1Yh_bDMWHY0x0m076XiQQ9H6dURVkOOhQ&export=download&confirm=t"
+  },
+  {
+   "label": "팔순 기념 영상 · 영화판 (5분 22초)",
+   "date": "2026-12-04",
+   "final": false,
+   "url": "https://drive.usercontent.google.com/download?id=14JlxtzMk0gI6wwm2opgm1XMrsILdFx_X&export=download&confirm=t"
+  },
   {
    "label": "영상회고록 · 가로 v04 — 영상회고록 가로 3분 — 흑백 사진 전부 컬러로 (최종)",
    "date": "2026-12-01",
