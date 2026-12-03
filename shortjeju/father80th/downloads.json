@@ -143,33 +143,45 @@
  ],
  "videos": [
   {
-   "label": "팔순 기념 영상 · 시나리오판 (6분 13초)",
+   "label": "최종본 ① 시나리오판 (6분 13초 · 내레이션)",
+   "date": "2026-12-04",
+   "final": true,
+   "url": "https://drive.usercontent.google.com/download?id=1HVop-GCjZbhl_z4_Tjgxg4Q04q14P39Z&export=download&confirm=t"
+  },
+  {
+   "label": "최종본 ② 영화판 (5분 22초 · 내레이션)",
+   "date": "2026-12-04",
+   "final": true,
+   "url": "https://drive.usercontent.google.com/download?id=1-bbpiTB-6Ix98vscd35yX1Ze6jOsGKHQ&export=download&confirm=t"
+  },
+  {
+   "label": "이전 버전 · 시나리오판 2차 (6분 13초, 내레이션 없음)",
    "date": "2026-12-04",
    "final": false,
    "url": "https://drive.usercontent.google.com/download?id=1IDWVC-EWZbCofTB4XtYGyBWxiEW2gpWK&export=download&confirm=t"
   },
   {
-   "label": "팔순 기념 영상 · 영화판 (5분 22초)",
+   "label": "이전 버전 · 영화판 2차 (5분 22초, 내레이션 없음)",
    "date": "2026-12-04",
    "final": false,
    "url": "https://drive.usercontent.google.com/download?id=18bm5labnikEDfSw58OfLSF4PPzGJzs9Q&export=download&confirm=t"
   },
   {
-   "label": "팔순 기념 영상 · 시나리오판 첫 판",
+   "label": "이전 버전 · 시나리오판 1차 (6분 10초)",
    "date": "2026-12-04",
    "final": false,
    "url": "https://drive.usercontent.google.com/download?id=1Yh_bDMWHY0x0m076XiQQ9H6dURVkOOhQ&export=download&confirm=t"
   },
   {
-   "label": "팔순 기념 영상 · 영화판 첫 판",
+   "label": "이전 버전 · 영화판 1차 (5분 22초)",
    "date": "2026-12-04",
    "final": false,
    "url": "https://drive.usercontent.google.com/download?id=14JlxtzMk0gI6wwm2opgm1XMrsILdFx_X&export=download&confirm=t"
   },
   {
-   "label": "영상회고록 · 가로 v04 — 영상회고록 가로 3분 — 흑백 사진 전부 컬러로 (최종)",
+   "label": "영상회고록 · 가로 v04 — 영상회고록 가로 3분 — 흑백 사진 전부 컬러로",
    "date": "2026-12-01",
-   "final": true,
+   "final": false,
    "url": "https://drive.usercontent.google.com/download?id=1GnSfAz-R2CKI93FFNdz8dlntrnfDJnD7&export=download&confirm=t"
   },
   {
@@ -191,9 +203,9 @@
    "url": "https://drive.usercontent.google.com/download?id=1ELxRZ_jJ1eg3gnxnS-8xXnnAQ3xIBQ0s&export=download&confirm=t"
   },
   {
-   "label": "영상회고록 · 세로 v06 — 영상회고록 세로 1분 — 흑백 사진 전부 컬러로 (최종)",
+   "label": "영상회고록 · 세로 v06 — 영상회고록 세로 1분 — 흑백 사진 전부 컬러로",
    "date": "2026-12-01",
-   "final": true,
+   "final": false,
    "url": "https://drive.usercontent.google.com/download?id=1muQ9YC_ev--ZfJ2UmCQrlb8TgsP1dIE9&export=download&confirm=t"
   },
   {
@@ -215,9 +227,9 @@
    "url": "https://drive.usercontent.google.com/download?id=1GOD3yKB3tO-8xZTE-rRchwy2v3P0YsCe&export=download&confirm=t"
   },
   {
-   "label": "일대기 영화 v08 — 일대기 영화 3분 30초 — 옛 흑백 사진까지 컬러로 (최종)",
+   "label": "일대기 영화 v08 — 일대기 영화 3분 30초 — 옛 흑백 사진까지 컬러로",
    "date": "2026-12-01",
-   "final": true,
+   "final": false,
    "url": "https://drive.usercontent.google.com/download?id=1ffqIYiEqqJmXW2ObadVqcpNeAgmyb2t8&export=download&confirm=t"
   },
   {
