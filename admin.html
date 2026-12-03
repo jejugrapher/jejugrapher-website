@@ -443,13 +443,19 @@ async function loadPages() {
     if (d && d.ok) PWSHEET = d.items || {};
   } catch (e) {}
 
-  $('#pages').innerHTML = PAGES.map(p => {
+  /* 비밀번호 있는 페이지를 위에, 없는 페이지를 아래에 (각 묶음 안은 최신순 그대로) */
+  const hasPw = p => !!(p.lock || PWSHEET[p.path]);
+  const locked = PAGES.filter(hasPw), open = PAGES.filter(p => !hasPw(p));
+  const grpHead = (t, n) => `<div style="margin:1.4em 0 .6em;font-weight:700">${t} <span style="color:var(--mute);font-weight:400">${n}개</span></div>`;
+  $('#pages').innerHTML = [...locked, ...open].map((p, gi) => {
+    const gh = gi === 0 && locked.length ? grpHead('🔒 비밀번호 있는 페이지', locked.length)
+             : gi === locked.length ? grpHead('비밀번호 없는 페이지', open.length) : '';
     const s = STATE[p.path] || {};
     const dlabel = p.created
       ? `<span style="color:var(--mute);font-size:.82rem" title="제작일 ${esc(p.created)}${p.modified && p.modified !== p.created ? ' · 수정 ' + esc(p.modified) : ''}">${esc(p.created)}</span>  `
       : (p.date ? `<span style="color:var(--mute);font-size:.82rem">${esc(p.date)}</span>  `
                 : `<span style="color:#1a7f37;font-size:.82rem" title="새로 올린 페이지">새 페이지</span>  `);
-    return `<div class="card"><div class="row">
+    return `${gh}<div class="card"><div class="row">
       <div><div class="t">${dlabel}${esc(p.title)}
         ${p.lock === 'enc' ? '<span class="state lock" title="비밀번호 없이는 내용이 보이지 않습니다 (본문 암호화)">🔒 비밀번호 · 본문 암호화</span>' : ''}
         ${p.lock === 'gate' ? '<span class="state lock2" title="화면은 가리지만, 사진 주소 같은 일부는 소스에 남습니다">🔑 비밀번호</span>' : ''}
