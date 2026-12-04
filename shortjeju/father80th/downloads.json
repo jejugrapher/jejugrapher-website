@@ -143,9 +143,15 @@
  ],
  "videos": [
   {
-   "label": "최종본 · 팔순 기념 영화 (7분 19초 · 수정 21건 반영)",
+   "label": "최종본 · 팔순 기념 영화 (7분 16초 · 수정 21건 반영)",
    "date": "2026-12-04",
    "final": true,
+   "url": "https://drive.usercontent.google.com/download?id=1ix2whbzE16hhGKsEmjhYgEcAJH6E9UbA&export=download&confirm=t"
+  },
+  {
+   "label": "이전 버전 · 최종본 2차 (7분 19초)",
+   "date": "2026-12-04",
+   "final": false,
    "url": "https://drive.usercontent.google.com/download?id=1ZFLxHffUDaFj9tAxY8rOD5SKIvHUn8hd&export=download&confirm=t"
   },
   {
