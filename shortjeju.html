@@ -752,7 +752,7 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
       const row = el("button", "post-row"); row.type = "button";
       const tt = el("span", "t", p["제목"] || "(제목 없음)");
       const full = adminPw && window.__adminCache ? window.__adminCache[p.id] : null;
-      if (full && Number(full["수정요청"]) > 0) tt.append(el("span", "rvb", "수정 요청 " + Number(full["수정요청"]) + "회"));
+      if (full) { const rc = revCount(full); if (rc > 0) tt.append(el("span", "rvb", "수정 요청 " + rc + "회")); }
       row.append(tt);
       row.append(el("span", "d", fmtDate(p["접수일시"])));
       const pill = el("span", "pill s-" + (p["상태"] || "접수"), p["상태"] || "접수");
@@ -863,10 +863,10 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
     }
     // 관리자: 수정 요청 내역을 맨 위에(시각·항목별)
     const hist = revHistory(post, postVideos(post));
-    if (hist && isAdmin) { const bH = el("div", "block"); bH.append(el("h4", null, "수정 요청 내역 · " + (Number(post["수정요청"]) || 0) + "회 (시각을 누르면 그 장면부터 재생)")); bH.append(hist); c.append(bH); }
+    if (hist && isAdmin) { const bH = el("div", "block"); bH.append(el("h4", null, "수정 요청 내역 · " + revCount(post) + "회 (시각을 누르면 그 장면부터 재생)")); bH.append(hist); c.append(bH); }
     c.append(block1);
     if (du) { const bD = el("div", "block"); bD.hidden = true; c.append(bD); loadDownloads(du, bD); }
-    if (hist && !isAdmin) { const bH = el("div", "block"); bH.append(el("h4", null, "보낸 수정 요청 · " + (Number(post["수정요청"]) || 0) + "회")); bH.append(hist); c.append(bH); }
+    if (hist && !isAdmin) { const bH = el("div", "block"); bH.append(el("h4", null, "보낸 수정 요청 · " + revCount(post) + "회")); bH.append(hist); c.append(bH); }
 
     // 제주그래퍼 메모 — 위에서 임베드한 유튜브 URL은 지우고 남은 글만 보인다
     // 견적서 줄은 「견적서 받기」 버튼으로 대신 보이므로 메모 본문에서는 뺀다(주소·금액 중복 표시 방지)
@@ -1004,8 +1004,9 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
     return labelVideos(list);
   }
 
-  function revCompose(items) {
-    return "[수정요청서] " + items.length + "건" + (attN(0) ? " · 요청 전체 첨부 " + attN(0) + "개" : "") + "\n" + items.map((it, i) =>
+  function revCompose(items, batch) {
+    const mark = batch ? " ⟨B" + batch.id + "/" + batch.k + "/" + batch.m + "⟩" : "";
+    return "[수정요청서] " + items.length + "건" + (attN(0) ? " · 요청 전체 첨부 " + attN(0) + "개" : "") + mark + "\n" + items.map((it, i) =>
       (i + 1) + ") " + [it.t == null ? "전체" : tfmt(it.t), cleanLab(it.v), it.c].filter(Boolean).join(" · ") + " — " + String(it.x).trim().replace(/\s*\n+\s*/g, " / ") + (it.l ? " / 자료 링크: " + it.l : "") + (attN(it.g) ? " 〔첨부 " + rv.nth + "-" + it.g + " · " + attN(it.g) + "개〕" : "")
     ).join("\n");
   }
@@ -1020,11 +1021,27 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
       return { t: t0 === "전체" ? null : tparse(t0), tl: t0, tags: parts, x: am ? m[2].slice(0, am.index) : m[2], g: am ? Number(am[1]) : null };
     }).filter(Boolean);
   }
-  // 진행 기록에서 수정 요청만 → [{n, when, items}]
-  const revRounds = (post) => (post.logs || []).map(l => {
-    const m = String(l["내용"] || "").match(/^수정 요청\((\d+)회\):\s*([\s\S]*)$/);
-    return m ? { n: Number(m[1]), when: fmtDate(l["일시"]), items: revParse(m[2]) } : null;
-  }).filter(Boolean);
+  // 나눠 보낸 요청 묶음 표시: 헤더에 ⟨B<배치>/<k>/<m>⟩. 같은 배치는 화면에서 한 번의 수정 요청으로 합친다.
+  const BATCH_RE = /⟨B([A-Za-z0-9]+)\/(\d+)\/(\d+)⟩/;
+  const newBatchId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  // 진행 기록에서 수정 요청만 → [{n, when, items}] (나눠 보낸 배치는 하나로 병합, 순번 재부여)
+  const revRounds = (post) => {
+    const raw = (post.logs || []).map(l => {
+      const m = String(l["내용"] || "").match(/^수정 요청\((\d+)회\):\s*([\s\S]*)$/);
+      if (!m) return null;
+      const bm = m[2].match(BATCH_RE);
+      return { when: fmtDate(l["일시"]), items: revParse(m[2]), batch: bm ? bm[1] : null };
+    }).filter(Boolean);
+    const out = [];
+    raw.forEach(r => {
+      const last = out[out.length - 1];
+      if (r.batch && last && last.batch === r.batch) last.items = last.items.concat(r.items);
+      else out.push({ n: 0, when: r.when, items: r.items.slice(), batch: r.batch });
+    });
+    out.forEach((r, i) => r.n = i + 1);
+    return out;
+  };
+  const revCount = (post) => revRounds(post).length;   // 나눠 보낸 것은 1회로 셈(요금·표시 공통)
 
   /* 첨부 — 파일은 보내기를 누를 때 올라간다 */
   const ATT_EXT = "jpg jpeg png gif webp heic heif bmp tif tiff avif dng mp4 mov m4v avi mkv webm mts m2ts 3gp mp3 wav m4a aac pdf hwp hwpx doc docx ppt pptx xls xlsx csv txt rtf ai psd".split(" ");
@@ -1162,7 +1179,10 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
   // 임시 저장(보내기 전 새로고침해도 목록 유지) — 이 기기에만
   const draftKey = (id) => "sj_rev_" + id;
   const loadDraft = (id) => { try { const a = JSON.parse(localStorage.getItem(draftKey(id)) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
-  const saveDraft = () => { try { if (rv) { if (rv.items.length) localStorage.setItem(draftKey(rv.post.id), JSON.stringify(rv.items)); else localStorage.removeItem(draftKey(rv.post.id)); } } catch (e) {} };
+  const saveDraft = () => { try { if (rv) { if (rv._batch) { rv._batch = null; rv._sent = null; } if (rv.items.length) localStorage.setItem(draftKey(rv.post.id), JSON.stringify(rv.items)); else localStorage.removeItem(draftKey(rv.post.id)); } } catch (e) {} };
+  // 카카오톡 등 앱 안 브라우저 감지 → 「크롬·사파리로 열기」 안내(파일 올리기가 막히는 문제)
+  const isInApp = () => /KAKAOTALK|FBAN|FBAV|Instagram|Line\/|NAVER\(inapp|; wv\)|DaumApps/i.test(navigator.userAgent || "");
+  function inAppBanner() { if (!isInApp()) return null; const b = el("div"); b.setAttribute("data-inapp", ""); b.style.cssText = "background:#FFF3D6;border:1px solid #E8C97A;border-radius:12px;padding:12px 14px;margin:0 0 16px;font-size:13.5px;line-height:1.7;color:#5b4a1f;word-break:keep-all"; b.innerHTML = "⚠️ <b>지금 카카오톡 등 앱 안 브라우저로 열었어요.</b> 사진·파일 올리기가 막힐 수 있습니다. 오른쪽 위 <b>⋯(더보기)</b> → <b>다른 브라우저로 열기</b>(크롬·사파리)를 눌러 주세요. 글만 적어 보내는 것은 그대로 됩니다."; return b; }
   const clearDraft = (id) => { try { localStorage.removeItem(draftKey(id)); } catch (e) {} };
 
   /* ① 내 의뢰 찾기 */
@@ -1262,6 +1282,7 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
     const back = el("button", "linkbtn", "← 내 게시물"); back.type = "button";
     back.addEventListener("click", () => renderPost(post, false));
     head.append(back); c.append(head, steps3(2));
+    { const w = inAppBanner(); if (w) c.append(w); }
     const stLine = el("div", "hint", "지금 진행 상태"); c.append(stLine, flowBar(post["상태"]));
     const loading = el("div", "empty", "영상을 불러오는 중…"); c.append(loading);
     const vids = await postVideosFull(post);
@@ -1270,7 +1291,7 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
       c.append(el("div", "rv-price", "아직 완성 영상이 나오지 않았어요. 영상이 이 게시물에 올라온 뒤에 수정 요청을 해 주세요."));
       return;
     }
-    const nth = (Number(post["수정요청"]) || 0) + 1, isPublic = !(cur && cur.pw);
+    const nth = revCount(post) + 1, isPublic = !(cur && cur.pw);
     rv = { post, vids, sel: 0, items: loadDraft(post.id), yt: null, isPublic };
     const price = el("div", "rv-price");
     price.innerHTML = nth === 1
@@ -1308,7 +1329,15 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
     c.append(all);
     rv.send = el("button", "btn rv-send", ""); rv.send.type = "button"; rv.send.addEventListener("click", sendRevise);
     rv.sendSt = el("div", "status-line"); rv.sendSt.setAttribute("role", "status");
-    rv.smsBox = el("div"); c.append(rv.send, rv.sendSt, rv.smsBox);
+    rv.smsBox = el("div");
+    // 글로 복사 / 파일(txt)로 받기 — 길거나 전송이 실패해도 내용을 안전하게 보관
+    rv.saveRow = el("div", "rowf"); rv.saveRow.style.cssText = "flex-wrap:wrap;gap:8px;margin-top:10px"; rv.saveRow.hidden = true;
+    const cpBtn = el("button", "btn ghost small", "📋 글로 복사"); cpBtn.type = "button";
+    cpBtn.addEventListener("click", async () => { const t = revCompose(rv.items); try { await navigator.clipboard.writeText(t); cpBtn.textContent = "복사했습니다 ✓"; setTimeout(() => cpBtn.textContent = "📋 글로 복사", 2500); } catch (e) { prompt("아래 내용을 길게 눌러 복사하세요", t); } });
+    const txtBtn = el("button", "btn ghost small", "⬇ 파일(txt)로 받기"); txtBtn.type = "button";
+    txtBtn.addEventListener("click", () => { const t = "[숏제주 수정 요청] " + (post["제목"] || "") + " (" + post.id + ")\n" + revCompose(rv.items); const blob = new Blob([t], { type: "text/plain;charset=utf-8" }); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "수정요청_" + (post.id || "req") + ".txt"; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 3000); });
+    rv.saveRow.append(cpBtn, txtBtn);
+    c.append(rv.send, rv.sendSt, rv.saveRow, rv.smsBox);
     const prev = revHistory(post, vids);
     if (prev) { const b = el("div", "block"); b.style.marginTop = "28px"; b.append(el("h4", null, "이전에 보낸 수정 요청")); b.append(prev); c.append(b); }
     renderItems();
@@ -1387,13 +1416,17 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
   }
   function sendState() {
     if (!rv || !rv.send || rv.busy) return;
-    const n = rv.items.length, len = n ? revCompose(rv.items).length : 0;
+    const n = rv.items.length, len = n ? revCompose(rv.items).length : 0, long = len > REV_MAX;
     rv.send.className = "btn rv-send " + (n ? "terra" : "");
-    const fs = attGroups().reduce((s, g) => s + attN(g), 0);
+    const fs = attGroups().reduce((s, g) => s + attN(g), 0), hasAtt = fs > 0;
     rv.send.textContent = rv.isPublic ? "문자로 수정 요청 보내기 (" + n + "건)" : "수정 요청 보내기 (" + n + "건" + (fs ? " · 파일 " + fs + "개" : "") + ")";
-    rv.send.disabled = !n || len > REV_MAX;
-    rv.sendSt.classList.toggle("err", len > REV_MAX);
-    rv.sendSt.textContent = len > REV_MAX ? "내용이 너무 깁니다(" + len + "자). 항목을 줄이거나 두 번에 나눠 보내 주세요." : (n ? "다 적으셨으면 보내기를 누르세요. 보내기 전까지 글은 이 기기에 임시로 남아 있습니다(고른 파일은 남지 않아요)." : "");
+    rv.send.disabled = !n || (long && hasAtt);   // 길어도 첨부만 없으면 보낼 수 있다 — 보낼 때 자동으로 나눠 접수
+    rv.sendSt.classList.toggle("err", long && hasAtt);
+    if (rv.saveRow) rv.saveRow.hidden = !n;
+    rv.sendSt.textContent = !n ? ""
+      : (long && hasAtt) ? "첨부가 있는 요청은 나눠 보낼 수 없어 길이를 넘겼습니다. 아래 「글로 복사」·「파일로 받기」로 저장한 뒤, 글을 조금 줄이거나 첨부를 다음 요청으로 나눠 주세요."
+      : long ? "내용이 길어 보낼 때 두세 번에 나눠 접수됩니다 — 화면·요금은 한 번의 수정 요청으로 처리돼요. 그대로 「보내기」를 누르세요."
+      : "다 적으셨으면 보내기를 누르세요. 보내기 전까지 글은 이 기기에 임시로 남아 있습니다(고른 파일은 남지 않아요).";
   }
 
   /* ③ 보내기 */
@@ -1412,7 +1445,7 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
       box.append(w); w.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
-    const nth = (Number(post["수정요청"]) || 0) + 1;
+    const nth = revCount(post) + 1;
     const est = revEstimate();
     const feeTxt = nth === 1 ? "이번 수정은 무료입니다." : "이번 수정은 " + REV_RULE + "입니다" + (est && est.parts.length ? " — 예상 " + won(est.amt) + (est.unknown ? " + 길이 확인 중인 영상" : "") : "") + "(입금 확인 후 반영).";
     if (rv.busy || attGroups().some(g => attList(g).some(e => e.st === "up"))) { rv.sendSt.textContent = "파일을 올리는 중입니다. 끝난 뒤 다시 눌러 주세요."; return; }
@@ -1428,12 +1461,33 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
       rv.send.disabled = true; rv.sendSt.textContent = "보내는 중…";
     }
     try {
-      const j = await call("revise", { id: cur.id, pw: cur.pw, text });
-      clearDraft(post.id);
-      const sent = rv.items.slice(), vids = rv.vids;
+      const sent = rv.items.slice(), vids = rv.vids, hasAtt = attGroups().some(g => attN(g) > 0);
+      if (text.length <= REV_MAX || hasAtt) {
+        if (text.length > REV_MAX) { rv.sendSt.classList.add("err"); rv.sendSt.textContent = "첨부가 있는 요청은 나눠 보낼 수 없어요. 아래 「글로 복사」·「파일로 받기」로 저장한 뒤, 글을 조금 줄이거나 첨부를 다음 요청으로 나눠 주세요."; rv.send.disabled = false; return; }
+        await call("revise", { id: cur.id, pw: cur.pw, text });
+      } else {
+        // 길면 항목을 여러 조각으로 나눠 같은 배치ID로 보낸다(화면·요금은 한 번으로 병합). 실패하면 남은 조각부터 이어서.
+        const chunks = splitItems(rv.items);
+        if (!rv._batch) { rv._batch = newBatchId(); rv._sent = []; }
+        for (let k = 0; k < chunks.length; k++) {
+          if (rv._sent[k]) continue;
+          rv.sendSt.classList.remove("err"); rv.sendSt.textContent = "나눠 보내는 중… " + (k + 1) + " / " + chunks.length;
+          await call("revise", { id: cur.id, pw: cur.pw, text: revCompose(chunks[k], { id: rv._batch, k: k + 1, m: chunks.length }) });
+          rv._sent[k] = true;
+        }
+      }
+      clearDraft(post.id); rv._batch = null; rv._sent = null;
       let fresh = post; try { fresh = (await call("open", { id: cur.id, pw: cur.pw })).post; } catch (e) {}
-      renderRevDone(fresh, j.count || nth, sent, vids, est);
-    } catch (e) { rv.sendSt.classList.add("err"); rv.sendSt.textContent = errText(e); rv.send.disabled = false; }
+      renderRevDone(fresh, revCount(fresh), sent, vids, est);
+    } catch (e) { rv.sendSt.classList.add("err"); rv.sendSt.textContent = rv._batch ? "보내다 멈췄습니다 — 「보내기」를 다시 누르면 남은 부분부터 이어서 보냅니다. 쓴 내용은 이 기기에 보관돼 있어요." : errText(e); rv.send.disabled = false; }
+  }
+  // 항목을 백엔드 한 번 길이(REV_MAX) 안에 들어가는 조각들로 나눈다(항목은 쪼개지 않음)
+  function splitItems(items) {
+    const chunks = []; let cur = [];
+    const fits = (arr) => revCompose(arr, { id: "0000000000", k: 9, m: 9 }).length <= REV_MAX;
+    items.forEach(it => { if (cur.length && !fits(cur.concat([it]))) { chunks.push(cur); cur = []; } cur.push(it); });
+    if (cur.length) chunks.push(cur);
+    return chunks;
   }
   function renderRevDone(post, count, sent, vids, est) {
     killPlayer();
