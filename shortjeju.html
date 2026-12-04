@@ -640,6 +640,30 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
   };
   // 메모 등에서 보여줄 텍스트에서 유튜브 URL만 지운다(아래에서 임베드로 이미 보여주므로 중복 제거)
   const ytStrip = (s) => String(s || "").replace(/https?:\/\/(?:www\.|m\.)?(?:youtu\.be\/[\w-]{11}|youtube\.com\/(?:watch\?[^\s"']*v=[\w-]{11}|embed\/[\w-]{11}|shorts\/[\w-]{11}|live\/[\w-]{11}|v\/[\w-]{11}))[^\s"']*/g, "").replace(/[ \t]*\n[ \t]*\n\s*/g, "\n\n").trim();
+  // 메모 속 https 주소만 안전하게 a 태그로(새 창·noopener, innerHTML 미사용). 그 밖 텍스트는 텍스트 노드로.
+  const linkifyInto = (node, text) => {
+    const re = /https:\/\/[^\s"'<>]+/g; let last = 0, m;
+    while ((m = re.exec(String(text || "")))) {
+      if (m.index > last) node.appendChild(document.createTextNode(text.slice(last, m.index)));
+      let url = m[0].replace(/[.,);\]]+$/, "");                 // 문장부호 꼬리 제거
+      if (/^https:\/\//i.test(url)) {                           // https 만 허용
+        const a = document.createElement("a");
+        a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = url;
+        node.appendChild(a);
+      } else { node.appendChild(document.createTextNode(url)); }
+      last = m.index + url.length;
+    }
+    if (last < String(text || "").length) node.appendChild(document.createTextNode(text.slice(last)));
+  };
+  // 「견적서」가 있는 줄에서 구글 드라이브/문서 https 주소 하나를 찾는다(코드에 주소를 적지 않고 데이터에서만 읽음).
+  const findQuoteURL = (text) => {
+    for (const line of String(text || "").split(/\r?\n/)) {
+      if (line.indexOf("견적서") < 0) continue;
+      const mm = line.match(/https:\/\/[^\s"'<>]*(?:drive|docs)\.google\.com\/[^\s"'<>]+/);
+      if (mm) return mm[0].replace(/[.,);\]]+$/, "");
+    }
+    return "";
+  };
   // 유튜브 임베드 한 개(가로 16:9 / 세로 Shorts 9:16·좁게). label=위 작은 표기, autoplay=음소거 자동재생.
   const ytEmbed = (id, shorts, label, autoplay) => {
     const wrap = el("div"); wrap.style.cssText = shorts ? "max-width:300px;margin:4px 0 12px" : "margin:4px 0 12px";
@@ -824,13 +848,25 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
     // 관리자: 수정 요청 내역을 맨 위에(시각·항목별)
     const hist = revHistory(post, postVideos(post));
     if (hist && isAdmin) { const bH = el("div", "block"); bH.append(el("h4", null, "수정 요청 내역 · " + (Number(post["수정요청"]) || 0) + "회 (시각을 누르면 그 장면부터 재생)")); bH.append(hist); c.append(bH); }
+    // 견적서 보기 — 이 글을 열 수 있는 사람(의뢰인 비밀번호·관리자)에게만. 공개=True 글에는 만들지 않는다.
+    if (!post["공개"] && (isAdmin || (cur && typeof cur.pw === "string" && cur.pw.length > 0))) {
+      const qurl = findQuoteURL(memoRaw);
+      if (qurl) {
+        const qd = el("div", "deliver");
+        qd.append(el("span", null, "이 의뢰의 견적서입니다."));
+        const qa = document.createElement("a");
+        qa.href = qurl; qa.target = "_blank"; qa.rel = "noopener noreferrer";
+        qa.className = "btn small"; qa.textContent = "견적서 보기 (PDF)";
+        qd.append(qa); block1.append(qd);
+      }
+    }
     c.append(block1);
     if (du) { const bD = el("div", "block"); bD.hidden = true; c.append(bD); loadDownloads(du, bD); }
     if (hist && !isAdmin) { const bH = el("div", "block"); bH.append(el("h4", null, "보낸 수정 요청 · " + (Number(post["수정요청"]) || 0) + "회")); bH.append(hist); c.append(bH); }
 
     // 제주그래퍼 메모 — 위에서 임베드한 유튜브 URL은 지우고 남은 글만 보인다
     const memoText = ytStrip(memoRaw);
-    if (memoText) { const b = el("div", "block"); b.append(el("h4", null, "제주그래퍼")); b.append(el("div", "memo", memoText)); c.append(b); }
+    if (memoText) { const b = el("div", "block"); b.append(el("h4", null, "제주그래퍼")); const md = el("div", "memo"); linkifyInto(md, memoText); b.append(md); c.append(b); }
 
     // 의뢰 내용
     const b2 = el("div", "block"); b2.append(el("h4", null, "의뢰 내용"));
