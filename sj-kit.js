@@ -49,7 +49,12 @@
       ".sjk-btn{display:inline-flex;align-items:center;gap:6px;padding:12px 20px;border-radius:999px;border:1px solid #1F3A5F;background:#1F3A5F;color:#fff;font:600 15px/1.2 inherit;cursor:pointer;min-height:46px;text-decoration:none !important}" +
       ".sjk-btn.ghost{background:transparent;color:#1F3A5F !important}" +
       ".sjk-btn:disabled{opacity:.55;cursor:wait}" +
-      "@media(max-width:560px){.sjk-save{margin:28px 16px}.sjk-btn,.sjk-rev{width:100%;justify-content:center}}";
+      "#sjk-guide{position:fixed;inset:0;z-index:2147483000;background:rgba(20,17,15,.55);display:flex;align-items:center;justify-content:center;padding:18px;font-family:'IBM Plex Sans KR','Apple SD Gothic Neo',sans-serif}" +
+      ".sjk-gbox{position:relative;max-width:460px;width:100%;background:#fff;color:#2C2825;border-radius:16px;padding:24px 22px 20px;box-shadow:0 18px 50px rgba(0,0,0,.3);max-height:88vh;overflow:auto}" +
+      ".sjk-gbox b{display:block;font-size:17px;color:#1F3A5F;margin-bottom:12px}" +
+      ".sjk-gbox ol{margin:0 0 16px;padding-left:1.25em;font-size:14.5px;line-height:1.75;color:#3d3833}.sjk-gbox li{margin-bottom:9px}" +
+      ".sjk-gx{position:absolute;top:10px;right:12px;border:0;background:none;font-size:24px;line-height:1;color:#9A9287;cursor:pointer;min-height:44px;min-width:44px}" +
+      "@media(max-width:560px){.sjk-save{margin:28px 16px}.sjk-btn,.sjk-rev{width:100%;justify-content:center}.sjk-gbox .sjk-row{flex-direction:column}}";
     document.head.appendChild(st);
   }
   function postId() { var m = document.querySelector('meta[name="sj-post"]'); return m ? (m.getAttribute("content") || "").trim() : ""; }
@@ -79,12 +84,14 @@
   function addSaveBox() {
     if (document.querySelector(".sjk-save")) return;
     var box = document.createElement("section"); box.className = "sjk-save"; box.setAttribute("data-sjk", "");
-    box.innerHTML = "<b>이 페이지를 파일로 받기</b><p>사진과 글이 모두 들어 있는 HTML 파일 하나로 저장합니다. 인터넷 없이도 열리고, 영상은 인터넷이 연결되면 재생됩니다.</p>";
+    box.innerHTML = "<b>이 소개를 가져가기</b><p>블로그·카페에 올리거나, 사진과 글이 든 HTML 파일 하나로 저장합니다. 「블로그에 옮기기」는 글과 사진을 복사하고 사진을 묶어 내려받아, 네이버 글쓰기에 바로 붙여넣을 수 있게 합니다.</p>";
     var row = document.createElement("div"); row.className = "sjk-row";
-    var b = document.createElement("button"); b.type = "button"; b.className = "sjk-btn"; b.textContent = "⬇ 이 페이지 HTML로 받기";
+    var bl = document.createElement("button"); bl.type = "button"; bl.className = "sjk-btn"; bl.textContent = "📋 블로그에 옮기기";
+    bl.addEventListener("click", function () { blogExport(bl); });
+    var b = document.createElement("button"); b.type = "button"; b.className = "sjk-btn ghost"; b.textContent = "⬇ 이 페이지 HTML로 받기";
     b.addEventListener("click", function () { savePage(location.href, null, b); });
     var r = document.createElement("a"); r.className = "sjk-btn ghost"; r.href = reviseHref("", null); r.textContent = "✎ 수정 요청하기";
-    row.appendChild(b); row.appendChild(r); box.appendChild(row);
+    row.appendChild(bl); row.appendChild(b); row.appendChild(r); box.appendChild(row);
     var anchor = document.getElementById("jgsh") || document.querySelector("footer") || document.getElementById("jg-copyright");
     if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(box, anchor); else document.body.appendChild(box);
   }
@@ -174,7 +181,154 @@
     }
   }
 
-  window.sjKit = { time: time, pause: pause, savePage: savePage, ytId: ytId, ensureApi: ensureApi };
+  /* ---- 블로그에 옮기기: 본문·사진·영상 링크를 블로그용으로 복사 + 사진 zip + 네이버 글쓰기 ---- */
+  function txt(el) { if (!el) return ""; var c = el.cloneNode(true); var brs = c.querySelectorAll ? c.querySelectorAll("br") : []; for (var i = 0; i < brs.length; i++) brs[i].replaceWith(" "); return (c.textContent || "").replace(/\s+/g, " ").trim(); }
+  function heroTitle() {
+    var ko = document.querySelector(".hero .ko") || document.querySelector("h1");
+    var line = document.querySelector(".hero .line");
+    return { title: txt(ko) || document.title.replace(/\s*[—·|].*$/, "").trim(), sub: txt(line) };
+  }
+  // 고객 채널(제주그래퍼·유튜브·구글·네이버·플랫폼 제외한 외부 링크 = 고객 소유). 페이지에 있는 값만 쓴다.
+  function customerLinks() {
+    var out = [], seen = {};
+    document.querySelectorAll("a[href]").forEach(function (a) {
+      if (a.closest("#jgsh,#jg-copyright,.sjk-save,[data-sjk],footer")) return;
+      var abs; try { abs = new URL(a.getAttribute("href"), location.href); } catch (e) { return; }
+      if (!/^https?:$/.test(abs.protocol)) return;
+      var host = abs.hostname.replace(/^www\./, "");
+      if (/(^|\.)jejugrapher\.com$/.test(host)) return;
+      if (/(youtube\.com|youtu\.be|google\.com|googleusercontent\.com|gstatic\.com|naver\.com|facebook\.com|tiktok\.com)$/.test(host)) return;
+      if (seen[abs.href]) return; seen[abs.href] = 1;
+      out.push({ href: abs.href, text: txt(a) || host });
+    });
+    return out;
+  }
+  // 본문 추출: SHORT JEJU 표기·크레딧·저작권·공유·도구는 빼고, 글/사진/영상만 순서대로
+  function gatherBlog() {
+    var photos = [], htmlParts = [], textParts = [], vids = [], pn = 0, seenImg = {};
+    var ht = heroTitle();
+    var nodes = document.querySelectorAll("header.hero img, h2, h3, figure, .plate, .passage > p, .info dl, .end .q, iframe[src]");
+    nodes.forEach(function (el) {
+      if (el.closest("#jgsh,#jg-copyright,.sjk-save,[data-sjk],footer")) return;
+      // 사진
+      var img = el.tagName === "IMG" ? el : el.querySelector ? el.querySelector("img") : null;
+      if (img && !img.classList.contains("logo")) {
+        var abs = absURL(img.getAttribute("src"), location.href);
+        if (sameOrigin(abs) && !seenImg[abs]) {
+          seenImg[abs] = 1; pn++;
+          var cap = txt(el.querySelector ? el.querySelector("figcaption,.tag") : null) || img.getAttribute("alt") || "";
+          cap = cap.replace(/사진\s*다이브비앤비.*$/, "").trim();
+          photos.push({ n: pn, url: abs, name: "사진 " + pn + ".jpg", cap: cap });
+          htmlParts.push('<p><strong>[사진 ' + pn + ']</strong>' + (cap ? " " + esc(cap) : "") + "</p>");
+          htmlParts.push('<p><img src="' + esc(abs) + '" alt="' + esc(cap) + '" style="max-width:100%"></p>');
+          textParts.push("[사진 " + pn + "]" + (cap ? " " + cap : ""));
+        }
+        if (el.tagName === "IMG" || (img && el.querySelector("figcaption,.tag"))) return;
+      }
+      // 영상
+      if (el.tagName === "IFRAME") {
+        var v = ytId(el.getAttribute("src"));
+        if (v && vids.indexOf(v) < 0) {
+          vids.push(v);
+          htmlParts.push('<p>영상 보기: <a href="https://www.youtube.com/watch?v=' + v + '">youtube.com/watch?v=' + v + "</a></p>");
+          textParts.push("영상 보기: https://www.youtube.com/watch?v=" + v);
+        }
+        return;
+      }
+      // 글
+      var t = txt(el);
+      if (!t || t.length < 2) return;
+      if (/^(SHORT JEJU|사진\b|화면\b|숫자는|가격은|소개 내용)/.test(t) || /확인\)\.?$/.test(t) || /저작권|무단|All rights/.test(t)) return;
+      if (el.tagName === "H2" || el.tagName === "H3") { htmlParts.push("<h3>" + esc(t) + "</h3>"); textParts.push("\n■ " + t); }
+      else if (el.classList && el.classList.contains("q")) { htmlParts.push("<p><strong>" + esc(t) + "</strong></p>"); textParts.push(t); }
+      else if (el.tagName === "DL") {
+        var dd = [];
+        el.querySelectorAll("dt").forEach(function (dt) { var v2 = dt.nextElementSibling; dd.push(txt(dt) + " — " + txt(v2)); });
+        dd.forEach(function (line) { if (!/바로가기/.test(line)) { htmlParts.push("<p>" + esc(line) + "</p>"); textParts.push(line); } });
+      } else { htmlParts.push("<p>" + esc(t) + "</p>"); textParts.push(t); }
+    });
+    return { ht: ht, photos: photos, htmlParts: htmlParts, textParts: textParts, vids: vids, links: customerLinks() };
+  }
+  function esc(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function buildBlog(g) {
+    var linkLineH = g.links.map(function (l) { return '<a href="' + esc(l.href) + '">' + esc(l.text) + "</a>"; }).join(" · ");
+    var linkLineT = g.links.map(function (l) { return l.text + " " + l.href; }).join(" · ");
+    var H = [], T = [];
+    H.push("<h2>" + esc(g.ht.title) + "</h2>"); T.push(g.ht.title);
+    if (g.ht.sub) { H.push("<p>" + esc(g.ht.sub) + "</p>"); T.push(g.ht.sub); }
+    if (linkLineH) { H.push("<p>" + linkLineH + "</p>"); T.push(linkLineT); }
+    H.push.apply(H, g.htmlParts); T.push.apply(T, g.textParts);
+    if (linkLineH) { H.push("<p>" + linkLineH + "</p>"); T.push("\n" + linkLineT); }
+    H.push("<p>제작 제주그래퍼</p>"); T.push("제작 제주그래퍼");
+    return { html: H.join("\n"), text: T.join("\n\n") };
+  }
+  /* 최소 ZIP(무압축 store) — 한글 파일명 UTF-8 플래그 */
+  function u16(n) { return [n & 255, (n >> 8) & 255]; }
+  function u32(n) { return [n & 255, (n >> 8) & 255, (n >> 16) & 255, (n >> 24) & 255]; }
+  var CRCT = (function () { var t = [], c; for (var n = 0; n < 256; n++) { c = n; for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  function crc32(buf) { var c = 0xFFFFFFFF; for (var i = 0; i < buf.length; i++) c = (c >>> 8) ^ CRCT[(c ^ buf[i]) & 0xFF]; return (c ^ 0xFFFFFFFF) >>> 0; }
+  function zipStore(files) {
+    var enc = new TextEncoder(), parts = [], central = [], offset = 0;
+    files.forEach(function (f) {
+      var name = enc.encode(f.name), crc = crc32(f.data), sz = f.data.length;
+      var local = [].concat(u32(0x04034b50), u16(20), u16(0x0800), u16(0), u16(0), u16(0), u32(crc), u32(sz), u32(sz), u16(name.length), u16(0));
+      parts.push(new Uint8Array(local), name, f.data);
+      central.push(new Uint8Array([].concat(u32(0x02014b50), u16(20), u16(20), u16(0x0800), u16(0), u16(0), u16(0), u32(crc), u32(sz), u32(sz), u16(name.length), u16(0), u16(0), u16(0), u16(0), u32(0), u32(offset))), name);
+      offset += local.length + name.length + sz;
+    });
+    var cdLen = 0; central.forEach(function (p) { cdLen += p.length; });
+    var end = new Uint8Array([].concat(u32(0x06054b50), u16(0), u16(0), u16(files.length), u16(files.length), u32(cdLen), u32(offset), u16(0)));
+    return new Blob(parts.concat(central, [end]), { type: "application/zip" });
+  }
+  async function blogExport(btn) {
+    var label = btn ? btn.textContent : "";
+    var say = function (s) { if (btn) btn.textContent = s; };
+    try {
+      if (btn) btn.disabled = true; say("글·사진 챙기는 중…");
+      var g = gatherBlog(), out = buildBlog(g);
+      // 1) 클립보드: HTML + 텍스트
+      var ok = false;
+      try {
+        if (navigator.clipboard && window.ClipboardItem) {
+          await navigator.clipboard.write([new ClipboardItem({ "text/html": new Blob([out.html], { type: "text/html" }), "text/plain": new Blob([out.text], { type: "text/plain" }) })]);
+          ok = true;
+        } else if (navigator.clipboard) { await navigator.clipboard.writeText(out.text); ok = true; }
+      } catch (e) { try { await navigator.clipboard.writeText(out.text); ok = true; } catch (e2) {} }
+      // 2) 사진 zip
+      say("사진 담는 중… 0/" + g.photos.length);
+      var files = [], got = 0;
+      for (var i = 0; i < g.photos.length; i++) {
+        try { var r = await fetch(g.photos[i].url, { credentials: "omit" }); var ab = new Uint8Array(await r.arrayBuffer()); files.push({ name: g.photos[i].name, data: ab }); } catch (e) {}
+        got++; say("사진 담는 중… " + got + "/" + g.photos.length);
+      }
+      if (files.length) {
+        var slug = (location.pathname.replace(/\/index\.html$/, "").replace(/^\/|\/$/g, "").split("/").pop()) || "page";
+        var zb = zipStore(files), a = document.createElement("a"); a.href = URL.createObjectURL(zb); a.download = slug + "_사진.zip";
+        document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+      }
+      // 3) 안내 + 네이버 글쓰기
+      blogGuide(g.photos.length, ok);
+      say(ok ? "복사했습니다 ✓" : "사진만 받았습니다(글은 아래 안내대로)");
+      setTimeout(function () { say(label); if (btn) btn.disabled = false; }, 5000);
+    } catch (e) { say("옮기지 못했습니다. 다시 눌러 주세요."); if (btn) btn.disabled = false; setTimeout(function () { say(label); }, 4000); }
+  }
+  function blogGuide(nPhotos, copied) {
+    var old = document.getElementById("sjk-guide"); if (old) old.remove();
+    var w = document.createElement("div"); w.id = "sjk-guide"; w.setAttribute("data-sjk", "");
+    w.innerHTML =
+      '<div class="sjk-gbox"><button type="button" class="sjk-gx" aria-label="닫기">×</button>' +
+      "<b>블로그·카페에 옮기는 순서</b>" +
+      "<ol><li>네이버 글쓰기에서 <b>붙여넣기</b>(" + (copied ? "이미 복사됨 · " : "") + "⌘/Ctrl+V). 제목·글·사진·영상 링크가 들어갑니다.</li>" +
+      "<li>사진이 <b>[사진 1]</b>·[OBJ]로 보이면, 받은 <b>사진 zip</b>의 같은 번호 사진을 그 자리에 올리세요" + (nPhotos ? " (사진 " + nPhotos + "장)" : "") + ".</li>" +
+      "<li>영상은 붙인 <b>유튜브 링크</b>를 한 줄 띄우면 네이버에서 자동으로 재생틀이 됩니다.</li></ol>" +
+      '<div class="sjk-row"><a class="sjk-btn" href="https://blog.naver.com/GoBlogWrite.naver" target="_blank" rel="noopener">네이버 블로그 글쓰기 열기</a>' +
+      '<a class="sjk-btn ghost" href="https://section.cafe.naver.com/" target="_blank" rel="noopener">네이버 카페 열기</a></div></div>';
+    document.body.appendChild(w);
+    w.querySelector(".sjk-gx").addEventListener("click", function () { w.remove(); });
+    w.addEventListener("click", function (e) { if (e.target === w) w.remove(); });
+  }
+
+  window.sjKit = { time: time, pause: pause, savePage: savePage, ytId: ytId, ensureApi: ensureApi, blogExport: blogExport };
 
   function auto() {
     var on = /^\/shortjeju\/[^/]+\//.test(location.pathname) || !!document.querySelector('meta[name="sj-kit"][content="auto"]');

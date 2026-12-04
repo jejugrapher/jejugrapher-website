@@ -1686,16 +1686,26 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
     const sel = document.createElement("select"); (window.__states || []).forEach(s => { const o = document.createElement("option"); o.value = s; o.textContent = s; if (s === post["상태"]) o.selected = true; sel.append(o); });
     const paySel = document.createElement("select"); (window.__pays || []).forEach(s => { const o = document.createElement("option"); o.value = s; o.textContent = s; if (s === post["결제상태"]) o.selected = true; paySel.append(o); });
     const deliver = document.createElement("input"); deliver.type = "text"; deliver.value = post["완성본링크"] || ""; deliver.placeholder = "완성 영상 링크(구글 드라이브 등)";
-    const memo = document.createElement("textarea"); memo.value = post["제주그래퍼메모"] || ""; memo.placeholder = "의뢰자에게 보일 메모";
+    // 메모에서 견적서 줄(견적서 + 구글 드라이브 주소)을 떼어 별도 칸으로. 나머지 메모는 그대로 보존한다.
+    const memoRaw0 = post["제주그래퍼메모"] || "";
+    let quoteVal = "", memoRest = memoRaw0;
+    { const ml = memoRaw0.split("\n");
+      const qi = ml.findIndex(l => l.indexOf("견적서") >= 0 && /https:\/\/[^\s"'<>]*(?:drive|docs)\.google\.com\//.test(l));
+      if (qi >= 0) { const mm = ml[qi].match(/https:\/\/[^\s"'<>]*(?:drive|docs)\.google\.com\/[^\s"'<>]+/); quoteVal = mm ? mm[0] : ""; ml.splice(qi, 1); memoRest = ml.join("\n").trim(); } }
+    const quote = document.createElement("input"); quote.type = "text"; quote.value = quoteVal; quote.placeholder = "견적서 PDF 구글 드라이브 주소(보기/공유 링크)";
+    const memo = document.createElement("textarea"); memo.value = memoRest; memo.placeholder = "의뢰자에게 보일 메모";
     const row = (label, node) => { const r = el("div", "admin-row"); r.append(el("span", "label", label), node); return r; };
-    box.append(row("상태", sel), row("결제", paySel), row("완성본 링크", deliver), row("메모", memo));
+    box.append(row("상태", sel), row("결제", paySel), row("완성본 링크", deliver), row("견적서 PDF", quote), row("메모", memo));
+    box.append(el("div", "hint", "견적서 PDF 주소를 넣으면, 이 글을 비밀번호로 연 의뢰인과 관리자에게 「⬇ 견적서 받기(PDF)」 버튼이 접수 단계에서도 바로 보입니다. 공개 글·목록에는 금액·주소·존재 여부가 나오지 않습니다."));
     if (post["상태"] === "수정중") box.append(el("div", "hint", "수정 요청을 반영해 고친 영상을 올렸으면 상태를 '검수중'으로 바꾸고, 메모에 무엇을 고쳤는지 적어 주세요. 두 번째 수정부터는 결제(고친 영상 길이 1분당 10,000원, 1분 단위 올림)를 확인하세요."));
     const save = el("button", "btn small", "저장"); save.type = "button";
     const rst = el("span", "status-line");
     save.addEventListener("click", async () => {
       save.disabled = true; rst.textContent = "저장 중…";
       try {
-        await call("adminSet", { adminPw, id: post.id, fields: { "상태": sel.value, "결제상태": paySel.value, "완성본링크": deliver.value.trim(), "제주그래퍼메모": memo.value.trim() } });
+        const qv = quote.value.trim(), rest = memo.value.trim();
+        const finalMemo = (qv ? "견적서 " + qv + (rest ? "\n" : "") : "") + rest;
+        await call("adminSet", { adminPw, id: post.id, fields: { "상태": sel.value, "결제상태": paySel.value, "완성본링크": deliver.value.trim(), "제주그래퍼메모": finalMemo } });
         rst.textContent = "저장했습니다.";
         await loadAdmin(); const f = window.__adminCache[post.id]; if (f) renderPost(f, true);
       } catch (e) { rst.textContent = errText(e); } finally { save.disabled = false; }
