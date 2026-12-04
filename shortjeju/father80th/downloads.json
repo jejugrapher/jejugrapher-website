@@ -143,15 +143,27 @@
  ],
  "videos": [
   {
-   "label": "최종본 A (v09) · 버스가 제주 풍경 속으로 떠나는 장면 (8분 4초)",
+   "label": "최종본 A (v10) · 버스가 제주 풍경 속으로 떠나는 장면 (7분 55초)",
    "date": "2026-12-05",
    "final": true,
+   "url": "https://drive.usercontent.google.com/download?id=1mAuA1N0VAGdZql5ErHzezCcJ1-AfSlza&export=download&confirm=t"
+  },
+  {
+   "label": "최종본 B (v09) · 버스 출발 장면 없이 실제 사진 (7분 52초)",
+   "date": "2026-12-05",
+   "final": true,
+   "url": "https://drive.usercontent.google.com/download?id=1YqlhKjsRm8MTGy6LOEmc9J_AnLTS_CkT&export=download&confirm=t"
+  },
+  {
+   "label": "이전 버전 · 최종본 A · 12월 5일 새벽 (v09) · 버스가 제주 풍경 속으로 떠나는 장면 (8분 4초)",
+   "date": "2026-12-05",
+   "final": false,
    "url": "https://drive.usercontent.google.com/download?id=1nzcbUSLSbtq4_MeA9kIL1VG7TG3pYnXP&export=download&confirm=t"
   },
   {
-   "label": "최종본 B (v08) · 버스 출발 장면 없이 실제 사진 (8분 1초)",
+   "label": "이전 버전 · 최종본 B · 12월 5일 새벽 (v08) · 버스 출발 장면 없이 실제 사진 (8분 1초)",
    "date": "2026-12-05",
-   "final": true,
+   "final": false,
    "url": "https://drive.usercontent.google.com/download?id=1S5KTa9DqgEW_vyDOGm9NM2P7oZGghs1J&export=download&confirm=t"
   },
   {
