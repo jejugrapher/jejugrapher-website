@@ -382,7 +382,7 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
       <span>가로 <b>롱폼</b> 1편 또는 세로 <b>숏폼</b> 2편</span>
       <span><b>기본 5만원</b> · 영상 1분 분량</span>
       <span>1분 넘으면 <b>1분당 +5만</b></span>
-      <span>자료 <b>5GB</b>까지</span>
+      <span>자료 <b>10GB</b>까지</span>
     </div>
   </div>
 
@@ -433,7 +433,7 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
         <p><b>수정은 한 번 무료</b>이고, 그 뒤로는 <b>고치는 영상 길이 1분당 1만 원</b>입니다. 1분이 안 되는 부분은 1분으로 셉니다. 예) 1분 20초 영상 → 2만 원, 세로 30초 → 1만 원.</p>
         <p>지금은 시범 테스트 기간입니다. 낮은 비용으로 제작을 시험해 보는 때라, 작업이 어느 정도 쌓이면 가격을 다시 정해 올릴 예정입니다.</p>
         <p>의뢰가 접수되면 제주그래퍼가 확인해 안내드리고, 입금이 확인되면 제작을 시작합니다. 완성된 영상은 '내 의뢰' 게시판에서 열어 확인하고 받으실 수 있습니다.</p>
-        <p>자료는 의뢰 한 건에 5GB까지 올리실 수 있습니다. 보내 주신 실사 자료를 바탕으로 AI가 자동 제작합니다. <b>현장 촬영·맞춤 제작·편집 의뢰는 <a href="https://jejugrapher.com">제주그래퍼</a>에서 따로 진행해 주세요.</b></p>
+        <p>자료는 의뢰 한 건에 10GB까지 올리실 수 있습니다. 보내 주신 실사 자료를 바탕으로 AI가 자동 제작합니다. <b>현장 촬영·맞춤 제작·편집 의뢰는 <a href="https://jejugrapher.com">제주그래퍼</a>에서 따로 진행해 주세요.</b></p>
         <p>완성된 영상을 제주그래퍼가 만드는 여행자 지도 <a href="https://jajumap.com" target="_blank" rel="noopener">제주맵</a>에도 올리길 원하시면, 의뢰하실 때 말씀해 주세요.</p>
         <p>사진과 글을 쓰는 데 필요한 동의는 의뢰하시는 분이 받아 주세요.</p>
       </div>
@@ -568,11 +568,11 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
           <fieldset>
             <legend>사진·영상 올리기</legend>
             <div class="field">
-              <span class="label">보내 주실 사진·영상 <span class="hint">(최대 5GB · 여러 개 · 지금 고르시면 접수와 함께 올라갑니다)</span></span>
+              <span class="label">보내 주실 사진·영상 <span class="hint">(최대 10GB · 여러 개 · 지금 고르시면 접수와 함께 올라갑니다)</span></span>
               <div class="drop" id="dropZone" tabindex="0" role="button" aria-label="사진·영상 고르기 또는 끌어다 놓기">
                 <input type="file" id="f-files" multiple accept="image/*,video/*" hidden>
                 <div class="drop-main">여기로 사진·영상을 끌어다 놓거나 <span class="drop-pick">눌러서 고르기</span></div>
-                <div class="drop-sub hint">사진·영상 · 한 의뢰에 5GB까지</div>
+                <div class="drop-sub hint">사진·영상 · 한 의뢰에 10GB까지</div>
               </div>
               <div class="filelist" id="fileList" hidden></div>
               <div class="hint filesum" id="fileSum" hidden></div>
@@ -702,7 +702,8 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
     }
     return s;
   };
-  const LIMIT = 5 * 1024 ** 3;
+  // 2026-12-04 사용자 지시: 화면에는 10GB로 안내하고 실제로는 15GB까지 받는다(백엔드 LIMIT_BYTES 와 같음)
+  const LIMIT = 15 * 1024 ** 3, LIMIT_TXT = "10GB";
   // 가족 전용 페이지에서 들어온 글(제목 앞 〔가족〕)은 공개 게시판·찾기·바로가기 어디에도 보이지 않는다(관리자만)
   const isFam = (p) => String((p && p["제목"]) || "").startsWith("〔가족〕");
 
@@ -725,7 +726,7 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
     return j;
   }
   const errText = (e) => e.code === "wrong_password" ? "비밀번호가 맞지 않습니다."
-    : e.code === "quota" ? "의뢰 1건당 5GB까지 올릴 수 있습니다."
+    : e.code === "quota" ? "의뢰 1건당 " + LIMIT_TXT + "까지 올릴 수 있습니다."
     : (e.message && (e.code === "server" || e.code === "not_found")) ? e.message
     : (e.message || "연결하지 못했습니다. 잠시 후 다시 시도해 주세요.");
 
@@ -886,7 +887,7 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
     b2.append(dl); c.append(b2);
 
     // 업로드한 자료 + 올리기(의뢰자 본인만)
-    const b3 = el("div", "block"); b3.append(el("h4", null, "올린 자료 · " + mb(post.usedBytes || 0) + " / 5GB"));
+    const b3 = el("div", "block"); b3.append(el("h4", null, "올린 자료 · " + mb(post.usedBytes || 0) + " / " + LIMIT_TXT));
     const ul = el("div", "up-list");
     (post.uploads || []).forEach(u => { const t = "· " + u["파일명"] + " (" + mb(u["크기"] || 0) + ")"; const id = String(u["파일id"] || ""); const d = el("div"); if (isAdmin && /^[\w-]{15,}$/.test(id)) { const a = document.createElement("a"); a.href = "https://drive.google.com/file/d/" + id + "/view"; a.target = "_blank"; a.rel = "noopener"; a.textContent = t; d.append(a); } else d.textContent = t; ul.append(d); });
     if (!(post.uploads || []).length) ul.append(el("div", "hint", "아직 올린 자료가 없습니다."));
@@ -964,7 +965,7 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
   }
   const REV_CATS = ["글자·자막", "사진·장면 바꾸기", "빼 주세요", "소리·음악", "순서·길이", "기타"];
   const REV_FLOW = ["접수", "제작중", "검수중", "수정중", "완료"];
-  const REV_MAX = 1850; // 백엔드가 2000자에서 자른다(앞머리 포함)
+  const REV_MAX = 44000; // 백엔드가 45,000자에서 자른다(앞머리 포함, 시트 칸 한도 50,000자). 더 길면 배치ID로 나눠 보낸다
   const tfmt = (s) => { s = Math.max(0, Math.floor(Number(s) || 0)); const hh = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (hh ? hh + ":" + String(m).padStart(2, "0") : m) + ":" + String(x).padStart(2, "0"); };
   const tparse = (t) => /^\d+(:\d{1,2}){1,2}$/.test(t || "") ? t.split(":").reduce((a, b) => a * 60 + Number(b), 0) : null;
   const cleanLab = (s) => String(s || "").replace(/[·—\n]/g, " ").replace(/\s+/g, " ").trim();
@@ -1045,8 +1046,8 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
 
   /* 첨부 — 파일은 보내기를 누를 때 올라간다 */
   const ATT_EXT = "jpg jpeg png gif webp heic heif bmp tif tiff avif dng mp4 mov m4v avi mkv webm mts m2ts 3gp mp3 wav m4a aac pdf hwp hwpx doc docx ppt pptx xls xlsx csv txt rtf ai psd".split(" ");
-  const ATT_MAX = 2 * 1024 ** 3, ATT_COUNT = 30;
-  const ATT_HELP = "사진·영상·음성·PDF·한글·워드·엑셀·파워포인트 · 파일 하나 2GB, 한 번 요청에 " + ATT_COUNT + "개까지";
+  const ATT_MAX = 15 * 1024 ** 3, ATT_COUNT = 30; // 파일 하나도 표시 10GB · 실제 15GB(백엔드 SJ_REV_MAX_)
+  const ATT_HELP = "사진·영상·음성·PDF·한글·워드·엑셀·파워포인트 · 파일 하나 " + LIMIT_TXT + ", 한 번 요청에 " + ATT_COUNT + "개까지";
   const fsz = (b) => b < 1048576 ? Math.max(1, Math.round(b / 1024)) + "KB" : mb(b);
   const attList = (g) => (rv && rv.files && g != null && rv.files[g]) || [];
   const attN = (g) => attList(g).length;
@@ -1079,11 +1080,11 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
     const ext = (f.name.match(/\.([^.]+)$/) || [])[1];
     if (!ext || !ATT_EXT.includes(ext.toLowerCase())) return "받을 수 없는 형식입니다. (" + ATT_HELP + ")";
     if (!f.size) return "빈 파일입니다.";
-    if (f.size > ATT_MAX) return "파일이 2GB를 넘습니다(" + mb(f.size) + "). 구글 드라이브 등에 올린 뒤 「자료 링크」 칸에 주소를 적어 주세요.";
+    if (f.size > ATT_MAX) return "파일이 " + LIMIT_TXT + "를 넘습니다(" + mb(f.size) + "). 구글 드라이브 등에 올린 뒤 「자료 링크」 칸에 주소를 적어 주세요.";
     let n = 0, sum = rv.post.usedBytes || 0;
     attGroups().concat(Object.keys(rv.files).map(Number)).filter((g, i, a) => a.indexOf(g) === i).forEach(g => attList(g).forEach(e => { n++; if (e.st !== "ok") sum += e.size; }));
     if (n >= ATT_COUNT) return "한 번 요청에 " + ATT_COUNT + "개까지 붙일 수 있습니다. 나머지는 자료 링크로 알려 주세요.";
-    if (sum + f.size > LIMIT) return "이 의뢰의 자료 용량(5GB)을 넘습니다. 큰 파일은 자료 링크로 알려 주세요.";
+    if (sum + f.size > LIMIT) return "이 의뢰의 자료 용량(" + LIMIT_TXT + ")을 넘습니다. 큰 파일은 자료 링크로 알려 주세요.";
     return "";
   }
   function attDraw(g) { const u = rv && rv.attUI && rv.attUI[g]; if (u) u.forEach(f => f()); }
@@ -1564,7 +1565,7 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
       const files = [...input.files]; if (!files.length) return;
       const used = post.usedBytes || 0;
       const total = files.reduce((s, f) => s + f.size, 0);
-      if (used + total > LIMIT) { prog.innerHTML = ""; prog.append(el("div", "hint", "5GB를 넘습니다 (남은 용량 " + mb(LIMIT - used) + ").")); input.value = ""; return; }
+      if (used + total > LIMIT) { prog.innerHTML = ""; prog.append(el("div", "hint", LIMIT_TXT + "를 넘습니다. 큰 파일은 구글 드라이브 등에 올린 뒤 주소를 알려 주세요.")); input.value = ""; return; }
       label.style.pointerEvents = "none"; label.style.opacity = ".5";
       await uploadList(files, prog);
       input.value = ""; label.style.pointerEvents = ""; label.style.opacity = "";
@@ -1580,17 +1581,42 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
     if (url === "DEMO") {
       return new Promise((resolve) => { let p = 0; const t = setInterval(() => { p += 0.2; onProgress(Math.min(p, 1)); if (p >= 1) { clearInterval(t); resolve({ id: "DEMO" }); } }, 90); });
     }
-    return new Promise((resolve, reject) => {
+    // 드라이브 재개형 업로드: 256KB 배수 조각으로 보내고(마지막 조각 제외), 끊기면 서버가 받은 곳을 물어 이어서 보낸다.
+    const size = file.size, CH = window.__sjChunk || 64 * 1024 * 1024, type = file.type || "application/octet-stream";
+    const req = (body, range) => new Promise((resolve, reject) => {
       const x = new XMLHttpRequest(); x.open("PUT", url, true);
-      x.upload.onprogress = (e) => { if (e.lengthComputable) onProgress(e.loaded / e.total); };
-      x.onload = () => {
-        if (x.status === 200 || x.status === 201) { let r = null; try { r = JSON.parse(x.responseText); } catch (e) {} resolve(r || {}); }
-        else reject(new Error("upload " + x.status));
-      };
-      x.onerror = () => reject(new Error("network"));
-      x.setRequestHeader("Content-Type", file.type || "application/octet-stream");
-      x.send(file);
+      if (body) x.upload.onprogress = (e) => { if (e.lengthComputable) onProgress(Math.min(1, (pos + e.loaded) / size)); };
+      x.onload = () => resolve(x); x.onerror = x.onabort = x.ontimeout = () => reject(new Error("network"));
+      x.setRequestHeader("Content-Type", type); if (range) x.setRequestHeader("Content-Range", range);
+      x.send(body);
     });
+    const done = (x) => { let r = null; try { r = JSON.parse(x.responseText); } catch (e) {} return r || {}; };
+    const nextPos = (x, fallback) => { let g = null; try { g = x.getResponseHeader("Range"); } catch (e) {} const m = g && g.match(/bytes=0-(\d+)/); return m ? Number(m[1]) + 1 : fallback; };
+    let pos = 0, tries = 0;
+    return (async () => {
+      if (size <= CH) { // 작은 파일은 예전처럼 한 번에
+        const x = await req(file, null);
+        if (x.status === 200 || x.status === 201) { onProgress(1); return done(x); }
+        throw new Error("upload " + x.status);
+      }
+      while (true) {
+        const end = Math.min(pos + CH, size);
+        let x = null;
+        try { x = await req(file.slice(pos, end), "bytes " + pos + "-" + (end - 1) + "/" + size); } catch (e) { x = null; }
+        if (x && (x.status === 200 || x.status === 201)) { onProgress(1); return done(x); }
+        if (x && x.status === 308) { pos = nextPos(x, end); tries = 0; onProgress(pos / size); continue; }
+        if (x && x.status === 404) throw new Error("upload 404");
+        if (x && x.status >= 400 && x.status < 500 && x.status !== 408 && x.status !== 429) throw new Error("upload " + x.status);
+        if (++tries > 6) throw new Error(x ? "upload " + x.status : "network");
+        await new Promise(r => setTimeout(r, Math.min(30000, 1000 * 2 ** tries)));
+        try { // 서버가 어디까지 받았는지 확인
+          const s = await req(null, "bytes */" + size);
+          if (s.status === 200 || s.status === 201) { onProgress(1); return done(s); }
+          if (s.status === 308) pos = nextPos(s, 0);
+          else if (s.status === 404) throw new Error("upload 404");
+        } catch (e) { if (e.message === "upload 404") throw e; }
+      }
+    })();
   }
 
   /* ---- 접수 ---- */
@@ -1638,7 +1664,7 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
     });
     const total = pendingFiles.reduce((s, f) => s + f.size, 0);
     sum.hidden = false; sum.classList.toggle("over", total > LIMIT);
-    sum.textContent = "고른 자료 " + pendingFiles.length + "개 · " + mb(total) + " / 5GB" + (total > LIMIT ? " — 5GB를 넘습니다. 일부를 빼 주세요." : "");
+    sum.textContent = "고른 자료 " + pendingFiles.length + "개 · " + mb(total) + " / " + LIMIT_TXT + (total > LIMIT ? " — " + LIMIT_TXT + "를 넘습니다. 일부를 빼 주세요." : "");
     updatePwNote();
   }
   function addFiles(fileArr) {
@@ -1671,7 +1697,7 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
     if (!place) return fail(st, "무엇에 대한 영상인지 입력해 주세요.", "f-place");
     const pendTotal = pendingFiles.reduce((s, f) => s + f.size, 0);
     if (pendingFiles.length && !pw) return fail(st, "자료를 올리려면 비밀번호를 정해 주세요. 비밀번호 없는 공개 의뢰는 접수 뒤 자료를 올릴 수 없습니다.", "f-pw");
-    if (pendTotal > LIMIT) return fail(st, "고른 자료가 5GB를 넘습니다. 일부를 빼고 다시 시도해 주세요.", "f-files");
+    if (pendTotal > LIMIT) return fail(st, "고른 자료가 " + LIMIT_TXT + "를 넘습니다. 일부를 빼고 다시 시도해 주세요.", "f-files");
     const narr = radio("narration") || "추천에 맡김";
     let narrLine = "[나레이션] " + narr;
     let voiceObj = null;
