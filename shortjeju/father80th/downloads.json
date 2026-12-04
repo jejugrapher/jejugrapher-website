@@ -143,15 +143,33 @@
  ],
  "videos": [
   {
-   "label": "최종본 ① 시나리오판 (6분 13초 · 내레이션)",
+   "label": "최종본 ① 시나리오판 (6분 13초)",
    "date": "2026-12-04",
    "final": true,
+   "url": "https://drive.usercontent.google.com/download?id=1gJUXUZy0XvDRedc26KDxJy8MAgTcSJUa&export=download&confirm=t"
+  },
+  {
+   "label": "최종본 ② 영화판 (5분 22초)",
+   "date": "2026-12-04",
+   "final": true,
+   "url": "https://drive.usercontent.google.com/download?id=1ar2aJdnFj4xwb4vZuPzxEAPz81zlD86l&export=download&confirm=t"
+  },
+  {
+   "label": "최종본 ③ 일대기 영화 (3분 32초 · 수정 17건 반영)",
+   "date": "2026-12-04",
+   "final": true,
+   "url": "https://drive.usercontent.google.com/download?id=1jZ9M3Us4Ih46-fEh6CedSiP_1OR_omO1&export=download&confirm=t"
+  },
+  {
+   "label": "이전 버전 · 시나리오판 3차 (6분 13초, 내레이션)",
+   "date": "2026-12-04",
+   "final": false,
    "url": "https://drive.usercontent.google.com/download?id=1HVop-GCjZbhl_z4_Tjgxg4Q04q14P39Z&export=download&confirm=t"
   },
   {
-   "label": "최종본 ② 영화판 (5분 22초 · 내레이션)",
+   "label": "이전 버전 · 영화판 3차 (5분 22초, 내레이션)",
    "date": "2026-12-04",
-   "final": true,
+   "final": false,
    "url": "https://drive.usercontent.google.com/download?id=1-bbpiTB-6Ix98vscd35yX1Ze6jOsGKHQ&export=download&confirm=t"
   },
   {
