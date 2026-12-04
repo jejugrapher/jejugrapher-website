@@ -315,6 +315,21 @@ dl.kv dt{color:var(--muted)}dl.kv dd{margin:0;white-space:pre-wrap}
 .rvh-round.new{border:2px solid var(--terra)}
 .rvh-head{font-size:13.5px;color:var(--muted);margin-bottom:6px}
 .rvh-head b{color:var(--terra)}
+.rvh-big{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-bottom:8px}
+.rvh-big b{font-size:19px;color:var(--navy)}
+.rvh-big .cnt{font-size:24px;font-weight:700;color:var(--terra)}
+.rvh-big .st{font-size:13px;border-radius:999px;padding:2px 10px;background:var(--soft);color:var(--navy)}
+.rvh-big .st.ing{background:var(--terra);color:#fff}
+details.rvh-round{padding:0}
+details.rvh-round>summary,details.rvh-prior>summary{cursor:pointer;list-style:none;padding:12px 14px;font-size:14.5px;color:var(--muted)}
+details.rvh-round>summary::-webkit-details-marker,details.rvh-prior>summary::-webkit-details-marker{display:none}
+details.rvh-round>summary::before,details.rvh-prior>summary::before{content:"▸ ";color:var(--navy)}
+details[open].rvh-round>summary::before,details[open].rvh-prior>summary::before{content:"▾ "}
+details.rvh-round>summary b{color:var(--navy)}
+details.rvh-round>.rvh-row{margin:0 14px}
+details.rvh-round[open]{padding-bottom:8px}
+details.rvh-prior{margin-top:10px;border-top:1px solid var(--line)}
+details.rvh-prior>summary{padding:10px 0 4px}
 .rvh-row{display:grid;grid-template-columns:82px 1fr;gap:10px;padding:8px 0;border-top:1px dashed var(--line);font-size:15px}
 .rvh-head+.rvh-row{border-top:0}
 .rvh-row .tm{font-weight:600;color:var(--navy);font-variant-numeric:tabular-nums}
@@ -930,7 +945,7 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
     if ((post.logs || []).length) {
       const b5 = el("div", "block"); b5.append(el("h4", null, "진행 기록"));
       const lg = el("div", "log-list");
-      post.logs.forEach(l => { const m = String(l["내용"] || "").match(/^수정 요청\((\d+)회\):\s*([\s\S]*)$/); const txt = m ? "수정 요청(" + m[1] + "회) " + revParse(m[2]).length + "건 — 내용은 위 수정 요청 내역에" : l["내용"]; lg.append(el("div", null, fmtDate(l["일시"]) + " · " + l["작성"] + " — " + txt)); });
+      post.logs.forEach(l => { const m = String(l["내용"] || "").match(/^수정 요청\((\d+)회\):\s*([\s\S]*)$/); const rr = m ? revRounds(post).find(x => String(x.n) === m[1]) : null; const txt = m ? m[1] + "차 수정 요청 " + (rr ? rr.fresh.length : revParse(m[2]).length) + "건 — 내용은 위 수정 요청 내역에" : l["내용"]; lg.append(el("div", null, fmtDate(l["일시"]) + " · " + l["작성"] + " — " + txt)); });
       b5.append(lg); c.append(b5);
     }
     show("viewPost");
@@ -1043,8 +1058,19 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
       else out.push({ n: 0, when: r.when, items: r.items.slice(), batch: r.batch });
     });
     out.forEach((r, i) => r.n = i + 1);
+    // 이미 반영한 항목 가르기(데이터는 그대로, 화면만): ① 앞 회차와 같은 항목 ② 게시판 밖으로 먼저 받아 반영한 항목(REV_PRIOR)
+    const seen = new Set(), key = (it) => (it.tl || "") + "|" + String(it.x || "").replace(/\s+/g, " ").trim();
+    out.forEach(r => {
+      const ex = ((REV_PRIOR[post.id] || {})[r.n]) || null;
+      r.prior = []; r.fresh = [];
+      r.items.forEach((it, k) => ((ex && k + 1 >= ex.from[0] && k + 1 <= ex.from[1]) || seen.has(key(it)) ? r.prior : r.fresh).push(it));
+      r.priorNote = ex ? ex.note : "앞 회차와 같은 요청";
+      r.items.forEach(it => seen.add(key(it)));
+    });
     return out;
   };
+  // 게시판 글자 한도 때문에 카카오톡 등으로 먼저 받아 반영한 뒤, 같은 내용이 다음 수정 요청에 함께 적혀 온 경우(게시물 id → 회차 → 그 회차 안 순번 범위)
+  const REV_PRIOR = { "SJ20261130-213447": { 2: { from: [1, 21], note: "12월 4일 카카오톡으로 먼저 받아 반영한 요청" } } };
   const revCount = (post) => revRounds(post).length;   // 나눠 보낸 것은 1회로 셈(요금·표시 공통)
 
   /* 첨부 — 파일은 보내기를 누를 때 올라간다 */
@@ -1152,11 +1178,21 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
     const rounds = revRounds(post); if (!rounds.length) return null;
     const byLabel = {}; (vids || []).forEach(v => byLabel[v.label] = v);
     const wrap = el("div", "rvh");
+    const day = (w) => { const m = String(w).match(/^\d{4}-(\d{2})-(\d{2})/); return m ? Number(m[1]) + "월 " + Number(m[2]) + "일" : w; };
     rounds.slice().reverse().forEach((r, i) => {
-      const box = el("div", "rvh-round" + (i === 0 && post["상태"] === "수정중" ? " new" : ""));
-      const hd = el("div", "rvh-head"); hd.append(el("b", null, r.n + "번째 수정 요청"), document.createTextNode(" · " + r.when + " · " + r.items.length + "건" + (i === 0 && post["상태"] === "수정중" ? " · 반영 중" : "")));
-      box.append(hd);
-      r.items.forEach(it => {
+      const latest = i === 0, ing = latest && post["상태"] === "수정중";
+      let box;
+      if (latest) {
+        box = el("div", "rvh-round" + (ing ? " new" : ""));
+        const hd = el("div", "rvh-big");
+        hd.append(el("b", null, r.n + "차 수정 요청"), el("span", "rvh-head", "(" + day(r.when) + ")"), el("span", "cnt", r.fresh.length + "건"), el("span", "st" + (ing ? " ing" : ""), ing ? "반영 중" : "반영 완료"));
+        box.append(hd);
+      } else {
+        box = document.createElement("details"); box.className = "rvh-round";
+        const sm = document.createElement("summary"); sm.append(el("b", null, r.n + "차 수정 요청"), document.createTextNode(" (" + day(r.when) + ") — " + r.fresh.length + "건 · 반영 완료"));
+        box.append(sm);
+      }
+      const row1 = (it, into) => {
         const row = el("div", "rvh-row");
         const v = it.tags.map(t => byLabel[t]).find(Boolean) || ((vids || []).length === 1 ? vids[0] : null);
         let tm;
@@ -1166,8 +1202,14 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
         if (it.tags.length) body.append(el("span", "tg", it.tags.join(" · ")));
         linkText(body, it.x);
         const at = it.g ? attOf(post, r.n, it.g) : []; if (at.length) body.append(attShow(at));
-        row.append(tm, body); box.append(row);
-      });
+        row.append(tm, body); into.append(row);
+      };
+      r.fresh.forEach(it => row1(it, box));
+      if (r.prior.length) {
+        const pd = document.createElement("details"); pd.className = "rvh-prior";
+        const sm = document.createElement("summary"); sm.textContent = "함께 적혀 온 이전 요청 " + r.prior.length + "건 · 반영 완료 (" + r.priorNote + ")";
+        pd.append(sm); r.prior.forEach(it => row1(it, pd)); box.append(pd);
+      }
       const all = attOf(post, r.n, 0);
       if (all.length) { const row = el("div", "rvh-row"), b = el("div"); b.append(el("span", "tg", "요청 전체에 붙인 파일"), attShow(all)); row.append(el("span", "tm", "첨부"), b); box.append(row); }
       wrap.append(box);
