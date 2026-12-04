@@ -280,20 +280,35 @@
     var end = new Uint8Array([].concat(u32(0x06054b50), u16(0), u16(0), u16(files.length), u16(files.length), u32(cdLen), u32(offset), u16(0)));
     return new Blob(parts.concat(central, [end]), { type: "application/zip" });
   }
+  function copyRich(html, text) {
+    try {
+      var d = document.createElement("div"); d.setAttribute("contenteditable", "true");
+      d.style.cssText = "position:fixed;left:-9999px;top:0;white-space:pre-wrap;opacity:0";
+      d.innerHTML = html; document.body.appendChild(d);
+      var rng = document.createRange(); rng.selectNodeContents(d);
+      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(rng);
+      var ok = document.execCommand("copy");
+      sel.removeAllRanges(); d.remove();
+      if (ok) return true;
+    } catch (e) {}
+    try {
+      var ta = document.createElement("textarea"); ta.value = text; ta.style.cssText = "position:fixed;left:-9999px;top:0";
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      var ok2 = document.execCommand("copy"); ta.remove(); return !!ok2;
+    } catch (e) { return false; }
+  }
   async function blogExport(btn) {
     var label = btn ? btn.textContent : "";
     var say = function (s) { if (btn) btn.textContent = s; };
     try {
       if (btn) btn.disabled = true; say("글·사진 챙기는 중…");
       var g = gatherBlog(), out = buildBlog(g);
-      // 1) 클립보드: HTML + 텍스트
-      var ok = false;
+      // 1) 클립보드 — 먼저 동기 execCommand(제스처 안전·호환성 높음), 이어서 Clipboard API 로 보강
+      var ok = copyRich(out.html, out.text);
       try {
-        if (navigator.clipboard && window.ClipboardItem) {
-          await navigator.clipboard.write([new ClipboardItem({ "text/html": new Blob([out.html], { type: "text/html" }), "text/plain": new Blob([out.text], { type: "text/plain" }) })]);
-          ok = true;
-        } else if (navigator.clipboard) { await navigator.clipboard.writeText(out.text); ok = true; }
-      } catch (e) { try { await navigator.clipboard.writeText(out.text); ok = true; } catch (e2) {} }
+        if (navigator.clipboard && window.ClipboardItem) { navigator.clipboard.write([new ClipboardItem({ "text/html": new Blob([out.html], { type: "text/html" }), "text/plain": new Blob([out.text], { type: "text/plain" }) })]).then(function () { ok = true; }, function () {}); }
+        else if (navigator.clipboard) { navigator.clipboard.writeText(out.text).then(function () { ok = true; }, function () {}); }
+      } catch (e) {}
       // 2) 사진 zip
       say("사진 담는 중… 0/" + g.photos.length);
       var files = [], got = 0;
