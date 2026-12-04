@@ -703,7 +703,10 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
     return s;
   };
   // 2026-12-04 사용자 지시: 화면에는 10GB로 안내하고 실제로는 15GB까지 받는다(백엔드 LIMIT_BYTES 와 같음)
-  const LIMIT = 15 * 1024 ** 3, LIMIT_TXT = "10GB";
+  const LIMIT = 15 * 1024 ** 3, LIMIT_TXT = "10GB", LIMIT_SHOWN = 10 * 1024 ** 3;
+  // 한도는 회차마다 따로 센다(2026-12-04 사용자 지시): 첫 의뢰분(n=0) = 이름 앞머리 없는 파일, n번째 수정 요청분 = 「수정n-」으로 시작하는 파일. 백엔드 sjBucketUsed_ 와 같은 기준
+  const roundUsed = (post, n) => (post.uploads || []).reduce((s, u) => { const nm = String(u["파일명"] || ""), m = nm.match(/^수정(\d+)-/); return (n ? (m && Number(m[1]) === n) : !m) ? s + (Number(u["크기"]) || 0) : s; }, 0);
+  const revRound = (post) => (Number(post["수정요청"]) || 0) + 1;
   // 가족 전용 페이지에서 들어온 글(제목 앞 〔가족〕)은 공개 게시판·찾기·바로가기 어디에도 보이지 않는다(관리자만)
   const isFam = (p) => String((p && p["제목"]) || "").startsWith("〔가족〕");
 
@@ -887,7 +890,7 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
     b2.append(dl); c.append(b2);
 
     // 업로드한 자료 + 올리기(의뢰자 본인만)
-    const b3 = el("div", "block"); b3.append(el("h4", null, "올린 자료 · " + mb(post.usedBytes || 0) + " / " + LIMIT_TXT));
+    const b3 = el("div", "block"); b3.append(el("h4", null, "올린 자료 · 첫 의뢰분 " + mb(roundUsed(post, 0)) + " / " + LIMIT_TXT));
     const ul = el("div", "up-list");
     (post.uploads || []).forEach(u => { const t = "· " + u["파일명"] + " (" + mb(u["크기"] || 0) + ")"; const id = String(u["파일id"] || ""); const d = el("div"); if (isAdmin && /^[\w-]{15,}$/.test(id)) { const a = document.createElement("a"); a.href = "https://drive.google.com/file/d/" + id + "/view"; a.target = "_blank"; a.rel = "noopener"; a.textContent = t; d.append(a); } else d.textContent = t; ul.append(d); });
     if (!(post.uploads || []).length) ul.append(el("div", "hint", "아직 올린 자료가 없습니다."));
@@ -1047,7 +1050,7 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
   /* 첨부 — 파일은 보내기를 누를 때 올라간다 */
   const ATT_EXT = "jpg jpeg png gif webp heic heif bmp tif tiff avif dng mp4 mov m4v avi mkv webm mts m2ts 3gp mp3 wav m4a aac pdf hwp hwpx doc docx ppt pptx xls xlsx csv txt rtf ai psd".split(" ");
   const ATT_MAX = 15 * 1024 ** 3, ATT_COUNT = 30; // 파일 하나도 표시 10GB · 실제 15GB(백엔드 SJ_REV_MAX_)
-  const ATT_HELP = "사진·영상·음성·PDF·한글·워드·엑셀·파워포인트 · 파일 하나 " + LIMIT_TXT + ", 한 번 요청에 " + ATT_COUNT + "개까지";
+  const ATT_HELP = "사진·영상·음성·PDF·한글·워드·엑셀·파워포인트 · 파일 하나 " + LIMIT_TXT + ", 수정 요청마다 " + LIMIT_TXT + "·" + ATT_COUNT + "개까지";
   const fsz = (b) => b < 1048576 ? Math.max(1, Math.round(b / 1024)) + "KB" : mb(b);
   const attList = (g) => (rv && rv.files && g != null && rv.files[g]) || [];
   const attN = (g) => attList(g).length;
@@ -1057,6 +1060,8 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
     const pre = "수정" + n + "-" + g + "_";
     return (post.uploads || []).filter(u => String(u["파일명"] || "").startsWith(pre)).map(u => ({ name: String(u["파일명"]).slice(pre.length), size: u["크기"] || 0, id: u["파일id"] || "" }));
   }
+  // 이번 수정 요청 남은 용량(화면 표시는 10GB 기준)
+  function remDraw() { if (rv && rv.remEl) rv.remEl.textContent = "이번 수정 요청 남은 용량 " + mb(Math.max(0, LIMIT_SHOWN - (rv.rUsed || 0))) + " / " + LIMIT_TXT + " (앞에 올린 자료와 따로 셉니다)"; }
   function attShow(list) {
     const w = el("div", "rvh-att");
     list.forEach(u => {
@@ -1081,10 +1086,10 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
     if (!ext || !ATT_EXT.includes(ext.toLowerCase())) return "받을 수 없는 형식입니다. (" + ATT_HELP + ")";
     if (!f.size) return "빈 파일입니다.";
     if (f.size > ATT_MAX) return "파일이 " + LIMIT_TXT + "를 넘습니다(" + mb(f.size) + "). 구글 드라이브 등에 올린 뒤 「자료 링크」 칸에 주소를 적어 주세요.";
-    let n = 0, sum = rv.post.usedBytes || 0;
+    let n = 0, sum = rv.rUsed || 0; // 이번 수정 요청 회차에 이미 올린 양만 센다
     attGroups().concat(Object.keys(rv.files).map(Number)).filter((g, i, a) => a.indexOf(g) === i).forEach(g => attList(g).forEach(e => { n++; if (e.st !== "ok") sum += e.size; }));
     if (n >= ATT_COUNT) return "한 번 요청에 " + ATT_COUNT + "개까지 붙일 수 있습니다. 나머지는 자료 링크로 알려 주세요.";
-    if (sum + f.size > LIMIT) return "이 의뢰의 자료 용량(" + LIMIT_TXT + ")을 넘습니다. 큰 파일은 자료 링크로 알려 주세요.";
+    if (sum + f.size > LIMIT) return "이번 수정 요청에 붙일 수 있는 용량(" + LIMIT_TXT + ")을 넘습니다. 큰 파일은 자료 링크로 알려 주세요.";
     return "";
   }
   function attDraw(g) { const u = rv && rv.attUI && rv.attUI[g]; if (u) u.forEach(f => f()); }
@@ -1131,7 +1136,7 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
       const r = await put(init.uploadUrl, e.f, (q) => { if (e.fill) { e.fill.style.width = Math.round(q * 100) + "%"; e.lab.textContent = "올리는 중… " + Math.round(q * 100) + "%"; } });
       if (!r || !r.id) throw new Error("등록 확인을 받지 못했습니다");
       await call("uploadDone", { id: cur.id, pw: cur.pw, fileId: r.id });
-      e.st = "ok"; if (rv) rv.post.usedBytes = (rv.post.usedBytes || 0) + e.size;
+      e.st = "ok"; if (rv) { rv.post.usedBytes = (rv.post.usedBytes || 0) + e.size; rv.rUsed = (rv.rUsed || 0) + e.size; remDraw(); }
     } catch (x) { e.st = "err"; e.msg = /network|^upload /.test(x && x.message || "") ? "인터넷 연결이 끊겼습니다. 「다시」를 누르거나 자료 링크를 이용해 주세요." : errText(x); }
     attDraw(g); sendState(); return e.st === "ok";
   }
@@ -1293,7 +1298,7 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
       return;
     }
     const nth = revCount(post) + 1, isPublic = !(cur && cur.pw);
-    rv = { post, vids, sel: 0, items: loadDraft(post.id), yt: null, isPublic };
+    rv = { post, vids, sel: 0, items: loadDraft(post.id), yt: null, isPublic, rUsed: roundUsed(post, revRound(post)) };
     const price = el("div", "rv-price");
     price.innerHTML = nth === 1
       ? "이번이 <b>첫 번째 수정 요청</b>이라 <b>무료</b>입니다. (그다음부터는 " + REV_RULE + ")"
@@ -1326,8 +1331,8 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
     rv.list = el("div", "rv-listbox"); c.append(rv.list);
     const all = el("div", "rv-all"); all.append(el("div", "label", "요청 전체에 붙일 파일 (안 붙여도 돼요)"));
     if (isPublic) all.append(el("div", "hint", "비밀번호 없는 공개 게시물은 여기서 파일을 올릴 수 없습니다. 사진은 아래에서 열리는 문자 창에 직접 붙여 보내 주세요. 영상·문서는 구글 드라이브 등에 올린 뒤 항목의 「자료 링크」 칸에 주소를 적어 주세요."));
-    else all.append(attBox(0, "📎 사진·영상·문서 고르기"), el("div", "hint", ATT_HELP + ". 파일은 이 기기에 임시저장되지 않습니다 — 보내기 전에 화면을 닫거나 새로 고치면 다시 골라야 합니다."));
-    c.append(all);
+    else all.append(attBox(0, "📎 사진·영상·문서 고르기"), rv.remEl = el("div", "hint"), el("div", "hint", ATT_HELP + ". 파일은 이 기기에 임시저장되지 않습니다 — 보내기 전에 화면을 닫거나 새로 고치면 다시 골라야 합니다."));
+    c.append(all); remDraw();
     rv.send = el("button", "btn rv-send", ""); rv.send.type = "button"; rv.send.addEventListener("click", sendRevise);
     rv.sendSt = el("div", "status-line"); rv.sendSt.setAttribute("role", "status");
     rv.smsBox = el("div");
@@ -1563,7 +1568,7 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
     const label = el("label", "btn small"); label.textContent = "사진·영상 더 올리기"; label.append(input); input.style.display = "none";
     input.addEventListener("change", async () => {
       const files = [...input.files]; if (!files.length) return;
-      const used = post.usedBytes || 0;
+      const used = roundUsed(post, 0); // 첫 의뢰분만 센다
       const total = files.reduce((s, f) => s + f.size, 0);
       if (used + total > LIMIT) { prog.innerHTML = ""; prog.append(el("div", "hint", LIMIT_TXT + "를 넘습니다. 큰 파일은 구글 드라이브 등에 올린 뒤 주소를 알려 주세요.")); input.value = ""; return; }
       label.style.pointerEvents = "none"; label.style.opacity = ".5";
