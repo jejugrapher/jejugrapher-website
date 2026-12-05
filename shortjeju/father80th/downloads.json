@@ -143,9 +143,9 @@
  ],
  "videos": [
   {
-   "label": "영상회고록 + 노래 (3분 25초)",
+   "label": "영상회고록 가로(노래 「머무르」) · 3분 25초",
    "date": "2026-12-05",
-   "final": false,
+   "final": true,
    "url": "https://drive.usercontent.google.com/download?id=1W6g7vnOR3G6PcZbRJhwgJ25Qld69qZAT&export=download&confirm=t"
   },
   {
@@ -263,7 +263,7 @@
    "url": "https://drive.usercontent.google.com/download?id=14JlxtzMk0gI6wwm2opgm1XMrsILdFx_X&export=download&confirm=t"
   },
   {
-   "label": "영상회고록 · 가로 v04 — 영상회고록 가로 3분 — 흑백 사진 전부 컬러로",
+   "label": "이전 버전 · 영상회고록 · 가로 v04 — 영상회고록 가로 3분 — 흑백 사진 전부 컬러로 (노래 없이)",
    "date": "2026-12-01",
    "final": false,
    "url": "https://drive.usercontent.google.com/download?id=1GnSfAz-R2CKI93FFNdz8dlntrnfDJnD7&export=download&confirm=t"
