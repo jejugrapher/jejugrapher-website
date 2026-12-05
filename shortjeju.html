@@ -698,7 +698,8 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
     box.style.cssText = "position:relative;width:100%;height:0;padding-bottom:" + (shorts ? "177.78%" : "56.25%") + ";border-radius:12px;overflow:hidden;background:#000";
     const ifr = document.createElement("iframe");
     // 소리 켠 자동재생은 브라우저가 막으므로, 자동재생은 음소거로(사용자가 누르면 소리)
-    ifr.src = "https://www.youtube.com/embed/" + id + "?rel=0&playsinline=1" + (autoplay ? "&autoplay=1&mute=1" : "");
+    // 끝나면 처음부터 다시(전체 화면 그대로) — loop 는 playlist 에 같은 영상을 넣어야 작동(사용자 2026-12-05)
+    ifr.src = "https://www.youtube.com/embed/" + id + "?rel=0&playsinline=1&loop=1&playlist=" + id + (autoplay ? "&autoplay=1&mute=1" : "");
     ifr.title = label || "완성 영상"; ifr.loading = "lazy";
     ifr.allow = "autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"; ifr.allowFullscreen = true;
     ifr.style.cssText = "position:absolute;top:0;left:0;width:100%;height:100%;border:0";
@@ -843,7 +844,11 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
       const cap = el("div", "fincap");
       cap.append(el("strong", null, "완성 영상 · 소개 페이지"));
       cap.append(el("span", null, "눌러서 영상을 보고 받으세요"));
-      card.append(th, cap); block1.append(card);
+      card.append(th, cap);
+      // 게시물 안에서 바로 재생(누르고 전체 화면 → 끝나면 처음부터 반복), 소개 페이지 카드는 그 아래
+      const seenV = new Set(), inl = mains.concat(extra).filter(v => !seenV.has(v.id) && seenV.add(v.id));
+      inl.forEach((v, i) => block1.append(ytEmbed(v.id, v.shorts, v.shorts ? "세로 (Shorts)" : (inl.length > 1 ? "영상 " + (i + 1) : null), false)));
+      block1.append(card);
       const sv = el("button", "btn small ghost", "⬇ 소개 페이지 HTML로 받기"); sv.type = "button"; sv.style.marginTop = "12px";
       sv.title = "사진과 글이 든 HTML 파일 하나로 저장합니다(인터넷 없이 열림, 영상은 온라인일 때 재생)";
       sv.addEventListener("click", () => { if (window.sjKit) window.sjKit.savePage(du, null, sv); });
@@ -1302,7 +1307,7 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
     const noCap = (p) => { try { p.unloadModule("captions"); } catch (e) {} try { p.unloadModule("cc"); } catch (e) {} };
     const vid = v.id;
     const takeDur = (p) => { try { const d = p.getDuration(); if (d > 0 && durs[vid] !== d) { durs[vid] = d; updateRevPrice(); } } catch (x) {} };
-    try { rv.yt = new YT.Player(f, { events: { onReady: e => { noCap(e.target); takeDur(e.target); }, onApiChange: e => noCap(e.target), onStateChange: e => takeDur(e.target) } }); } catch (e) { rv.yt = null; }
+    try { rv.yt = new YT.Player(f, { events: { onReady: e => { noCap(e.target); takeDur(e.target); }, onApiChange: e => noCap(e.target), onStateChange: e => { takeDur(e.target); if (e.data === 0) { try { e.target.seekTo(0, true); e.target.playVideo(); } catch (x) {} } } } }); /* 끝나면 처음부터 반복(전체 화면 유지) */ } catch (e) { rv.yt = null; }
   }
   const nowTime = () => { try { const t = rv.yt && rv.yt.getCurrentTime ? rv.yt.getCurrentTime() : null; return typeof t === "number" && !isNaN(t) ? t : null; } catch (e) { return null; } };
   function seekTo(label, t) {
