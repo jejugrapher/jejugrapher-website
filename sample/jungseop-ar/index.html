@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>이중섭 AR 샘플 · 제주그래퍼</title>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js"></script>
+<style>
+  :root{--bg:#16130f;--fg:#f6f2ea;--sub:#cfc3ad;--accent:#e9b35a}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+  header{padding:16px 16px 6px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  header h1{font-size:18px;margin:0}
+  .badge{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--accent);color:var(--accent);white-space:nowrap}
+  model-viewer{width:100%;height:62vh;background:radial-gradient(circle at 50% 40%,#3a3127,#16130f 70%)}
+  .ar-btn{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:var(--accent);color:#2a1c06;border:0;border-radius:999px;padding:14px 26px;font-size:17px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+  main{padding:12px 16px 28px;max-width:640px;margin:0 auto}
+  ol{padding-left:20px;line-height:1.7;color:var(--sub);margin:8px 0 14px}
+  .note{font-size:13px;color:#a89c88;line-height:1.6}
+  .voice{padding:10px 16px 0;max-width:640px;margin:0 auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .hello{background:transparent;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:8px 14px;font-size:15px}
+  .line{color:var(--sub);font-size:14px;line-height:1.6}
+  footer{text-align:center;font-size:13px;color:#a89c88;padding:0 16px 24px}
+</style>
+</head>
+<body>
+<header><h1>AR 로 이중섭 만나기</h1><span class="badge">샘플</span></header>
+<model-viewer id="mv" src="jungseop_ar.glb" ios-src="jungseop_ar.usdz" poster="poster.jpg"
+  alt="화가 이중섭을 표현한 3D 모형"
+  ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" ar-scale="auto"
+  camera-controls auto-rotate shadow-intensity="1" exposure="1.05"
+  camera-orbit="0deg 80deg 1.1m" touch-action="pan-y">
+  <button slot="ar-button" class="ar-btn">AR로 보기 · 책상 위에 놓기</button>
+</model-viewer>
+<div class="voice"><button id="hello" class="hello" hidden>🔊 인사 듣기</button><span class="line">「안녕하세요. 이중섭입니다. 이번에 저를 기념하는 미술관을 새로 짓는다 들었습니다. 황송하고 감사합니다. 잘 부탁드립니다.」</span></div>
+<audio id="greet" src="greeting.m4a" preload="auto"></audio>
+<main>
+  <ol>
+    <li>위 「AR로 보기」를 누릅니다.</li>
+    <li>휴대폰 카메라를 책상이나 바닥 같은 평평한 곳에 비추고 천천히 움직입니다.</li>
+    <li>면이 잡히면 이중섭(키 약 40cm)이 그 위에 나타납니다. 두 손가락으로 크기와 방향을 바꿀 수 있습니다.</li>
+  </ol>
+  <p class="note">아이폰은 Safari 에서, 안드로이드는 Chrome 에서 열어 주세요. AR 을 지원하지 않는 기기에서는 위 화면에서 손가락으로 돌려 볼 수 있습니다.</p>
+  <p class="note">샘플용으로 만든 3D 캐릭터입니다. 실제 인물의 모습과 목소리를 그대로 재현한 것이 아닙니다. 움직임과 인사 목소리는 준비 중입니다.</p>
+</main>
+<footer>제주그래퍼</footer>
+<script>
+  const mv=document.getElementById('mv');
+  const au=document.getElementById('greet'), hb=document.getElementById('hello');
+  au.addEventListener('canplaythrough',()=>{hb.hidden=false},{once:true});
+  au.addEventListener('error',()=>{hb.hidden=true});
+  const say=()=>{ try{au.currentTime=0; au.play();}catch(e){} };
+  hb.addEventListener('click',()=>{ say(); if(mv.availableAnimations&&mv.availableAnimations.length){mv.currentTime=0; mv.play({repetitions:Infinity});} });
+  mv.addEventListener('ar-status',e=>{ if(e.detail.status==='session-started'){ if(mv.availableAnimations&&mv.availableAnimations.length){mv.currentTime=0; mv.play({repetitions:Infinity});} say(); } });
+</script>
+</body>
+</html>
