@@ -18,31 +18,42 @@
   main{padding:12px 16px 28px;max-width:640px;margin:0 auto}
   ol{padding-left:20px;line-height:1.7;color:var(--sub);margin:8px 0 14px}
   .note{font-size:13px;color:#8aa0a8;line-height:1.6}
+  .voice{padding:10px 16px 0;max-width:640px;margin:0 auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .hello{background:transparent;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:8px 14px;font-size:15px}
+  .line{color:var(--sub);font-size:14px}
   footer{text-align:center;font-size:13px;color:#8aa0a8;padding:0 16px 24px}
 </style>
 </head>
 <body>
 <header><h1>김만덕 AR</h1><span class="badge">샘플</span></header>
-<model-viewer id="mv" src="kimmandeok_ar.glb" ios-src="kimmandeok_ar.usdz" poster="poster.png"
-  alt="한복을 입은 김만덕 캐릭터가 손을 흔들고 절하는 3D 모형"
+<model-viewer id="mv" src="kimmandeok_ar.glb" ios-src="kimmandeok_ar.usdz" poster="poster.jpg"
+  alt="초록 두루마기와 붉은 치마를 입은 김만덕 3D 모형이 손을 들어 인사하고 절하는 모습"
   ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" ar-scale="auto"
-  camera-controls autoplay animation-name="greet" shadow-intensity="1" exposure="1.05"
-  camera-orbit="0deg 78deg 1.2m" touch-action="pan-y">
+  camera-controls autoplay shadow-intensity="1" exposure="1.05"
+  camera-orbit="0deg 80deg 1.1m" touch-action="pan-y">
   <button slot="ar-button" class="ar-btn">AR로 보기 · 책상 위에 놓기</button>
 </model-viewer>
+<div class="voice"><button id="hello" class="hello" hidden>🔊 인사 듣기</button><span class="line">「안녕하세요. 김만덕입니다. 저를 보러 와주셔서 감사합니다.」</span></div>
+<audio id="greet" src="greeting.m4a" preload="auto"></audio>
 <main>
   <ol>
     <li>아래 「AR로 보기」를 누릅니다.</li>
     <li>휴대폰 카메라를 책상이나 바닥 같은 평평한 곳에 비추고 천천히 움직입니다.</li>
-    <li>면이 잡히면 김만덕이 그 위에 올라와 손을 흔들고 인사합니다. 두 손가락으로 크기를 바꿀 수 있습니다.</li>
+    <li>면이 잡히면 김만덕이 그 위에 올라와 손을 들어 인사하고 절합니다. 두 손가락으로 크기를 바꿀 수 있습니다.</li>
+    <li>「인사 듣기」를 누르면 김만덕의 인사말이 나옵니다(AR 을 켜기 전에 한 번 눌러 두면 안드로이드 AR 화면에서도 이어서 들립니다).</li>
   </ol>
   <p class="note">아이폰은 Safari 에서, 안드로이드는 Chrome 에서 열어 주세요. AR 을 지원하지 않는 기기에서는 위 화면에서 손가락으로 돌려 볼 수 있습니다.</p>
-  <p class="note">샘플용으로 새로 만든 캐릭터입니다. 실제 인물의 모습을 그대로 재현한 것이 아닙니다.</p>
+  <p class="note">샘플용으로 만든 캐릭터와 합성 음성입니다. 실제 인물의 모습과 목소리를 그대로 재현한 것이 아닙니다.</p>
 </main>
 <footer>제주그래퍼</footer>
 <script>
   const mv=document.getElementById('mv');
-  mv.addEventListener('ar-status',e=>{ if(e.detail.status==='session-started'){ mv.play({repetitions:Infinity}); } });
+  const au=document.getElementById('greet'), hb=document.getElementById('hello');
+  au.addEventListener('canplaythrough',()=>{hb.hidden=false},{once:true});
+  au.addEventListener('error',()=>{hb.hidden=true});
+  const say=()=>{ try{au.currentTime=0; au.play();}catch(e){} };
+  hb.addEventListener('click',()=>{ say(); mv.currentTime=0; mv.play({repetitions:Infinity}); });
+  mv.addEventListener('ar-status',e=>{ if(e.detail.status==='session-started'){ mv.currentTime=0; mv.play({repetitions:Infinity}); say(); } });
 </script>
 </body>
 </html>
