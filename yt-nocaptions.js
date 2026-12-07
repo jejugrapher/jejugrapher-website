@@ -14,7 +14,9 @@
     var s = f.getAttribute("src") || "";
     if (!isYT(s)) return;
     var o = s;
-    s = s.replace(/([?&])cc_load_policy=1(&|$)/, "$1cc_load_policy=0$2");
+    // cc_load_policy=1(강제표시)은 0으로, 아예 없으면 0을 추가(기본 끔 명시)
+    if (/[?&]cc_load_policy=1(&|$)/.test(s)) s = s.replace(/([?&])cc_load_policy=1(&|$)/, "$1cc_load_policy=0$2");
+    else if (!/[?&]cc_load_policy=/.test(s)) s += (s.indexOf("?") < 0 ? "?" : "&") + "cc_load_policy=0";
     if (!/[?&]enablejsapi=1(&|$)/.test(s)) s += (s.indexOf("?") < 0 ? "?" : "&") + "enablejsapi=1";
     if (s !== o) f.setAttribute("src", s); // 최초 1회만 바뀜(그 뒤엔 동일 → 재설정/루프 없음)
   }
@@ -22,6 +24,16 @@
   function kill(p) {
     try { p.unloadModule("captions"); } catch (e) {}
     try { p.unloadModule("cc"); } catch (e) {}
+    try { if (p.setOption) p.setOption("captions", "track", {}); } catch (e) {}
+  }
+
+  // 다국어 SRT 영상은 재생 직후 자막 모듈이 뒤늦게 다시 올라오므로
+  // 한 번만 끄면 되살아난다 → 몇 초에 걸쳐 여러 번 다시 끈다.
+  function killBurst(p) {
+    kill(p);
+    [300, 800, 1500, 3000, 5000].forEach(function (ms) {
+      setTimeout(function () { kill(p); }, ms);
+    });
   }
 
   function attach(f) {
@@ -33,10 +45,12 @@
     try {
       new YT.Player(f, {
         events: {
-          onReady: function (e) { kill(e.target); },
-          onApiChange: function (e) { kill(e.target); }, // 자막 모듈 로드 시점 — 가장 확실한 훅
+          onReady: function (e) { killBurst(e.target); },
+          onApiChange: function (e) { killBurst(e.target); }, // 자막 모듈 로드 시점 — 가장 확실한 훅
           onStateChange: function (e) {
-            if (e.data === YT.PlayerState.PLAYING || e.data === YT.PlayerState.BUFFERING) kill(e.target);
+            // 재생이 시작되면 모듈이 늦게 올라와 자막이 되살아나므로 burst 로 재차 끈다.
+            if (e.data === YT.PlayerState.PLAYING) killBurst(e.target);
+            else if (e.data === YT.PlayerState.BUFFERING) kill(e.target);
           }
         }
       });
