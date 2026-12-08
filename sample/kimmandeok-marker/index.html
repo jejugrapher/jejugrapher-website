@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>김만덕 AR 표식 샘플 · 제주그래퍼</title>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<style>
+  :root{--bg:#10181d;--fg:#f6f2ea;--sub:#a9c3cc;--accent:#4fd6ec}
+  *{box-sizing:border-box} html,body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+  header{padding:14px 16px 6px;display:flex;justify-content:space-between;align-items:center} header h1{font-size:18px;margin:0}
+  .badge{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--accent);color:var(--accent)}
+  #ar{position:relative;z-index:0;width:100%;height:70vh;background:#000;overflow:hidden}
+  #start{position:absolute;inset:0;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;background:rgba(0,0,0,.6);z-index:5;text-align:center;padding:16px}
+  .btn{background:var(--accent);color:#1c1406;border:0;border-radius:999px;padding:14px 28px;font-size:18px;font-weight:700}
+  .ghost{background:transparent;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:8px 14px;font-size:15px}
+  #hint{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:14px;color:#fff;text-shadow:0 1px 3px #000;z-index:4}
+  main{padding:12px 16px 24px;max-width:640px;margin:0 auto} ol{padding-left:20px;line-height:1.7;color:var(--sub)}
+  .note{font-size:13px;color:#a89c88;line-height:1.6} .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 16px 0;max-width:640px;margin:0 auto}
+  .line{color:var(--sub);font-size:14px;line-height:1.6} footer{text-align:center;font-size:13px;color:#a89c88;padding:0 16px 24px}
+  img.mk{width:100%;max-width:320px;border-radius:8px;display:block;margin:8px 0}
+</style>
+</head>
+<body>
+<header><h1>김만덕 AR · 표식형</h1><span class="badge">샘플</span></header>
+<div id="ar"><div id="start"><div>인쇄한 표식(아래 그림)을 책상에 놓고<br>「시작」을 누른 뒤 표식 전체를 비추세요.</div><button id="go" class="btn">시작 · 카메라와 소리 켜기</button></div><div id="hint" hidden>표식 전체가 화면에 들어오게 비추세요</div></div>
+<div class="row"><button id="again" class="ghost" hidden>🔊 인사 다시 듣기</button><span class="line">「안녕하세요. 김만덕입니다. 저를 보러 와주셔서 감사합니다.」</span></div>
+<main>
+  <ol>
+    <li>아래 표식을 A4 에 100% 크기로 인쇄합니다(한 변 15 cm). 화면에 띄운 표식으로도 됩니다.</li>
+    <li>「시작」을 누르고 카메라를 허용한 뒤, 표식 전체가 화면에 들어오게 비춥니다.</li>
+    <li>표식을 알아보면 김만덕이 표식 위에 서서 인사말과 함께 손을 흔들고 허리 숙여 인사합니다. 표식을 움직이면 따라 움직입니다.</li>
+  </ol>
+  <a href="kimmandeok_marker.png"><img class="mk" src="kimmandeok_marker.png" alt="김만덕 AR 전용 표식"></a>
+  <p><a href="kimmandeok_marker_A4.pdf">표식 인쇄용 PDF(A4)</a> · <a href="kimmandeok_marker.png">표식 그림 PNG</a></p>
+  <p class="note">아이폰은 Safari, 안드로이드는 Chrome 에서 열어 주세요. 앱 설치는 필요 없습니다. 샘플용으로 만든 3D 캐릭터와 합성 음성이며 실제 인물의 모습과 목소리를 그대로 재현한 것이 아닙니다.</p>
+</main>
+<footer>제주그래퍼</footer>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
+import {MindARThree} from 'https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-three.prod.js';
+const SPEECH_END=5.95, CLIP=9.25, HEIGHT=1.2;   // 표식 한 변 = 1
+const again=document.getElementById('again'), hint=document.getElementById('hint');
+let mixer=null, action=null, ctx=null, buf=null, src=null, t0=null, greeted=false;
+window.__ar={state:'init'};
+async function openAudio(){                                   // 「시작」 터치 안에서 소리 장치를 연다(아이폰 조건)
+  ctx=new (window.AudioContext||window.webkitAudioContext)(); await ctx.resume();
+  const b=ctx.createBuffer(1,1,22050); const s=ctx.createBufferSource(); s.buffer=b; s.connect(ctx.destination); s.start(0);
+  const ab=await (await fetch('greeting_sync.m4a')).arrayBuffer(); buf=await new Promise((res,rej)=>ctx.decodeAudioData(ab,res,rej));
+}
+function startGreeting(){                                     // 소리와 동작을 같은 순간 0초부터
+  if(!ctx||!buf) return; try{ if(src) src.stop(); }catch(e){}
+  src=ctx.createBufferSource(); src.buffer=buf; src.connect(ctx.destination);
+  t0=ctx.currentTime+0.05; src.start(t0); greeted=true; window.__ar.greetAt=t0;
+}
+function clipTime(){                                          // 시계 하나: 소리 장치 시각
+  if(!greeted) return 0;
+  const e=Math.max(0,ctx.currentTime-t0);
+  if(e<CLIP) return e;
+  const idle=CLIP-SPEECH_END; return SPEECH_END+((e-CLIP)%idle);   // 말 끝난 뒤 숨쉬기만(소리 없음)
+}
+async function run(){
+  const mt=new MindARThree({container:document.getElementById('ar'),imageTargetSrc:'kimmandeok_targets.mind',uiLoading:'no',uiScanning:'no',uiError:'yes'});
+  const {renderer,scene,camera}=mt;
+  scene.add(new THREE.HemisphereLight(0xffffff,0x444444,2.2)); const dl=new THREE.DirectionalLight(0xffffff,1.6); dl.position.set(0.5,-1,2); scene.add(dl);
+  const anchor=mt.addAnchor(0);
+  const dr=new DRACOLoader(); dr.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.6/');
+  const g=await new GLTFLoader().setDRACOLoader(dr).loadAsync('kimmandeok_ar.glb');
+  const m=g.scene; const box=new THREE.Box3().setFromObject(m); const h=box.max.y-box.min.y; m.scale.setScalar(HEIGHT/h);
+  m.rotation.x=Math.PI/2;   // 모형의 위(Y) → 표식의 바깥쪽(Z): 표식 위에 서게
+  anchor.group.add(m);
+  mixer=new THREE.AnimationMixer(m); action=mixer.clipAction(g.animations[0]); action.play(); action.paused=true; mixer.setTime(0);
+  anchor.onTargetFound=()=>{ hint.hidden=true; window.__ar.found=(window.__ar.found||0)+1; if(!greeted) startGreeting(); };
+  anchor.onTargetLost=()=>{ hint.hidden=false; };
+  await mt.start(); window.__ar.state='running'; hint.hidden=false; again.hidden=false;
+  window.__m=m; window.__cam=camera; window.__anchor=anchor;
+  renderer.setAnimationLoop(()=>{ const t=clipTime(); action.time=t; mixer.update(0); window.__ar.t=t; window.__ar.audioClock=ctx&&t0!==null?ctx.currentTime-t0:null; renderer.render(scene,camera); });
+}
+document.getElementById('go').addEventListener('click',async()=>{
+  try{ await openAudio(); }catch(e){ window.__ar.audioErr=String(e); }
+  document.getElementById('start').remove();
+  try{ await run(); }catch(e){ window.__ar.err=String(e); hint.hidden=false; hint.textContent='카메라를 열 수 없습니다: '+e; }
+});
+again.addEventListener('click',startGreeting);
+</script>
+</body>
+</html>
