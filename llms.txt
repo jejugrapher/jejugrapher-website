@@ -1,25 +1,116 @@
 # 제주그래퍼 JEJUGRAPHER
 
-> 제주에서 활동하는 촬영·공간데이터 스튜디오입니다. 대표 전현석. 2017년 설립.
-> 드론·FPV·360° VR·풀프레임 촬영과 편집, 3D 가우시안 스플래팅 기반 공간데이터,
-> AI 영상, 웹·체험 제작, 야간 라이트 페인팅 사진(별밤사진관)을 합니다.
+> 제주에서 2017년부터 활동하는 촬영·공간데이터 스튜디오입니다(대표 전현석).
+> 제주 드론촬영(시네마·FPV·8K 360°)과 홍보·행사 영상 편집, 라이다·3D 가우시안 스플래팅 공간데이터,
+> AI 영상, 홈페이지·웹·체험 게임 제작, AI 강의, 야간 라이트 페인팅 사진(별밤사진관)을 직접 합니다.
 
-## 무엇을 찾을 수 있나
-- [첫 화면](https://jejugrapher.com/) — 하는 일 전체
-- [소개](https://jejugrapher.com/about.html) — 스튜디오 소개·기술 영역·장비·연혁·연락처
-- [포트폴리오](https://jejugrapher.com/media.html) — 제작 영상과 사진첩, 드론 사진측량 3D 모델, 유튜브 채널
-- [공간데이터](https://jejugrapher.com/spatial/index.html) — 3D 가우시안 스플래팅·포토그래메트리·동굴 스캔
-- [별밤사진관](https://jejugrapher.com/byeolbam.html) — 밤하늘 라이트 페인팅 사진 체험
-- [AI 강의](https://jejugrapher.com/aiclass.html) — 성인·기관 과정, 어린이 수업
-- [가격 안내](https://jejugrapher.com/price.html) — 촬영·편집·웹·강의·3D 기준 가격
-- [문의](https://jejugrapher.com/inquiry.html)
-- [제주맵](https://jajumap.com) — 제주 여행·드론 촬영 지도(930곳 이상)
+## 서비스
+- [영상 제작 — 드론·FPV·360°·지상 촬영과 편집](https://jejugrapher.com/index.html#filming)
+- [공간데이터 — 3D 스캔·가우시안 스플래팅·포토그래메트리·드론 측량](https://jejugrapher.com/spatial/index.html)
+- [라이다 측량 — 제주 동굴·유적 3D 점군](https://jejugrapher.com/spatial/raven-lidar/index.html)
+- [AI 영상 제작](https://jejugrapher.com/index.html#ai)
+- [홈페이지·웹·체험 제작](https://jejugrapher.com/index.html#web) · [체험 게임](https://jejugrapher.com/games.html)
+- [숏제주 — 숏폼 제작 대행](https://jejugrapher.com/shortjeju.html)
+- [AI 강의·교육](https://jejugrapher.com/aiclass.html)
+- [별밤사진관 — 라이트 페인팅 촬영](https://jejugrapher.com/byeolbam.html)
+- [가격 안내](https://jejugrapher.com/price.html) — 모든 서비스의 기준 가격(공급가액, 협의 가능)
+- [포트폴리오](https://jejugrapher.com/media.html) · [소개](https://jejugrapher.com/about.html) · [제주맵](https://jajumap.com)
 
-## 다루는 주제
-제주 드론 촬영, FPV 좁은 공간·동굴 비행, 8K 360도 VR 영상, 만장굴 등 용암동굴 내부 기록,
-3D 공간 스캔과 디지털 보존, 생태관광 행사 기록, 야간 장노출 라이트 페인팅, AI 영상 제작.
+## 기준 가격 (2026년 10월 기준, 공급가액·부가세 별도 — 별밤사진관만 부가세 포함)
+- 드론 촬영 1일: 시네마 800,000원 · FPV 600,000원 · 간이 400,000원 · 정밀 측량 비행 1,200,000원
+- 지상 촬영 1일 600,000원 · 360° VR 촬영 포인트당 160,000원
+- 편집: 숏폼 300,000~500,000원 · 행사 기록 영상 800,000~1,500,000원
+- AI 영상: 30초~1분 1,200,000원 · 1~1분 30초 1,800,000원
+- 홈페이지: 랜딩 500,000원~ · 다페이지 2,500,000~5,000,000원 · 개편 1,200,000원~
+- 3D: 포토그래메트리 3,000,000원~ · 3D 가우시안 스플래팅 4,000,000원 · GIS 패키지 2,000,000원/㎢
+- 강의: 특강 시간당 300,000~500,000원 · 어린이 수업 회차당 400,000~600,000원
+- 별밤사진관: 1~2인 100,000원(부가세 포함)
+
+## 자주 묻는 질문
+### 제주 드론촬영 가격은 얼마인가요?
+촬영 당일 기준으로 시네마 드론 1일 800,000원, FPV 드론 1일 600,000원, 간이 촬영 1일 400,000원, 정밀 측량 비행 1일 1,200,000원입니다(공급가액, 부가세 별도). 비행 승인이 필요한 구역은 허가 대행료(사이트당 150,000원)가 더해집니다.
+
+### 찍어 둔 영상만 있어도 편집을 맡길 수 있나요?
+네. 숏폼 1편 300,000~500,000원, 유튜브 영상 1편 300,000~500,000원, 행사 기록 영상 1편 800,000~1,500,000원, 360° VR 영상 편집 600,000~1,500,000원이 기준입니다. 촬영까지 함께 맡기시면 묶음 할인이 적용됩니다.
+
+### AI 영상은 무엇까지 해 주고 비용은 얼마인가요?
+기획·시나리오부터 AI 이미지·클립 생성, 나레이션·음악, 편집까지 포함합니다. 30초~1분 1,200,000원, 1~1분 30초 1,800,000원(표준), 3~5분 3,500,000원이 기준입니다.
+
+### 3D 스캔·공간데이터는 어떤 일을 하나요?
+동굴·유적·건축물·지형을 3D로 기록합니다. 포토그래메트리(500㎡ 이하 3,000,000원부터), 3D 가우시안 스플래팅(1사이트 4,000,000원), GIS 통합 패키지(1㎢ 2,000,000원), 라이다 측량으로 점군에서 길이·단면·부피를 재는 일까지 합니다.
+
+### 홈페이지 제작 비용은 얼마인가요?
+랜딩 페이지 500,000~1,000,000원(기본), 다페이지 사이트 2,500,000~5,000,000원, 기존 사이트 개편 1,200,000원부터, 지도·데이터 웹앱 3,000,000~8,000,000원, 유지·관리 월 100,000~300,000원이 기준입니다.
+
+### 별밤사진관은 어떻게 진행되나요?
+한 팀(1~2인) 기본 100,000원(부가세 포함)으로 30분 동안 빛그림 6종을 그리고 보정본 3컷을 드립니다. 3인부터는 1인당 30,000원이 더해집니다. 달과 날씨를 보고 날짜를 함께 정합니다.
+
+### AI 강의나 교육도 하나요?
+네. 성인·기관 특강 시간당 300,000~500,000원, 반일 워크숍(4시간) 800,000~1,200,000원, 어린이 수업 회차당 400,000~600,000원이 기준입니다. 공공기관은 기관 자체의 강사수당 지급기준을 우선 적용합니다.
+
+### 제주 밖에서도 촬영하나요?
+네. 도외 출장은 출장 수당(1인 1일 200,000원)과 항공·숙박·렌터카 실비가 더해집니다.
+
+### 문의는 어떻게 하나요?
+문의 페이지(jejugrapher.com/inquiry.html)에 하시려는 일을 남겨 주시거나, 이메일 whipia@naver.com · 전화 010-6778-9199 로 연락 주세요. 범위를 잡아 견적서를 보내 드립니다.
+
+## 공간데이터·측량 기록
+- [MISSION A](https://jejugrapher.com/spatial/mission-a.html)
+- [AREA B-1](https://jejugrapher.com/spatial/mission-b-1.html)
+- [MISSION B](https://jejugrapher.com/spatial/mission-b.html)
+- [MISSION C](https://jejugrapher.com/spatial/mission-c.html)
+- [MISSION D](https://jejugrapher.com/spatial/mission-d.html)
+- [MISSION E](https://jejugrapher.com/spatial/mission-e.html)
+- [안덕계곡 LiDAR 측량](https://jejugrapher.com/spatial/raven-lidar/anduck/)
+- [raven 점군지도](https://jejugrapher.com/spatial/raven-lidar/anduck/map/)
+- [spatial/raven-lidar/anduck/walk.html](https://jejugrapher.com/spatial/raven-lidar/anduck/walk.html)
+- [벌라리굴 LiDAR 측량](https://jejugrapher.com/spatial/raven-lidar/bulrari/)
+- [raven 점군지도](https://jejugrapher.com/spatial/raven-lidar/bulrari/map/)
+- [spatial/raven-lidar/gwandeokjeong/experi](https://jejugrapher.com/spatial/raven-lidar/gwandeokjeong/experience.html)
+- [관덕정 LiDAR 측량](https://jejugrapher.com/spatial/raven-lidar/gwandeokjeong/)
+- [spatial/raven-lidar/gwandeokjeong/kimman](https://jejugrapher.com/spatial/raven-lidar/gwandeokjeong/kimmandeok.html)
+- [raven 점군지도](https://jejugrapher.com/spatial/raven-lidar/gwandeokjeong/map/)
+- [spatial/raven-lidar/gwandeokjeong/walk.h](https://jejugrapher.com/spatial/raven-lidar/gwandeokjeong/walk.html)
+- [라이다 측량](https://jejugrapher.com/spatial/raven-lidar/)
+- [만장굴 LiDAR 측량](https://jejugrapher.com/spatial/raven-lidar/manjang/)
+- [raven 점군지도](https://jejugrapher.com/spatial/raven-lidar/manjang/map/)
+- [spatial/raven-lidar/twin-walks.html](https://jejugrapher.com/spatial/raven-lidar/twin-walks.html)
+- [별도환해장성 디지털 트윈](https://jejugrapher.com/spatial/whanhae-wall/)
+- [별도환해장성 드론 식생 분석](https://jejugrapher.com/spatial/whanhae-wall/report/)
+
+## 이야기 · 행사 기록
+- [제주 바이오 AI 센터, 무엇을 쓸 수 있나](https://jejugrapher.com/story/ai-center/)
+- [노트북의 AI와 센터의 AI](https://jejugrapher.com/story/bio-ai-center/)
+- [story/choeikhyeon/index.html](https://jejugrapher.com/story/choeikhyeon/)
+- [구좌 아이들이 만든 초록별 환경놀이터](https://jejugrapher.com/story/chorok-eco/)
+- [story/chusa-jeju/index.html](https://jejugrapher.com/story/chusa-jeju/)
+- [story/ecotourism-week/index.html](https://jejugrapher.com/story/ecotourism-week/)
+- [story/haenyeo-resistance/index.html](https://jejugrapher.com/story/haenyeo-resistance/)
+- [인사동 구석구석](https://jejugrapher.com/story/insadong/)
+- [전주 재즈어라운드호텔](https://jejugrapher.com/story/jazzaround/)
+- [땅 아래 물길](https://jejugrapher.com/story/jeju-cave-spring/)
+- [story/jeju-figures/index.html](https://jejugrapher.com/story/jeju-figures/)
+- [비 오는 날, 중문별장](https://jejugrapher.com/story/jmbj-rain/)
+- [story/kimmandeok-startup/index.html](https://jejugrapher.com/story/kimmandeok-startup/)
+- [꽃으로 숨 쉬는 곳](https://jejugrapher.com/story/kkoksum/)
+- [story/leejungseop/index.html](https://jejugrapher.com/story/leejungseop/)
+- [소금땅에 사는 식물](https://jejugrapher.com/story/ozori/)
+- [되감기 (Rewind)](https://jejugrapher.com/story/rewind/)
+- [story/samseong/index.html](https://jejugrapher.com/story/samseong/)
+- [번져 가라 (Warm Signal)](https://jejugrapher.com/story/warm-signal/)
+- [story/yihyeongsang/index.html](https://jejugrapher.com/story/yihyeongsang/)
+
+## 숏제주 소개 페이지
+- [고산도들집](https://jejugrapher.com/shortjeju/gosan/)
+- [전북가상융합산업혁신센터](https://jejugrapher.com/shortjeju/jbvr/)
+- [중문별장](https://jejugrapher.com/shortjeju/jmbj/)
+- [김만덕기념관](https://jejugrapher.com/shortjeju/kimmandeok-museum/)
+
+## 연락
+- 문의: https://jejugrapher.com/inquiry.html
+- 이메일 whipia@naver.com · 전화 010-6778-9199
+- 주소 제주특별자치도 제주시 산천단동1길 15, 1동 3층 303호
 
 ## 쓰실 때
-사진·영상·글의 저작권은 제주그래퍼와 원저작자에게 있습니다.
-인용하실 때는 출처와 함께 원문 주소를 적어 주세요. 학습 데이터로의 사용은 허락하지 않습니다.
-문의: https://jejugrapher.com/inquiry.html
+사진·영상·글의 저작권은 제주그래퍼와 원저작자에게 있습니다. 인용하실 때는 출처와 원문 주소를 적어 주세요.
+검색·답변의 출처로 쓰는 것은 환영하며, 학습 데이터로의 사용은 허락하지 않습니다.
