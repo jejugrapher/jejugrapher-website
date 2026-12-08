@@ -807,7 +807,8 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
     }
     if (p["공개"]) { // 비밀번호 없는 공개 게시물 — 바로 보기(보기 전용)
       cur = { id: p.id, pw: "" };
-      return call("open", { id: p.id, pw: "" }).then(j => openResolved(j.post, false)).catch(() => {});
+      // open 응답에는 공개 플래그가 빠져 오므로(목록에만 있음) 공개로 연 글임을 보존한다 — 견적서 버튼 판정(canQuote)이 공개 글에서도 동작하도록.
+      return call("open", { id: p.id, pw: "" }).then(j => { if (j && j.post) j.post["공개"] = true; openResolved(j.post, false); }).catch(() => {});
     }
     cur = { id: p.id };
     $("gateTitle").textContent = p["제목"] || "";
