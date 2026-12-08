@@ -1,0 +1,23 @@
+{
+  "imagePath": "image-targets/jungseop_marker_luminance.png",
+  "metadata": null,
+  "name": "jungseop_marker",
+  "type": "PLANAR",
+  "properties": {
+    "top": 0,
+    "left": 0,
+    "width": 1200,
+    "height": 1600,
+    "isRotated": false,
+    "originalWidth": 1200,
+    "originalHeight": 1600
+  },
+  "resources": {
+    "originalImage": "jungseop_marker_original.png",
+    "croppedImage": "jungseop_marker_cropped.png",
+    "thumbnailImage": "jungseop_marker_thumbnail.png",
+    "luminanceImage": "jungseop_marker_luminance.png"
+  },
+  "created": 1796696176549,
+  "updated": 1796696176549
+}
