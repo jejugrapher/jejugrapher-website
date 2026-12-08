@@ -72,6 +72,7 @@ section{padding-block:clamp(56px,8vw,96px);border-top:1px solid var(--line)}
 /* diagrams */
 .figure{background:var(--ground-2);border:1px solid var(--line);border-radius:8px;padding:clamp(14px,2.4vw,24px)}
 .figure .scroll{overflow-x:auto}
+.figure{overflow-x:auto;max-width:100%}  /* 2026-12-08 휴대폰에서 그림(최소 640px)이 페이지를 넘기지 않고 그림 칸 안에서 옆으로 밀리게 */
 .figure svg{display:block;width:100%;height:auto;min-width:640px}
 .figure figcaption,.cap{color:var(--ink-faint);font-size:.84rem;margin-top:10px}
 svg text{font-family:var(--body)}
