@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>김만덕 AR 샘플 · 제주그래퍼</title>
-<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"></script>
 <style>
   :root{--bg:#10181d;--fg:#f6f2ea;--sub:#a9c3cc;--accent:#4fd6ec}
   *{box-sizing:border-box}
@@ -50,8 +50,10 @@
 <script>
   const mv=document.getElementById('mv'), au=document.getElementById('greet'), hb=document.getElementById('hello');
   if(/Android/i.test(navigator.userAgent)) document.getElementById('svbtn').hidden=false;
-  // 3D 보기: 소리와 동작을 같은 순간 0초부터 한 번 함께
-  const greet=()=>{ try{ mv.pause(); mv.currentTime=0; au.currentTime=0; const p=au.play(); mv.play({repetitions:1}); if(p&&p.catch)p.catch(()=>{}); }catch(e){} };
+  // 3D 보기: 소리와 동작을 0초에 함께 시작하고, 동작이 소리보다 0.15초 넘게 어긋나면 소리 위치로 되돌린다(소리를 기준 시계로)
+  let loop=null;
+  const greet=()=>{ try{ clearInterval(loop); au.currentTime=0; mv.currentTime=0; mv.play({repetitions:1}); const p=au.play(); if(p&&p.catch)p.catch(()=>{});
+    loop=setInterval(()=>{ if(au.paused||au.ended){clearInterval(loop);return;} if(Math.abs(mv.currentTime-au.currentTime)>0.15) mv.currentTime=au.currentTime; },250); }catch(e){} };
   hb.addEventListener('click',greet);
   mv.addEventListener('load',()=>{ mv.pause(); mv.currentTime=0; });
 </script>
