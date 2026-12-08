@@ -199,6 +199,10 @@ input[type=password],input[type=text]{width:100%;padding:.7rem .9rem;border:1px 
 const API = "https://script.google.com/macros/s/AKfycbwYW8zN_7UyGnbeYpf3A5hSeSp4GVTc3N3Rj3c28WgnOiAZHVDuovvn4WvN5zHE6_WV/exec";
 const REPO = 'jejugrapher/jejugrapher-website';
 let PAGES = [];
+/* 페이지 분류 — 사이트 구조(기획제안 페이지·포트폴리오 탭)에서 빌드 때 읽은 값. 2026-12-08 */
+const CATS = {"plan/closed-research-ai/": "기획제안", "plan/jsa-homepage/": "기획제안", "plan/kimmandeok-museum/": "기획제안", "plan/jungseop-museum-record/": "기획제안", "plan/samda-parkgolf-record/": "기획제안", "plan/gwandeokjeong/": "기획제안", "plan/jejugrapher-ir/": "기획제안", "plan/jejubeer-digital-twin/": "기획제안", "plan/spatial-data-tech/": "기획제안", "spatial/mission-d-1.html": "기획제안", "spatial/rnd.html": "기획제안", "plan/gotjawal-small-world/": "기획제안", "spatial/plan-cave-future.html": "기획제안", "story/jeju-figures/": "AI 영상", "story/chusa-jeju/": "AI 영상", "story/kimmandeok-startup/": "AI 영상", "story/rewind/": "AI 영상", "story/warm-signal/": "AI 영상", "story/ecotourism-week/": "실 촬영 영상", "story/insadong/": "실 촬영 영상", "insighttrip/": "실 촬영 영상", "story/ecotourism-interview/": "실 촬영 영상", "story/bio-ai-center/": "실 촬영 영상", "story/jmbj-rain/": "실 촬영 영상", "story/ozori/": "실 촬영 영상", "story/ai-center/": "실 촬영 영상", "story/kkoksum/": "실 촬영 영상", "story/kkoksum/photos/": "실 촬영 영상", "story/lucky/": "실 촬영 영상", "story/chorok-eco/": "실 촬영 영상", "eco/pilot/": "실 촬영 영상", "about.html": "포트폴리오 · 3D·드론·360°·별밤", "spatial/raven-lidar/manjang/": "포트폴리오 · 3D·드론·360°·별밤", "spatial/raven-lidar/bulrari/": "포트폴리오 · 3D·드론·360°·별밤", "spatial/raven-lidar/twin-walks.html": "포트폴리오 · 3D·드론·360°·별밤", "spatial/raven-lidar/gwandeokjeong/kimmandeok.html": "포트폴리오 · 3D·드론·360°·별밤", "spatial/whanhae-wall/": "포트폴리오 · 3D·드론·360°·별밤", "spatial/whanhae-wall/report/": "포트폴리오 · 3D·드론·360°·별밤", "story/jeju-cave-spring/": "포트폴리오 · 3D·드론·360°·별밤", "spatial/": "포트폴리오 · 3D·드론·360°·별밤", "byeolbam.html": "포트폴리오 · 3D·드론·360°·별밤", "story/leejungseop/": "AI 영상", "story/choeikhyeon/": "AI 영상", "story/yihyeongsang/": "AI 영상"};
+const CAT_ORDER = ['기획제안', '실 촬영 영상', 'AI 영상', '포트폴리오 · 3D·드론·360°·별밤', ''];
+const CAT_HEAD = {'기획제안': '📁 기획제안', '실 촬영 영상': '🎬 포트폴리오 — 실 촬영 영상', 'AI 영상': '🤖 포트폴리오 — AI 영상', '포트폴리오 · 3D·드론·360°·별밤': '🗂 포트폴리오 — 3D · 드론 · 360° · 별밤'};
 let KEY = null;
 let PWSHEET = {};   // 「비밀번호」 시트에서 읽어 온 값 (문의와 같은 시트, 관리자 열쇠로만)
 let VIS_TIMER = null;   // 방문자 탭 자동 새로고침
@@ -461,9 +465,22 @@ async function loadPages() {
     });
     locked = out; }
   const grpHead = (t, n) => `<div style="margin:1.4em 0 .6em;font-weight:700">${t} <span style="color:var(--mute);font-weight:400">${n}개</span></div>`;
-  $('#pages').innerHTML = [...locked, ...open].map((p, gi) => {
-    const gh = gi === 0 && locked.length ? grpHead('🔒 비밀번호 있는 페이지', locked.length)
-             : gi === locked.length ? grpHead('비밀번호 없는 페이지', open.length) : '';
+  /* 분류: 기획제안 / 포트폴리오(실 촬영 영상 · AI 영상 · 그 밖) / 나머지 — 하위 페이지는 상위 분류를 따라 상위 카드 아래에 */
+  const catOf = p => CATS[p.path] || (p.path.startsWith('plan/') ? '기획제안' : '');
+  locked.forEach(p => { p.cat = catOf(p); }); open.forEach(p => { p.cat = catOf(p); });
+  locked.forEach(p => { if (p.sub) { const up = locked.find(x => x.path === p.sub); if (up) p.cat = up.cat; } });
+  const rows = [];
+  CAT_ORDER.forEach(c => {
+    if (c) {
+      const L = [...locked, ...open].filter(p => p.cat === c);
+      L.forEach((p, k) => rows.push({p, head: k === 0 ? grpHead(CAT_HEAD[c], L.length) : ''}));
+    } else {
+      const L1 = locked.filter(p => !p.cat), L2 = open.filter(p => !p.cat);
+      L1.forEach((p, k) => rows.push({p, head: k === 0 ? grpHead('그 밖의 페이지 — 🔒 비밀번호 있음', L1.length) : ''}));
+      L2.forEach((p, k) => rows.push({p, head: k === 0 ? grpHead('그 밖의 페이지 — 비밀번호 없음', L2.length) : ''}));
+    }
+  });
+  $('#pages').innerHTML = rows.map(({p, head: gh}) => {
     const s = STATE[p.path] || {};
     const dlabel = p.created
       ? `<span style="color:var(--mute);font-size:.82rem" title="제작일 ${esc(p.created)}${p.modified && p.modified !== p.created ? ' · 수정 ' + esc(p.modified) : ''}">${esc(p.created)}</span>  `
@@ -474,6 +491,7 @@ async function loadPages() {
         ${p.lock === 'enc' ? '<span class="state lock" title="비밀번호 없이는 내용이 보이지 않습니다 (본문 암호화)">🔒 비밀번호 · 본문 암호화</span>' : ''}
         ${p.lock === 'gate' ? '<span class="state lock2" title="화면은 가리지만, 사진 주소 같은 일부는 소스에 남습니다">🔑 비밀번호</span>' : ''}
         ${p.sub ? `<span class="state" style="background:#e8f4ec;color:#1a7f37" title="/${esc(p.sub)} 을 한 번 열면 기간 제한 없이 이 페이지도 다시 묻지 않습니다">↳ 상위 비밀번호로 함께 열림 · /${esc(p.sub)}</span>` : ''}
+        ${p.cat ? `<span class="state" style="background:#eef1f6;color:var(--navy)">${esc(p.cat)}</span>` : ''}
         ${s.hidden ? '<span class="state hid">가려짐</span>' : ''}
         ${s.down ? '<span class="state down">내려짐</span>' : ''}</div>
         <div class="p">/${esc(p.path)}</div></div>
