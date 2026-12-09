@@ -258,9 +258,12 @@ a.pgim:hover img{transform:scale(1.04)}
       <div class="hasdrop">
         <button class="svc" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="svcmenu">서비스<span class="caret" aria-hidden="true">▾</span></button>
         <div class="dropdown" id="svcmenu" role="menu" aria-label="서비스">
-          <a role="menuitem" href="/index.html#filming">영상 제작</a>
+          <a role="menuitem" href="/services/drone/">드론촬영</a>
+          <a role="menuitem" href="/services/video/">영상 제작</a>
+          <a role="menuitem" href="/services/ai-video/">AI 영상</a>
+          <a role="menuitem" href="/services/vr360/">360° VR</a>
           <a role="menuitem" href="/spatial/index.html">공간데이터</a>
-          <a role="menuitem" href="/index.html#web">웹 제작</a>
+          <a role="menuitem" href="/services/web/">웹 제작</a>
           <a role="menuitem" href="/games.html">VR·체험 게임</a>
           <a role="menuitem" href="/byeolbam.html">별밤사진관</a>
           <a role="menuitem" href="/auto.html">자동영상제작<span class="lk" aria-hidden="true"> 🔒</span></a>
@@ -339,6 +342,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);}
 <!-- jg-guard -->
 <script>(function(){var H=location.pathname.replace(/^\/+/,"");fetch("https://script.google.com/macros/s/AKfycbwYW8zN_7UyGnbeYpf3A5hSeSp4GVTc3N3Rj3c28WgnOiAZHVDuovvn4WvN5zHE6_WV/exec?mode=state").then(function(r){return r.json()}).then(function(d){if(!d||!d.hidden||!d.hidden.length)return;var hit=d.hidden.some(function(p){p=String(p).replace(/^\/+/,"");return p&&(H===p||H===p+"index.html"||H.indexOf(p)===0)});if(!hit)return;document.title="준비 중";document.body.innerHTML='<div style="min-height:100vh;display:grid;place-items:center;text-align:center;padding:2rem;font:400 16px/1.8 \'IBM Plex Sans KR\',\'Apple SD Gothic Neo\',sans-serif;color:#1B2430">'+'<div><h1 style="font-size:1.5rem">잠시 내려 두었습니다</h1>'+'<p style="color:#6b6b6b">이 페이지는 지금 볼 수 없습니다.<br>'+'문의는 <a href="/inquiry.html" style="color:#C97B5B">문의하기</a>로 주세요.</p>'+'<p><a href="/" style="color:#C97B5B">제주그래퍼 첫 화면으로</a></p></div></div>';document.body.style.background="#F6F1E7";}).catch(function(){})})();</script>
 <!-- /jg-guard -->
+<!-- jg-svcback --><aside class="jg-svcback" style="max-width:1100px;margin:36px auto;padding:16px 22px;border:1px solid rgba(127,127,127,.35);border-radius:12px;font:400 15px/1.7 'IBM Plex Sans KR','Apple SD Gothic Neo',sans-serif;box-sizing:border-box;width:calc(100% - 32px)"><b>이 작업</b> — <a href="/services/video/">홍보영상·행사 영상 제작 →</a> · <a href="/services/drone/">드론촬영 서비스 →</a> · <a href="/price.html">기준 가격</a></aside><!-- /jg-svcback -->
 <!-- jg-copyright-notice -->
 <div id="jg-copyright" role="contentinfo" style="all:initial;display:block;box-sizing:border-box;width:100%;background:#14110F;color:#CFC6B8;border-top:3px solid #C97B5B;padding:22px 16px 26px;font:400 13px/1.75 'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all;text-align:center">
 <div style="max-width:880px;margin:0 auto">

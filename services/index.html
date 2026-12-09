@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>제주그래퍼 서비스 — 제주 드론촬영 · 홍보영상 · AI 영상 · 360 VR · 3D 스캔 · 홈페이지 제작</title>
+<meta name="description" content="제주그래퍼가 하는 일과 기준 가격을 한눈에 — 제주 드론촬영, 홍보영상·행사 영상, AI 영상, 360° VR·VR 투어, 홈페이지 제작, 숏폼 제작 대행, 3D 스캔·라이다·드론 측량, AI 강의, 별밤사진관.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#F8F4EC;--paper:#F4EFE6;--navy:#1F3A5F;--ink:#2C2825;--terra:#C97B5B;--line:#E3DCCE;--mute:#6b645a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.75 'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:'Gowun Batang',serif;color:var(--navy);margin:0;line-height:1.4;text-wrap:balance}
+a{color:var(--terra)}
+section{padding:72px 0;border-top:1px solid var(--line)}
+.eyebrow{font-size:13px;letter-spacing:3px;color:var(--terra);font-weight:500;margin-bottom:16px}
+.hero{padding:84px 0 64px;border-top:0}
+.hero h1{font-size:clamp(28px,5vw,42px);line-height:1.3}
+.hero .sub{font-size:clamp(16px,2.2vw,18px);color:#4a443c;max-width:760px;margin-top:22px}
+.snum{font-size:13px;letter-spacing:2px;color:var(--terra);font-weight:500;margin-bottom:10px}
+.lead{color:var(--mute);max-width:720px;margin-top:10px}
+.areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:34px}
+.area{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px 24px;color:inherit;text-decoration:none;transition:border-color .2s,transform .2s}
+.area:hover{border-color:var(--terra);transform:translateY(-2px)}
+.area b{display:block;font-family:'Gowun Batang',serif;font-size:13px;letter-spacing:2px;color:var(--terra);margin-bottom:8px}
+.area h3{font-size:19px;margin-bottom:8px}
+.area p{font-size:14.5px;color:var(--mute);margin:0}
+.area .go{display:inline-block;margin-top:14px;font-size:13.5px;color:var(--terra);border-bottom:1px solid var(--terra)}
+.gearwrap{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:30px}
+.gear{background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px 22px}
+.gear .gt{font-size:12px;letter-spacing:2px;color:var(--terra);font-weight:500;margin-bottom:10px}
+.gear h3{font-size:16px;margin-bottom:8px}
+.gear p{font-size:13.5px;color:var(--mute);margin:0}
+.hist{display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:24px;font-size:14.5px;color:#4a443c}
+.hist span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 16px}
+.cinfo{display:flex;flex-wrap:wrap;gap:12px 40px;margin:26px 0 30px;font-size:15px;color:#4a443c}
+.cinfo b{color:var(--navy);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chip{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 18px;font-size:14px;text-decoration:none;color:var(--navy)}
+.chip:hover{border-color:var(--terra);color:var(--terra)}
+.svclist{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.svclist a{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:11px 20px;font-size:14.5px;color:var(--navy);text-decoration:none}
+.svclist a:hover{border-color:var(--terra);color:var(--terra)}
+.cta{display:inline-block;margin-top:28px;background:var(--terra);color:#fff;border-radius:999px;padding:14px 30px;font-size:15px;text-decoration:none}
+footer{border-top:1px solid var(--line);padding:30px 0;font-size:13px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+footer a{color:var(--terra)}
+@media (max-width:760px){.areas,.gearwrap{grid-template-columns:1fr}}
+</style>
+<style>
+.hero .ans{background:#fff;border:1px solid var(--line);border-left:4px solid var(--terra);border-radius:12px;padding:20px 22px;margin-top:22px;max-width:860px}
+.hero .ans p{margin:0 0 .6em;font-size:16.5px;color:#3a352e}.hero .ans p:last-child{margin:0}
+.crumb{font-size:13px;color:var(--mute);margin-bottom:14px}.crumb a{color:var(--mute)}
+.svcgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.svcgrid .it{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}
+.svcgrid .it h3{font-size:17px;margin-bottom:6px}.svcgrid .it p{font-size:14.5px;color:var(--mute);margin:0}
+.flow{counter-reset:f;list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.flow li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 14px;font-size:14.5px;line-height:1.55}
+.flow li::before{counter-increment:f;content:counter(f);display:block;font:700 13px/1 'Gowun Batang',serif;color:var(--terra);margin-bottom:8px}
+.tbl{overflow-x:auto;margin-top:24px}
+table.pt{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;font-size:15px}
+table.pt th,table.pt td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.pt th{font-weight:500;color:var(--navy);background:var(--paper)}table.pt td.p{white-space:nowrap;font-weight:500;color:var(--navy);text-align:right}
+table.pt td small{display:block;color:var(--mute);font-size:13px}
+.note{font-size:14px;color:var(--mute);margin-top:12px}
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.case{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;color:inherit;text-decoration:none}
+.case .th{position:relative;display:block;aspect-ratio:16/9;background:#1b1916}
+.case .th img,.case .th iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.case .th i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:50px;height:50px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-style:normal;display:flex;align-items:center;justify-content:center}
+.case .th.txt{display:flex;align-items:center;justify-content:center;background:var(--paper);color:var(--terra);font:700 15px 'Gowun Batang',serif;letter-spacing:1px}
+.case .bd{display:block;padding:14px 16px}.case b{display:block;font-family:'Gowun Batang',serif;color:var(--navy);font-size:16px;line-height:1.45}
+.case span.d{display:block;font-size:13.5px;color:var(--mute);margin-top:4px}
+.faq{margin-top:24px;max-width:860px}.faq h3{font-size:17px;margin:22px 0 6px}.faq p{margin:0;color:#3a352e}
+.rel{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.rel a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;text-decoration:none;color:var(--navy);max-width:340px}
+.rel a b{display:block;font-family:'Gowun Batang',serif}.rel a span{display:block;font-size:13.5px;color:var(--mute)}
+@media (max-width:860px){.svcgrid,.cases{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.svcgrid,.cases,.flow{grid-template-columns:minmax(0,1fr)}table.pt{font-size:14px}table.pt th,table.pt td{padding:10px}}
+</style>
+<script src="/yt-nocaptions.js" defer></script><!-- jg-visit -->
+<script>(function(){try{var EP='https://script.google.com/macros/s/AKfycbwYW8zN_7UyGnbeYpf3A5hSeSp4GVTc3N3Rj3c28WgnOiAZHVDuovvn4WvN5zHE6_WV/exec';var t=new Date(),day=t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate(),f='0';try{if(localStorage.getItem('jg-vday')!==day){f='1';localStorage.setItem('jg-vday',day);}}catch(e){}var h='';try{h=document.referrer?(new URL(document.referrer).hostname):'';}catch(e){}var u=EP+(EP.indexOf('?')<0?'?':'&')+'mode=hit&u='+f+'&p='+encodeURIComponent(location.pathname)+'&r='+encodeURIComponent(h);try{new Image().src=u;}catch(e){}}catch(e){}})();</script>
+<!-- /jg-visit -->
+<!-- jg-svc-ld -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "제주그래퍼 서비스", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "제주 드론촬영", "url": "https://jejugrapher.com/services/drone/"}, {"@type": "ListItem", "position": 2, "name": "홍보영상 · 행사 영상 제작", "url": "https://jejugrapher.com/services/video/"}, {"@type": "ListItem", "position": 3, "name": "AI 영상 제작", "url": "https://jejugrapher.com/services/ai-video/"}, {"@type": "ListItem", "position": 4, "name": "360° VR 촬영 · VR 투어", "url": "https://jejugrapher.com/services/vr360/"}, {"@type": "ListItem", "position": 5, "name": "홈페이지 · 웹 제작", "url": "https://jejugrapher.com/services/web/"}, {"@type": "ListItem", "position": 6, "name": "숏제주 — 숏폼 제작 대행", "url": "https://jejugrapher.com/shortjeju.html"}, {"@type": "ListItem", "position": 7, "name": "3D 스캔 · 라이다 · 드론 측량", "url": "https://jejugrapher.com/spatial/"}, {"@type": "ListItem", "position": 8, "name": "AI 강의 · 교육", "url": "https://jejugrapher.com/aiclass.html"}, {"@type": "ListItem", "position": 9, "name": "별밤사진관 — 라이트 페인팅 촬영", "url": "https://jejugrapher.com/byeolbam.html"}]}</script>
+<!-- /jg-svc-ld -->
+
+<!-- jg-seo -->
+<link rel="canonical" href="https://jejugrapher.com/services/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JEJUGRAPHER 제주그래퍼">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://jejugrapher.com/services/">
+<meta property="og:title" content="제주그래퍼 서비스 — 제주 드론촬영 · 홍보영상 · AI 영상 · 360 VR · 3D 스캔 · 홈페이지 제작">
+<meta property="og:description" content="제주그래퍼가 하는 일과 기준 가격을 한눈에 — 제주 드론촬영, 홍보영상·행사 영상, AI 영상, 360° VR·VR 투어, 홈페이지 제작, 숏폼 제작 대행, 3D 스캔·라이다·드론 측량, AI 강의, 별밤사진관.">
+<meta property="og:image" content="https://jejugrapher.com/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="제주그래퍼 서비스 — 제주 드론촬영 · 홍보영상 · AI 영상 · 360 VR · 3D 스캔 · 홈페이지 제작">
+<meta name="twitter:description" content="제주그래퍼가 하는 일과 기준 가격을 한눈에 — 제주 드론촬영, 홍보영상·행사 영상, AI 영상, 360° VR·VR 투어, 홈페이지 제작, 숏폼 제작 대행, 3D 스캔·라이다·드론 측량, AI 강의, 별밤사진관.">
+<!-- /jg-seo -->
+
+<!-- jg-jsonld -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "제주그래퍼", "item": "https://jejugrapher.com/"}, {"@type": "ListItem", "position": 2, "name": "제주그래퍼 서비스", "item": "https://jejugrapher.com/services/"}]}</script>
+<!-- /jg-jsonld -->
+</head>
+<body>
+
+<!-- jg-nav -->
+<style>
+#jgnav{position:sticky;top:0;z-index:200;background:rgba(248,244,236,.96);border-bottom:1px solid #E3DCCE;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-family:'IBM Plex Sans KR','Apple SD Gothic Neo',sans-serif}
+#jgnav .in{max-width:1180px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:1rem;position:relative}
+#jgnav a{text-decoration:none}
+#jgnav .lg{font-family:'Gowun Batang',serif;font-weight:700;font-size:19px;letter-spacing:2px;color:#1F3A5F;white-space:nowrap}
+#jgnav .mn{display:flex;align-items:center;gap:22px;font-size:14px}
+#jgnav .mn>a{color:#1F3A5F}
+#jgnav .mn>a:hover{color:#C97B5B}
+#jgnav .mn a[aria-current]{color:#C97B5B;font-weight:500}
+#jgnav .map{color:#C97B5B;font-weight:500}
+#jgnav .hasdrop{position:relative;display:inline-flex;align-items:center}
+#jgnav .svc{background:none;border:0;margin:0;padding:0;font:inherit;color:#1F3A5F;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+#jgnav .svc.cur{color:#C97B5B;font-weight:500}
+#jgnav .hasdrop:hover .svc,#jgnav .hasdrop:focus-within .svc{color:#C97B5B}
+#jgnav .caret{font-size:10px;transition:transform .2s ease}
+#jgnav .hasdrop:hover .caret,#jgnav .hasdrop:focus-within .caret{transform:rotate(180deg)}
+#jgnav .dd{position:absolute;top:100%;left:0;min-width:190px;background:#ffffff;border:1px solid #E3DCCE;border-radius:10px;box-shadow:0 14px 30px rgba(10,15,30,.18);padding:6px 0;display:none;flex-direction:column;z-index:210}
+#jgnav .hasdrop:hover .dd,#jgnav .hasdrop:focus-within .dd{display:flex}
+#jgnav .dd a{display:block;padding:10px 20px;font-size:14px;color:#1F3A5F;white-space:nowrap}
+#jgnav .dd a:hover{background:#F4EFE6;color:#C97B5B}
+#jgnav .dd a[aria-current]{color:#C97B5B;font-weight:500}
+#jgnav .dd .lk{color:#C97B5B}
+#jgnav #jglang{display:flex;gap:2px;align-items:center}
+#jgnav .tg{display:none;align-items:center;gap:6px;height:40px;padding:0 15px;border:1px solid #E3DCCE;border-radius:999px;background:transparent;color:#1F3A5F;font:500 15px/1 inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+@media (max-width:900px){
+ #jgnav .tg{display:inline-flex}
+ #jgnav .tg[aria-expanded="true"]{background:#1F3A5F;color:#F8F4EC}
+ #jgnav .mn{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;background:#F8F4EC;border-bottom:1px solid #E3DCCE;box-shadow:0 14px 28px rgba(0,0,0,.14);max-height:calc(100dvh - 64px);overflow-y:auto}
+ #jgnav .mn.open{display:flex}
+ #jgnav .mn>a{padding:15px 24px;border-top:1px solid #E3DCCE;font-size:16px}
+ #jgnav .hasdrop{display:block;position:static}
+ #jgnav .svc{display:flex;width:100%;justify-content:space-between;padding:15px 24px;border-top:1px solid #E3DCCE;font-size:16px}
+ #jgnav .caret{display:none}
+ #jgnav .dd{display:flex !important;position:static;border:0;border-radius:0;box-shadow:none;padding:0;background:transparent;min-width:0}
+ #jgnav .dd a{padding:13px 24px 13px 42px;border-top:1px solid rgba(0,0,0,.05);font-size:15px;color:#5a544c}
+ #jgnav #jglang{padding:12px 24px;border-top:1px solid #E3DCCE}
+}
+</style>
+<nav id="jgnav"><div class="in">
+<a class="lg" href="/">JEJUGRAPHER</a>
+<button class="tg" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="jgmenu">☰ 메뉴</button>
+<div class="mn" id="jgmenu">
+<a href="/about.html">소개</a>
+<div class="hasdrop"><button class="svc" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="jgsvc">서비스<span class="caret" aria-hidden="true">▾</span></button><div class="dd" id="jgsvc" role="menu" aria-label="서비스"><a role="menuitem" href="/services/drone/">드론촬영</a>
+<a role="menuitem" href="/services/video/">영상 제작</a>
+<a role="menuitem" href="/services/ai-video/">AI 영상</a>
+<a role="menuitem" href="/services/vr360/">360° VR</a>
+<a role="menuitem" href="/spatial/index.html">공간데이터</a>
+<a role="menuitem" href="/services/web/">웹 제작</a>
+<a role="menuitem" href="/games.html">VR·체험 게임</a>
+<a role="menuitem" href="/byeolbam.html">별밤사진관</a>
+<a role="menuitem" href="/auto.html">자동영상제작<span class="lk" aria-hidden="true"> 🔒</span></a>
+<a role="menuitem" href="/aiclass.html">AI 강의</a>
+<a role="menuitem" href="/price.html">가격 안내</a></div></div>
+<a href="/media.html">포트폴리오</a>
+<a href="/proposals.html">기획제안</a>
+<a href="https://jajumap.com" class="map" target="_blank" rel="noopener">제주맵 ↗</a>
+<a href="/inquiry.html">문의</a>
+<span id="jglang" data-noi18n></span>
+</div>
+</div></nav>
+<script>(function(){
+ var nav=document.getElementById('jgnav'); if(!nav) return;
+ var b=nav.querySelector('.tg'), m=nav.querySelector('.mn');
+ if(b&&m){function set(o){m.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');b.innerHTML=o?'\u2715 \ub2eb\uae30':'\u2630 \uba54\ub274';}
+  b.addEventListener('click',function(e){e.stopPropagation();set(!m.classList.contains('open'));});
+  m.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
+  document.addEventListener('click',function(e){if(m.classList.contains('open')&&!nav.contains(e.target))set(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});}
+ nav.querySelectorAll('.hasdrop').forEach(function(d){var s=d.querySelector('.svc'); if(!s) return;
+  function sync(){try{s.setAttribute('aria-expanded',(d.matches(':hover')||d.contains(document.activeElement))?'true':'false');}catch(_){}}
+  ['mouseenter','mouseleave','focusin','focusout'].forEach(function(ev){d.addEventListener(ev,function(){setTimeout(sync,0);});});});
+ nav.querySelectorAll('a[href*="#"]').forEach(function(a){a.addEventListener('click',function(e){
+  try{var u=new URL(a.href,location.href);
+   var same=u.pathname===location.pathname||(u.pathname==='/index.html'&&(location.pathname==='/'||location.pathname===''));
+   if(u.hash&&same){var t=document.querySelector(u.hash);if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});history.replaceState(null,'',u.hash);}}
+  }catch(_){}});});
+})();</script>
+<!-- /jg-nav -->
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">SERVICES · 제주그래퍼가 하는 일</div>
+    <h1>제주 드론촬영부터 3D 스캔, 홈페이지까지</h1>
+    <div class="ans"><p><b>제주그래퍼</b>는 2017년부터 제주에서 활동하는 촬영·공간데이터 스튜디오입니다(대표 전현석, 제주시 산천단동). 드론·360° 촬영과 홍보·행사 영상, AI 영상, 3D 스캔·라이다 측량, 홈페이지·웹 제작, AI 강의, 라이트 페인팅 사진(별밤사진관)을 외주 없이 직접 합니다.</p><p>아래에서 업무별 하는 일·진행 순서·기준 가격·실제 작업·자주 묻는 질문을 볼 수 있습니다. 모든 가격은 협의할 수 있습니다.</p></div>
+    <a class="cta" href="/inquiry.html">견적 문의하기</a>
+  </div>
+</header>
+<section id="list"><div class="wrap">
+  <div class="snum">SERVICES</div><h2>업무별로 보기</h2>
+  <div class="areas"><a class="area" href="/services/drone/"><h3>제주 드론촬영</h3><p>시네마 드론 1일 800,000원 · FPV 드론 1일 600,000원 · 간이 촬영 1일 400,000원 · 정밀 측량 비행 1일 1,200,000원</p><span class="go">자세히 보기 →</span></a><a class="area" href="/services/video/"><h3>홍보영상 · 행사 영상 제작</h3><p>지상 촬영 1일 600,000원(반일 400,000원) · 행사 기록 영상 편집 1편 800,000~1,500,000원 · 숏폼 1편 300,000~500,000원</p><span class="go">자세히 보기 →</span></a><a class="area" href="/services/ai-video/"><h3>AI 영상 제작</h3><p>30초~1분 1,200,000원 · 1~1분 30초 1,800,000원(표준) · 1분 30초~2분 2,000,000원 · 2~3분 2,200,000원 · 3~5분 3,500,000원</p><span class="go">자세히 보기 →</span></a><a class="area" href="/services/vr360/"><h3>360° VR 촬영 · VR 투어</h3><p>360° 촬영 포인트당 160,000원 · 초고해상도 360 사진 포인트당 350,000원 · 360° VR 영상 편집 600,000~1,500,000원 · VR 투어 1,500,000~4,000,000원</p><span class="go">자세히 보기 →</span></a><a class="area" href="/services/web/"><h3>홈페이지 · 웹 제작</h3><p>랜딩 페이지 500,000~1,000,000원(기본) · 다페이지 사이트 2,500,000~5,000,000원 · 기존 사이트 개편 1,200,000원부터 · 유지·관리 월 100,000~300,000원</p><span class="go">자세히 보기 →</span></a><a class="area" href="/shortjeju.html"><h3>숏제주 — 숏폼 제작 대행</h3><p>보내 주신 사진·영상으로 세로 숏폼 2편 또는 가로 롱폼 1편과 소개 웹페이지 — 기본 50,000원(부가세 포함)</p><span class="go">자세히 보기 →</span></a><a class="area" href="/spatial/"><h3>3D 스캔 · 라이다 · 드론 측량</h3><p>동굴·유적·건축물·지형을 3D로 — 포토그래메트리 3,000,000원~ · 3D 가우시안 스플래팅 4,000,000원 · GIS 패키지 2,000,000원/㎢</p><span class="go">자세히 보기 →</span></a><a class="area" href="/aiclass.html"><h3>AI 강의 · 교육</h3><p>성인·기관 AI 영상 제작 실습과 어린이 「스케치 무대」 — 특강 시간당 300,000~500,000원</p><span class="go">자세히 보기 →</span></a><a class="area" href="/byeolbam.html"><h3>별밤사진관 — 라이트 페인팅 촬영</h3><p>제주 밤하늘 아래 빛으로 그린 사진 — 1~2인 100,000원(부가세 포함)</p><span class="go">자세히 보기 →</span></a></div>
+  <p class="lead" style="margin-top:28px">전체 기준 가격은 <a href="/price.html">가격 안내</a>, 작업 모음은 <a href="/media.html">포트폴리오</a>에 있습니다.</p>
+</div></section>
+<footer>
+  <div class="wrap">
+    <span>© 2026 JEJUGRAPHER · 전현석</span>
+    <span><a href="https://jajumap.com" target="_blank" rel="noopener">jajumap.com</a> · <a href="https://jejuecotourism.com" target="_blank" rel="noopener">jejuecotourism.com</a></span>
+  </div>
+</footer>
+
+<!-- jg-i18n -->
+<script src="/i18n_dict.js" defer></script>
+<script src="/i18n_dom.js" defer></script>
+<!-- /jg-i18n -->
+<!-- jg-copyright-notice -->
+<div id="jg-copyright" role="contentinfo" style="all:initial;display:block;box-sizing:border-box;width:100%;background:#14110F;color:#CFC6B8;border-top:3px solid #C97B5B;padding:22px 16px 26px;font:400 13px/1.75 'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all;text-align:center">
+<div style="max-width:880px;margin:0 auto">
+<strong style="display:block;color:#F3D9A4;font-size:14px;font-weight:700;margin-bottom:6px;letter-spacing:.02em">⚠ 무단 복제 · 도용 금지 — 저작권 경고</strong>
+이 사이트의 모든 사진 · 영상 · 글 · 음악 · 디자인 · 프로그램은 <b style="color:#fff">제주그래퍼(JEJUGRAPHER)</b>와 원저작자에게 저작권이 있으며 「저작권법」의 보호를 받습니다.
+저작권자의 <b style="color:#fff">사전 서면 동의 없이</b> 복제 · 다운로드 후 재배포 · 전송 · 게시 · 편집 · 2차 가공 · 캡처 사용 · 상업적 이용 · AI 학습 데이터로 사용하는 행위를 <b style="color:#fff">엄격히 금지</b>합니다.
+사진과 영상 속 인물의 초상권도 함께 보호됩니다.
+무단 도용이 확인되면 사전 경고 없이 「저작권법」 제136조(5년 이하의 징역 또는 5천만 원 이하의 벌금)에 따른 <b style="color:#fff">형사 고소와 민사상 손해배상 청구</b>를 진행합니다.
+<span style="display:block;margin-top:8px;color:#9E9488;font-size:12px">이용 문의 · 허락 요청 — <a href="https://jejugrapher.com/inquiry.html" style="color:#F3D9A4;text-decoration:underline">jejugrapher.com/inquiry.html</a> · © JEJUGRAPHER. All rights reserved.</span>
+</div></div>
+<!-- /jg-copyright-notice -->
+</body>
+</html>
