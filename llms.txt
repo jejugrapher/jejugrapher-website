@@ -28,10 +28,13 @@
 
 ## AI 영상 제작 — 대표 사례 (모두 AI 생성 영상)
 아래 영상은 실제 촬영본이 아니라, 실제 그림·글씨·유적 사진(출처 표기)과 기록을 바탕으로 인물과 장면을 AI로 그려 만든 AI 영상입니다.
-- [제주의 인물 — 영상 시리즈](https://jejugrapher.com/story/jeju-figures/) — 한 편에 한 사람씩, 한·영·중·일
-- 시리즈 편(최신이 위): 화가 이중섭, 그림으로 걸어간 길(https://youtu.be/SImKArvj8IA) · [화가 이중섭, 서귀포의 한 해](https://jejugrapher.com/story/leejungseop/) · [면암 최익현, 유배가 풀리자 한라산에 오르다](https://jejugrapher.com/story/choeikhyeon/) · [병와 이형상, 300년 전 제주를 한 장에 담다](https://jejugrapher.com/story/yihyeongsang/)
-- [추사 김정희, 제주 대정의 아홉 해](https://jejugrapher.com/story/chusa-jeju/) — 제주의 인물 시리즈 · AI 영상 3분 · https://youtu.be/XxHjYUpkQ1A
-- [김만덕이 직접 들려주는 「제주 1호 스타트업」 이야기](https://jejugrapher.com/story/kimmandeok-startup/) — AI 영상 3분 27초 · https://youtu.be/sGO6pAKqM8k
+- [제주의 인물 — AI 영상 시리즈](https://jejugrapher.com/story/jeju-figures/) — 한 편에 한 사람씩, 한·영·중·일. 공개된 편(최신이 위):
+  - 화가 이중섭, 그림으로 걸어간 길 — 2026.12.08 · AI 영상 4분 52초 · https://youtu.be/SImKArvj8IA
+  - [화가 이중섭, 서귀포의 한 해](https://jejugrapher.com/story/leejungseop/) — 2026.12.03 · https://youtu.be/kF2geOkF38Y
+  - [면암 최익현, 유배가 풀리자 한라산에 오르다](https://jejugrapher.com/story/choeikhyeon/) — 2026.12.02 · https://youtu.be/6PfQBL7ALIw
+  - [병와 이형상, 300년 전 제주를 한 장에 담다](https://jejugrapher.com/story/yihyeongsang/) — 2026.12.01 · https://youtu.be/esOTKswf4lg
+  - [추사 김정희, 제주 대정의 아홉 해](https://jejugrapher.com/story/chusa-jeju/) — 2026.11.26 · AI 영상 3분 · https://youtu.be/XxHjYUpkQ1A
+  - [김만덕이 직접 들려주는 「제주 1호 스타트업」 이야기](https://jejugrapher.com/story/kimmandeok-startup/) — 2026.11.25 · AI 영상 3분 27초 · https://youtu.be/sGO6pAKqM8k
 
 ## 자주 묻는 질문
 ### 제주 드론촬영 가격은 얼마인가요?
