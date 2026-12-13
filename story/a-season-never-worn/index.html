@@ -1,0 +1,189 @@
+<!doctype html>
+<!--
+  ============================================================================
+  초안(DRAFT) — 「처음 입는 계절 (A Season Never Worn)」 작품 소개 페이지
+  작성 2026-12-13 · 새해 MV 작업 폴더 web/site_draft 에서 만든 로컬 초안 · 미배포
+  배포 위치: jejugrapher_web/_w/story/a-season-never-worn/index.html
+  배포 주소: https://jejugrapher.com/story/a-season-never-worn/
+
+  ★ 배포 전에 바꿔 넣을 자리 표시(placeholder) — 모두 이 파일 안에서 검색해 바꾼다
+    4MOzA421uBM   유튜브 영상 ID 11자(예: eZwMetf-S2k). iframe src 1곳 + YouTube 버튼 주소 1곳(https://youtu.be/4MOzA421uBM)
+               → 업로드 뒤 영상 영역이 Studio 에서 재측정한 ID 만 넣는다(Antigravity 회신 값 그대로 금지)
+    https://www.instagram.com/jejugrapher/  Instagram 릴스 주소(없으면 그대로 두면 아래 스크립트가 버튼을 지운다)
+    https://www.tiktok.com/@aira_musica  TikTok 영상 주소(위와 같음)
+    https://www.facebook.com/whipia/  Facebook 릴스 주소(위와 같음)
+    4분 27초    영상 길이(예: 4분 27초) — 렌더 확정본 실측값. 그대로 두면 스크립트가 그 줄의 길이 부분을 지운다
+    img/hero.webp · img/cover.jpg · img/s1.webp~s6.webp
+               대표·장면 이미지. 영상 확정 뒤 확정본에서 뽑아 넣는다.
+               장면 갤러리는 이미지를 넣기 전까지 hidden — 넣은 뒤 <section id="scenes" hidden> 의 hidden 을 지운다.
+  ★ 제작 과정·기법·도구명·모델명·크레딧·「AI 제작」 문구는 넣지 않는다(사용자 규칙). 제작자 표기 = 제주그래퍼만.
+  ★ 유튜브 임베드 자막(CC) 꺼짐: cc_load_policy=0 + /yt-nocaptions.js
+  ============================================================================
+-->
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>처음 입는 계절 (A Season Never Worn) — 새해 뮤직비디오 | 제주그래퍼</title>
+<meta name="description" content="한 해의 마지막 밤, 머리맡에 새 코트를 개어 두고 잠 못 드는 수아. 깨질 뻔한 약속, 밤새 쌓인 첫눈, 그리고 문밖에 먼저 서 있던 친구. 어제의 주름이 다 펴지지 않아도 — 그래도 새해엔, 행복하자 우리.">
+<meta property="og:title" content="처음 입는 계절 (A Season Never Worn)">
+<meta property="og:description" content="한 해의 마지막 밤, 머리맡에 새 코트를 개어 두고 잠 못 드는 수아. 깨질 뻔한 약속, 밤새 쌓인 첫눈, 그리고 문밖에 먼저 서 있던 친구. 어제의 주름이 다 펴지지 않아도 — 그래도 새해엔, 행복하자 우리.">
+<!-- 자리 표시: 대표 이미지 img/cover.jpg (영상 확정본에서 뽑아 넣기) -->
+<meta property="og:image" content="https://jejugrapher.com/story/a-season-never-worn/img/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F4EF;--paper:#FFFDF8;--navy:#1F3A5F;--deep:#0F1B2E;--dawn:#1C2E4A;--terra:#C97B5B;--ink:#2C2825;--line:#E3DCCE;--mute:#6E675E;
+--green:#9DB86A;--red:#C8443C;--yellow:#F1C84B;
+--serif:"Gowun Batang","Noto Serif KR",serif;--sans:"IBM Plex Sans KR","Apple SD Gothic Neo",sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font:400 1.02rem/1.85 var(--sans);background:var(--bg);color:var(--ink);word-break:keep-all;overflow-wrap:break-word}
+a{color:inherit} img{display:block;max-width:100%}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.35}
+.wrap{width:min(1080px,100% - 2rem);margin-inline:auto}
+nav{position:sticky;top:0;z-index:20;background:rgba(246,244,239,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.navin{height:58px;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.logo{font-family:var(--serif);font-weight:700;font-size:18px;letter-spacing:2px;color:var(--navy);text-decoration:none}
+.back{font-size:14px;text-decoration:none;color:var(--mute)} .back:hover{color:var(--terra)}
+.hero{position:relative;isolation:isolate;min-height:min(80svh,740px);display:flex;align-items:flex-end;color:#F4F6FA;background:linear-gradient(180deg,#0F1B2E 0%,#1C2E4A 55%,#3A4E6E 100%);overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,18,32,.05) 0%,rgba(10,18,32,.12) 45%,rgba(10,18,32,.86) 100%)}
+.hero .wrap{padding:6rem 0 3rem}
+.eyebrow{font-size:13px;letter-spacing:.14em;color:#C9D8EE;margin-bottom:.6rem}
+.hero h1{font-size:clamp(2.1rem,6vw,3.6rem);margin-bottom:1rem}
+.hero p{max-width:640px;font-size:1.05rem;color:#E4EAF3}
+section{padding:3.6rem 0}
+.night{background:var(--deep);color:#E9EDF5}
+.dawn{background:var(--dawn);color:#E9EDF5}
+.kicker{font-size:12px;letter-spacing:.16em;color:var(--terra);margin-bottom:.4rem}
+.night .kicker,.dawn .kicker{color:#F3C77A}
+h2{font-size:clamp(1.5rem,3.6vw,2.1rem);margin-bottom:1.1rem}
+p+p{margin-top:.8rem}
+.vid{position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.sns{display:flex;flex-wrap:wrap;gap:10px;margin-top:1rem}
+.snsbtn{display:inline-block;padding:.55rem 1.1rem;border:1px solid rgba(243,217,164,.55);border-radius:999px;color:#F3D9A4;text-decoration:none;font-size:.92rem}
+.snsbtn:hover{background:rgba(243,217,164,.12)}
+.vcap{margin-top:.9rem;font-size:.92rem;color:#AFB8CC}
+.story p{max-width:720px}
+.cast{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:1.4rem}
+.cast div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:1.1rem 1.2rem;border-top:4px solid var(--c,var(--navy))}
+.cast b{display:block;font-family:var(--serif);font-size:1.08rem;margin-bottom:.3rem;color:var(--navy)}
+.cast span{font-size:.93rem;color:var(--mute);line-height:1.7;display:block}
+.motifs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:1.4rem}
+.motifs div{border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:1rem 1.05rem}
+.motifs b{display:block;font-family:var(--serif);font-size:1rem;margin-bottom:.3rem;color:#F3D9A4}
+.motifs span{font-size:.9rem;color:#C9D2E2;line-height:1.7;display:block}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:1.6rem}
+.gal img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}
+.lyr{white-space:pre-line;font-family:var(--serif);font-size:1.02rem;line-height:2;color:#DCE3F0;max-width:520px}
+footer{padding:2.4rem 0 3rem;text-align:center;font-size:.88rem;color:var(--mute);border-top:1px solid var(--line)}
+footer a{color:var(--navy)}
+@media (max-width:760px){ .gal{grid-template-columns:repeat(2,1fr)} .motifs{grid-template-columns:1fr} }
+@media (max-width:560px){ .cast{grid-template-columns:1fr} }
+</style>
+
+<!-- jg-cardlock -->
+<script>window.JG_CARDLOCK={default:'public'}</script>
+<script src="/cardlock.js" defer></script>
+<!-- /jg-cardlock -->
+<script src="/yt-nocaptions.js" defer></script><!-- jg-visit -->
+<script>(function(){try{var EP='https://script.google.com/macros/s/AKfycbwYW8zN_7UyGnbeYpf3A5hSeSp4GVTc3N3Rj3c28WgnOiAZHVDuovvn4WvN5zHE6_WV/exec';var t=new Date(),day=t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate(),f='0';try{if(localStorage.getItem('jg-vday')!==day){f='1';localStorage.setItem('jg-vday',day);}}catch(e){}var h='';try{h=document.referrer?(new URL(document.referrer).hostname):'';}catch(e){}var u=EP+(EP.indexOf('?')<0?'?':'&')+'mode=hit&u='+f+'&p='+encodeURIComponent(location.pathname)+'&r='+encodeURIComponent(h);try{new Image().src=u;}catch(e){}}catch(e){}})();</script>
+<!-- /jg-visit -->
+
+<!-- jg-seo -->
+<link rel="canonical" href="https://jejugrapher.com/story/a-season-never-worn/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JEJUGRAPHER 제주그래퍼">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://jejugrapher.com/story/a-season-never-worn/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="처음 입는 계절 (A Season Never Worn) — 새해 뮤직비디오 | 제주그래퍼">
+<meta name="twitter:description" content="한 해의 마지막 밤, 머리맡에 새 코트를 개어 두고 잠 못 드는 수아. 깨질 뻔한 약속, 밤새 쌓인 첫눈, 그리고 문밖에 먼저 서 있던 친구. 어제의 주름이 다 펴지지 않아도 — 그래도 새해엔, 행복하자 우리.">
+<!-- /jg-seo -->
+
+<!-- jg-jsonld -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "제주그래퍼", "item": "https://jejugrapher.com/"}, {"@type": "ListItem", "position": 2, "name": "처음 입는 계절 (A Season Never Worn)", "item": "https://jejugrapher.com/story/a-season-never-worn/"}]}</script>
+<!-- /jg-jsonld -->
+</head><body>
+<nav><div class="wrap navin"><a class="logo" href="/">JEJUGRAPHER</a><a class="back" href="/media.html#ai">← 포트폴리오</a></div></nav>
+
+<!-- 자리 표시: 대표 이미지 img/hero.webp (가로 1920 내외, 확정본의 새벽 현관 또는 오름 정상 해돋이 컷). 파일이 없으면 onerror 로 이미지만 빠지고 남색 배경이 보인다 -->
+<header class="hero"><img src="img/hero.webp" alt="눈 덮인 새벽, 나란히 선 두 친구의 연두·빨강 코트" onerror="this.remove()">
+<div class="wrap"><p class="eyebrow">MUSIC VIDEO · 2027 새해 편</p>
+<h1>처음 입는 계절<br><span style="font-size:.5em;font-weight:400">A Season Never Worn</span></h1>
+<p>한 해의 마지막 밤, 머리맡에 곱게 개어 둔 새 코트 한 벌. 지난 계절의 주름을 다 펴지 못한 채로도, 같은 새벽을 세어 준 친구와 나란히 걸으면 새해는 따뜻하게 시작됩니다.</p></div></header>
+
+<section class="night"><div class="wrap">
+<p class="kicker">MUSIC VIDEO</p><h2>뮤직비디오</h2>
+<!-- 자리 표시: 4MOzA421uBM = 유튜브 영상 ID. 자막(CC) 꺼짐 cc_load_policy=0 유지 -->
+<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/4MOzA421uBM?rel=0&cc_load_policy=0&enablejsapi=1" title="처음 입는 계절 (A Season Never Worn) — 뮤직비디오" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>
+<!-- 자리 표시: 4분 27초 = 영상 길이(렌더 확정본 실측) -->
+<p class="vcap" id="vcap"><span class="len">4분 27초 · </span>자막 10개 언어(유튜브 자막 메뉴에서 선택)</p>
+<!-- 자리 표시: 각 버튼 주소. 「__」로 시작하는 주소가 남은 버튼은 아래 스크립트가 지운다(RULES 45) -->
+<div class="sns" id="snsLinks"><a class="snsbtn" href="https://youtu.be/4MOzA421uBM" target="_blank" rel="noopener">YouTube 에서 보기</a><a class="snsbtn" href="https://www.instagram.com/jejugrapher/" target="_blank" rel="noopener">Instagram 에서 보기</a><a class="snsbtn" href="https://www.tiktok.com/@aira_musica" target="_blank" rel="noopener">TikTok 에서 보기</a><a class="snsbtn" href="https://www.facebook.com/whipia/" target="_blank" rel="noopener">Facebook 에서 보기</a></div>
+<script>document.querySelectorAll("#snsLinks a").forEach(function(a){var h=a.getAttribute("href");if(h.indexOf("__")===0||h.indexOf("__YT"+"ID__")>-1)a.remove()});var vf=document.querySelector(".vid iframe");if(vf&&vf.src.indexOf("__YT"+"ID__")>-1)vf.parentNode.remove();var ln=document.querySelector("#vcap .len");if(ln&&ln.textContent.indexOf("__")>-1)ln.remove();</script>
+</div></section>
+
+<section class="story" style="background:var(--paper)"><div class="wrap">
+<p class="kicker">STORY</p><h2>머리맡에 개어 둔 새해</h2>
+<p>2026년의 마지막 밤, 제주 동쪽 바닷가 마을의 낮은 돌집. 어릴 적 쓰던 방에서 수아는 휴대폰 사진첩을 넘깁니다. 한 해 내내 카메라 앞에서 잡은 흠 없는 포즈들이 끝없이 지나가다, 엄지가 한 장에서 멈춥니다. 스무 살 새해 아침, 마을 뒤 오름 꼭대기에서 단짝 지은과 볼을 맞대고 찍은 사진. 그 뒤로 둘은 해마다 「내년엔 꼭」만 말해 왔습니다.</p>
+<p>머리맡에는 지은이 보내 준 새 연두 코트가 개어져 있습니다. 카드에는 글자 대신 오름 위로 떠오르는 해와, 손을 잡은 두 사람이 그려져 있습니다. 소매를 몇 번이고 쓸어 보다 잠든 척 눈을 감지만 잠이 오지 않습니다. 옷장을 열자 무릎이 하얗게 닳은 청바지가 나옵니다. 빨아도 지워지지 않던 한 해의 자국. 버리려다 멈추고, 곱게 개어 옷장 깊이 넣습니다.</p>
+<p>자정, 응급실에서 일하는 지은에게서 영상통화가 걸려 옵니다. 화면 너머로 함께 센 「셋, 둘, 하나」. 2027년. 「그래도 새해엔, 행복하자 우리.」 그런데 지은 뒤로 호출 불빛이 깜박이고, 지은은 미안한 얼굴로 고개를 젓습니다. 새벽에 일찍 퇴근해 함께 해를 보러 가기로 한 약속이 어려워진 것입니다. 화면이 꺼지고, 그 밤 마을에는 소리 없이 첫눈이 쌓입니다.</p>
+<p>새벽, 수아는 혼자라도 가기로 합니다. 새 코트를 입고 운동화 끈을 꽉 묶고 현관문을 엽니다. 푸른 새벽빛 속, 문밖에 <b>지은이 먼저 서 있습니다.</b> 눈 위로 문 앞까지 이어진 발자국 한 줄. 같은 디자인, 다른 색 코트를 걸친 지은이 하얀 입김을 내뿜으며 웃습니다.</p>
+<p>둘은 눈 덮인 골목을 숨차게 뛰어 오름에 오릅니다. 상자에 접혀 있던 코트의 구김이 바람에 부풀어 둘을 앞으로 밀고, 수평선의 구름 띠가 갈라지며 새해 첫 해가 떠오릅니다. 아무도 밟지 않은 하얀 길 위에 나란히 찍히는 발자국 두 줄. 사진을 찍으려 눈 위에 무릎을 꿇은 수아는, 무릎에 묻은 눈을 털지 않고 웃습니다. 포즈를 위해 꿇던 무릎이 처음으로, 기뻐서 꿇은 무릎이 됩니다.</p>
+</div></section>
+
+<section><div class="wrap">
+<p class="kicker">PEOPLE</p><h2>그 새벽의 두 사람</h2>
+<div class="cast">
+<div style="--c:var(--green)"><b>수아 · 28</b><span>서울에서 쉼 없이 일해 온 모델. 한 해 내내 카메라 앞에서 흠 없는 포즈를 잡아 왔다. 몇 년 만에 처음 비운 새해 첫날, 스무 살 때 한 약속을 지키고 싶다. 지은이 선물한 연두 코트를 입는다.</span></div>
+<div style="--c:var(--red)"><b>지은 · 28</b><span>응급실 간호사이자 수아의 단짝. 새해 첫 밤도 병원을 지켰다. 밤을 꼬박 새우고 근무복 위에 수아와 같은 디자인의 동백 빨강 코트를 걸친 채, 수아 몫의 개나리색 목도리를 팔에 걸고 문 앞에 먼저 선다.</span></div>
+</div>
+</div></section>
+
+<section class="dawn"><div class="wrap">
+<p class="kicker">MOTIFS</p><h2>이야기를 잇는 것들</h2>
+<div class="motifs">
+<div><b>개어 둔 코트</b><span>머리맡에 접혀 있던 새 코트. 펴지지 않은 구김 그대로 바람에 부풀어, 돛처럼 둘을 앞으로 민다.</span></div>
+<div><b>무릎 자국</b><span>포즈를 위해 꿇던 무릎에 남은 지난 계절의 자국. 버리지 않고 간직한 그 무릎이 새해 아침, 기쁨의 무릎이 된다.</span></div>
+<div><b>발자국 한 줄, 두 줄</b><span>밤을 지나 문 앞까지 걸어온 한 줄. 그리고 해가 뜬 하얀 길 위에 나란히 찍히는 두 줄.</span></div>
+</div>
+</div></section>
+
+<!-- 자리 표시: 장면 이미지 img/s1.webp~s6.webp(16:9, 가로 1280 내외)를 확정본에서 뽑아 넣은 뒤 아래 hidden 을 지운다. alt 는 실제 컷에 맞게 고친다 -->
+<section class="night" id="scenes"><div class="wrap">
+<p class="kicker">SCENES</p><h2>장면</h2>
+<div class="gal">
+<img src="img/s1.webp" alt="첫눈이 내리는 2026년 마지막 밤, 바닷가 마을과 오름" loading="lazy">
+<img src="img/s2.webp" alt="자정, 커튼 너머 불빛을 보며 잠들지 못하는 수아" loading="lazy">
+<img src="img/s3.webp" alt="자정 무렵 응급실, 시계를 돌아보는 지은" loading="lazy">
+<img src="img/s4.webp" alt="첫눈 새벽 현관 앞, 나란히 선 두 사람의 발" loading="lazy">
+<img src="img/s5.webp" alt="눈 덮인 오름 계단을 함께 오르는 수아와 지은" loading="lazy">
+<img src="img/s6.webp" alt="오름 위로 떠오르는 2027년 첫 해" loading="lazy">
+</div></div></section>
+
+<section class="night"><div class="wrap">
+<p class="kicker">CHORUS</p><h2>후렴</h2>
+<p class="lyr">머리맡에 개어 둔, 처음 입는 계절
+새벽보다 반 박자 먼저 뛴 숨결
+커튼 너머 둘이 펼쳐 입는 첫 아침
+그래도 새해엔, 행복하자 우리</p>
+</div></section>
+
+<footer>제작 제주그래퍼 JEJUGRAPHER<br><a href="/media.html#ai">포트폴리오로 돌아가기</a></footer>
+<!-- jg-i18n -->
+<script src="/i18n_dict.js" defer></script>
+<script src="/i18n_dom.js" defer></script>
+<!-- /jg-i18n -->
+<!-- jg-copyright-notice -->
+<div id="jg-copyright" role="contentinfo" style="all:initial;display:block;box-sizing:border-box;width:100%;background:#14110F;color:#CFC6B8;border-top:3px solid #C97B5B;padding:22px 16px 26px;font:400 13px/1.75 'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all;text-align:center">
+<div style="max-width:880px;margin:0 auto">
+<strong style="display:block;color:#F3D9A4;font-size:14px;font-weight:700;margin-bottom:6px;letter-spacing:.02em">⚠ 무단 복제 · 도용 금지 — 저작권 경고</strong>
+이 사이트의 모든 사진 · 영상 · 글 · 음악 · 디자인 · 프로그램은 <b style="color:#fff">제주그래퍼(JEJUGRAPHER)</b>와 원저작자에게 저작권이 있으며 「저작권법」의 보호를 받습니다.
+저작권자의 <b style="color:#fff">사전 서면 동의 없이</b> 복제 · 다운로드 후 재배포 · 전송 · 게시 · 편집 · 2차 가공 · 캡처 사용 · 상업적 이용 · AI 학습 데이터로 사용하는 행위를 <b style="color:#fff">엄격히 금지</b>합니다.
+사진과 영상 속 인물의 초상권도 함께 보호됩니다.
+무단 도용이 확인되면 사전 경고 없이 「저작권법」 제136조(5년 이하의 징역 또는 5천만 원 이하의 벌금)에 따른 <b style="color:#fff">형사 고소와 민사상 손해배상 청구</b>를 진행합니다.
+<span style="display:block;margin-top:8px;color:#9E9488;font-size:12px">이용 문의 · 허락 요청 — <a href="https://jejugrapher.com/inquiry.html" style="color:#F3D9A4;text-decoration:underline">jejugrapher.com/inquiry.html</a> · © JEJUGRAPHER. All rights reserved.</span>
+</div></div>
+<!-- /jg-copyright-notice -->
+</body></html>
