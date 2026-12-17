@@ -455,14 +455,16 @@ async function loadPages() {
   const hasPw = p => !!(p.lock || PWSHEET[p.path]);
   let locked = PAGES.filter(hasPw); const open = PAGES.filter(p => !hasPw(p));
   /* 같은 그룹은 상위 페이지(경로가 가장 짧은 것) 카드 바로 아래에 하위 페이지를 붙인다 */
-  { const G = {}; locked.forEach(p => { if (p.group) (G[p.group] = G[p.group] || []).push(p); });
+  /* 2026-12-17: 같은 비밀번호 그룹이라도 최상위 폴더가 다르면 따로 묶는다(디지털 트윈 IR 은 IR 과 별개 페이지) */
+  const gk = p => p.group ? p.group + '|' + p.path.split('/').slice(0, 2).join('/') : '';
+  { const G = {}; locked.forEach(p => { if (gk(p)) (G[gk(p)] = G[gk(p)] || []).push(p); });
     const top = {}; Object.keys(G).forEach(g => { if (G[g].length > 1) top[g] = G[g].slice().sort((a, b) => a.path.length - b.path.length)[0]; });
     const out = [];
     locked.forEach(p => {
-      if (p.group && top[p.group] && top[p.group] !== p) return;          // 하위는 상위 뒤에서 넣는다
+      if (gk(p) && top[gk(p)] && top[gk(p)] !== p) return;          // 하위는 상위 뒤에서 넣는다
       out.push(p);
-      if (p.group && top[p.group] === p)
-        G[p.group].filter(x => x !== p).sort((a, b) => a.path.localeCompare(b.path))
+      if (gk(p) && top[gk(p)] === p)
+        G[gk(p)].filter(x => x !== p).sort((a, b) => a.path.localeCompare(b.path))
           .forEach(x => { x.sub = p.path; out.push(x); });
     });
     locked = out; }
@@ -523,7 +525,7 @@ function pwRow(p) {
   const kind = p.lock === 'enc'
     ? '본문이 암호화되어 있어 비밀번호가 있어야 열립니다'
     : '화면만 가리는 방식이라 비밀번호로 엽니다';
-  const auto = (p.pw ? ` data-derived="${esc(p.pw)}"` : '') + (p.sub ? ` data-parent="${esc(p.sub)}"` : '');
+  const auto = (p.pw ? ` data-derived="${esc(p.pw)}"` : '') + (p.sub ? ` data-parent="${esc(p.sub)}"` : '') + (p.group ? ` data-grp="${esc(p.group)}"` : '');
   return `<div class="pwrow" data-pwpath="${esc(p.path)}"${auto} title="${kind}">
     <span class="pwlab">비밀번호</span>
     <code class="pwval" data-role="val">—</code>
@@ -538,8 +540,10 @@ function pwRow(p) {
 /* 저장 상태에 맞춰 각 줄의 보임/숨김을 칠한다.
    사진첩은 촬영 날짜에서 비밀번호를 자동으로 채우고(data-derived), 그 밖은 한 번 넣으면 기억한다. */
 /* 값의 출처: 비밀번호 시트 > 이 브라우저 임시저장 > 촬영 날짜 자동 */
+function grpPw(g) { if (!g) return ''; const x = PAGES.find(p => p.group === g && (PWSHEET[p.path] || pwBook()[p.path]));
+  return x ? (PWSHEET[x.path] || pwBook()[x.path]) : ''; }   /* 같은 비밀번호 그룹(lock_page 그룹)은 비밀번호가 같다 */
 function pwOf(row) { const p = row.dataset.pwpath, q = row.dataset.parent || '';
-  return PWSHEET[p] || pwBook()[p] || row.dataset.derived || (q ? (PWSHEET[q] || pwBook()[q] || '') : ''); }
+  return PWSHEET[p] || pwBook()[p] || row.dataset.derived || (q ? (PWSHEET[q] || pwBook()[q] || '') : '') || grpPw(row.dataset.grp); }
 function pwSrc(row) { const p = row.dataset.pwpath;
   if (PWSHEET[p]) return 'sheet'; if (pwBook()[p]) return 'local'; if (row.dataset.derived) return 'date'; return ''; }
 function paintPw() {
@@ -548,7 +552,7 @@ function paintPw() {
     const q = r => row.querySelector(`[data-role="${r}"]`);
     q('val').textContent = has ? (shown ? pw : '•'.repeat(Math.min(pw.length, 8))) : '—';
     q('val').style.display = has ? '' : 'none';
-    q('note').textContent = src === 'date' ? '촬영 날짜' : src === 'local' ? '이 브라우저만 (저장 안 됨)' : '';
+    q('note').textContent = src === 'date' ? '촬영 날짜' : src === 'local' ? '이 브라우저만 (저장 안 됨)' : (has && !src && !row.dataset.parent ? '같은 비밀번호 묶음' : '');
     q('note').style.display = q('note').textContent ? '' : 'none';
     q('see').textContent = shown ? '숨기기' : '보기';
     q('see').style.display = has ? '' : 'none';
