@@ -10,6 +10,7 @@
 - [홍보영상·행사 영상 제작 — 촬영과 편집](https://jejugrapher.com/services/video/) — 지상 촬영 1일 600,000원 · 행사 기록 영상 800,000~1,500,000원
 - [AI 영상 제작](https://jejugrapher.com/services/ai-video/) — 1,200,000~3,500,000원 · 대표 사례는 아래 「AI 영상 제작 — 대표 사례」
 - [360° VR 촬영·VR 투어](https://jejugrapher.com/services/vr360/) — 포인트당 160,000원 · VR 투어 1,500,000~4,000,000원
+- [실제 장소를 게임·가상 체험으로](https://jejugrapher.com/services/game/) — 관덕정·제주목 관아, 만장굴, 안덕계곡을 실측 지도로 옮긴 제주 게임 제작 중 · 비용 협의
 - [홈페이지·웹 제작](https://jejugrapher.com/services/web/) — 랜딩 500,000원~ · 다페이지 2,500,000~5,000,000원 · [체험 게임](https://jejugrapher.com/games.html)
 - [3D 스캔·라이다·드론 측량 — 공간데이터](https://jejugrapher.com/spatial/) · [라이다 측량 기록 — 제주 동굴·유적 3D 점군](https://jejugrapher.com/spatial/raven-lidar/)
 - [숏폼 제작 대행 — 숏제주](https://jejugrapher.com/shortjeju.html) — 기본 50,000원(부가세 포함)
