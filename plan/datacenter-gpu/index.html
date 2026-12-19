@@ -56,24 +56,16 @@ dl{margin:0}dt{font-weight:800;margin-top:14px}dd{margin:0;color:var(--sub)}
 svg text{font-family:inherit}.sc{overflow-x:auto}.sc svg{min-width:640px;width:100%}
 @media(max-width:760px){.g2,.g3,.two,.ask{grid-template-columns:1fr}.hero>img{height:88vh;object-position:52% 50%}.two>div{padding:24px 20px}.bar{grid-template-columns:78px 1fr;gap:10px}.st li{grid-template-columns:1fr;gap:4px}.box{padding:20px 17px}body{font-size:16.5px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-section img{height:auto}section a{color:#1d5f7c}
+section:nth-of-type(odd):not(.end){background:#fff}section img{height:auto}section a{color:#1d5f7c}
 @media(max-width:760px){.sc::before,.tb::before{content:"옆으로 밀어서 보세요";display:block;position:sticky;left:0;font-size:13.5px;color:var(--sub);padding:6px 2px 8px}.tb::before{padding:10px 16px 6px}}
 </style>
 </head>
 <body>
 <header class="hero"><img src="img/hero_jeju.webp" width="1600" height="935" alt="위성 사진 여러 장을 합쳐 구름 없이 만든 제주도 전체 모습" fetchpriority="high">
 <div class="tx"><div class="w"><h1>데이터센터 GPU로<br>제주를 더 정밀하게, 더 넓게</h1><p>실험실에서 식물의 성분을 분석하던 경험으로 이제 드론과 위성이 본 제주를 분석합니다. 제주 디딤 AI 데이터센터의 GPU로 제주의 식물과 환경을 읽고, 현장을 3차원으로 남기려 합니다.</p></div></div></header>
-<nav aria-label="페이지 안 이동"><div class="w"><a href="#why">GPU가 필요한 이유</a><a href="#bio">바이오와 제주그래퍼</a><a href="#sat">위성 분석</a><a href="#five">다섯 분야</a><a href="#site">현장 3차원</a><a href="#link">하나로 연결</a><a href="#pilot">함께 만들기</a><a href="#ask">보탤 것</a></div></nav>
+<nav aria-label="페이지 안 이동"><div class="w"><a href="#bio">제주 바이오와 제주그래퍼</a><a href="#why">GPU가 필요한 이유</a><a href="#sat">위성 분석</a><a href="#five">다섯 분야</a><a href="#site">현장 3차원</a><a href="#link">하나로 연결</a><a href="#pilot">이용 계획</a><a href="#ask">준비된 것</a></div></nav>
 
-<section id="why"><div class="w">
-<h2>왜 데이터센터의 GPU가 필요할까요</h2>
-<p class="lead">GPU는 단순한 계산 수천 개를 한꺼번에 처리하는 장치입니다. 사진 수만 장이나 위성 자료처럼 같은 계산을 수없이 되풀이하는 일에 알맞습니다.</p>
-<div class="two"><div class="a"><h3>만장굴 한 곳을 3차원으로 학습한 시간</h3><b>245시간</b><p>약 열흘입니다. 사진 34,589장을 썼고, 그동안 같은 장비로 다른 학습은 할 수 없었습니다.</p></div><div class="b"><h3>제주 전체를 10m 간격으로 나눈 지점</h3><b>1,850만 곳</b><p>위성이 한 번 지날 때의 수입니다. 여기에 파장 수와 관측 횟수, 여러 해가 곱해집니다.</p></div></div>
-<div class="g2" style="margin-top:34px"><div class="box"><h3>하나씩 처리할 때</h3><div class="cells" id="c1"></div><p class="sm" style="margin:0">한 현장이 끝나야 다음 현장을 시작합니다.</p></div><div class="box"><h3>여러 개를 동시에 처리할 때</h3><div class="cells" id="c2"></div><p class="sm" style="margin:0">일을 나누어 함께 처리하므로 먼저 끝납니다.</p></div></div>
-<p style="margin:20px 0 0"><button class="btn" id="go">처리 방식 비교해 보기</button> <span class="sm" style="margin-left:8px">원리를 보여 주는 그림이며 실제 속도 차이는 아닙니다.</span></p>
-</div></section>
-
-<section id="bio" style="background:#fff"><div class="w">
+<section id="bio"><div class="w">
 <h2>성분을 분석하던 사람이 제주의 식물을 봅니다</h2>
 <p class="lead">제주그래퍼 대표 전현석은 응용생물과학을 전공하고 분석 장비로 성분을 확인하는 일을 했습니다. 지금은 드론의 다중분광 카메라로 식생을 분석합니다.</p>
 <div class="g3 path"><div class="box"><h3>전공: 식물의 성분</h3><p>건국대학교 대학원 응용생물과학 석사. 논문에서 수수, 조, 기장의 페놀 화합물을 분석했습니다.</p></div><div class="box"><h3>실무: 성분 분석</h3><p>바이오엔시스템스에서 HPLC, GC, MS로 시료 속 성분을 나누고 확인했습니다.</p></div><div class="box"><h3>현재: 드론 식생 분석</h3><p>눈에 보이지 않는 근적외선까지 찍어 환해장성의 식물을 분석했습니다. 성벽 구간의 식생 비율은 67.2%였습니다.</p></div></div>
@@ -98,6 +90,14 @@ section img{height:auto}section a{color:#1d5f7c}
 <div class="two" style="margin-top:34px"><div class="b"><h3>제주도의 2030년 바이오산업 목표</h3><b>1조 3,000억 원</b><p>2021년 6,500억 원의 두 배입니다. 제주도가 2023년에 발표했습니다.</p></div><div style="background:var(--green)"><h3>천연물 신약·의약품 소재 개발 목표</h3><b>5건</b><p>원료가 자라는 곳의 자료는 소재를 찾고 고르는 첫 단계에 쓰일 수 있습니다.</p></div></div>
 </div></section>
 
+<section id="why"><div class="w">
+<h2>왜 데이터센터의 GPU가 필요할까요</h2>
+<p class="lead">GPU는 단순한 계산 수천 개를 한꺼번에 처리하는 장치입니다. 사진 수만 장이나 위성 자료처럼 같은 계산을 수없이 되풀이하는 일에 알맞습니다.</p>
+<div class="two"><div class="a"><h3>만장굴 한 곳을 3차원으로 학습한 시간</h3><b>245시간</b><p>약 열흘입니다. 사진 34,589장을 썼고, 그동안 같은 장비로 다른 학습은 할 수 없었습니다.</p></div><div class="b"><h3>제주 전체를 10m 간격으로 나눈 지점</h3><b>1,850만 곳</b><p>위성이 한 번 지날 때의 수입니다. 여기에 파장 수와 관측 횟수, 여러 해가 곱해집니다.</p></div></div>
+<div class="g2" style="margin-top:34px"><div class="box"><h3>하나씩 처리할 때</h3><div class="cells" id="c1"></div><p class="sm" style="margin:0">한 현장이 끝나야 다음 현장을 시작합니다.</p></div><div class="box"><h3>여러 개를 동시에 처리할 때</h3><div class="cells" id="c2"></div><p class="sm" style="margin:0">일을 나누어 함께 처리하므로 먼저 끝납니다.</p></div></div>
+<p style="margin:20px 0 0"><button class="btn" id="go">처리 방식 비교해 보기</button> <span class="sm" style="margin-left:8px">원리를 보여 주는 그림이며 실제 속도 차이는 아닙니다.</span></p>
+</div></section>
+
 <section id="sat"><div class="w">
 <h2>위성으로 제주 전체를 읽기</h2>
 <p class="lead">제주그래퍼는 공개 위성 자료로 제주 전역 지도를 이미 만들었습니다. 2025년과 2026년 가을에 찍힌 영상 15장을 합쳐 구름을 걷어 낸 결과입니다.</p>
@@ -113,7 +113,7 @@ section img{height:auto}section a{color:#1d5f7c}
 <div style="align-self:center"><p style="margin:0;font-weight:700">계산할 값의 개수</p><div class="big" id="cv" aria-live="polite"></div><p id="cx" style="margin-top:10px"></p><p class="sm">제주도 면적 약 1,850㎢ 기준입니다. 구름 낀 날을 포함한 단순 계산이며, 열과 레이더 자료를 더하면 늘어납니다. 73회는 5일에 한 번 관측할 때의 횟수입니다.</p></div></div>
 </div></section>
 
-<section id="five" style="background:#fff"><div class="w">
+<section id="five"><div class="w">
 <h2>식생, 기후, 수분, 수량, 변화</h2><p class="lead">다섯 분야를 제주 전체에서 같은 기준으로 꾸준히 분석하려 합니다. 이미 결과가 있는 것과 데이터센터에서 시작할 것을 나누어 적었습니다.</p>
 <div class="tb"><table><thead><tr><th>분야</th><th>알 수 있는 것</th><th>지금까지 한 일</th><th>데이터센터 GPU로 할 일</th></tr></thead><tbody>
 <tr><th>식생</th><td>숲과 밭의 분포, 식물의 활력, 구상나무 같은 식생의 쇠퇴</td><td><span class="ok">완성</span>제주 전역 식생지수 지도</td><td>10m 간격으로 세밀하게, 계절마다 갱신</td></tr>
@@ -141,7 +141,7 @@ section img{height:auto}section a{color:#1d5f7c}
 <p class="sm">세밀한 무늬의 재현율. 1에 가까울수록 실제 사진과 같습니다. 같은 화면 51곳에서 비교했습니다.</p><p style="margin:0">데이터센터에서는 나누지 않고 이 품질을 얻으려 합니다. 이미 촬영해 둔 원본 40TB도 다시 찍지 않고 더 좋은 품질로 처리할 수 있습니다.</p></div></div>
 </div></section>
 
-<section id="link" style="background:#fff"><div class="w">
+<section id="link"><div class="w">
 <h2>위성으로 찾고, 드론으로 확인하고, 3차원으로 남깁니다</h2><p class="lead">위성은 넓게 보지만 한 칸이 10m입니다. 이상이 보이는 곳은 드론으로 가까이 확인하고, 오래 남길 곳은 3차원으로 기록합니다.</p>
 <div class="sc"><svg viewBox="0 0 1040 250" role="img" aria-label="위성 10미터 간격에서 드론 약 2센티미터 간격, 라이다와 3차원 기록으로 이어지고 데이터센터 GPU가 모든 단계의 학습을 맡는 흐름도"><g font-weight="700" font-size="21" text-anchor="middle"><g fill="#dcedf2"><rect x="10" y="10" width="300" height="122" rx="12"/><rect x="370" y="10" width="300" height="122" rx="12"/></g><rect x="730" y="10" width="300" height="122" rx="12" fill="#fae7de"/><g fill="#16262e"><text x="160" y="50">위성: 제주 전체</text><text x="520" y="50">드론: 이상한 곳</text><text x="880" y="50">라이다·3차원: 남길 곳</text></g><g font-size="17" font-weight="500" fill="#3d525b"><text x="160" y="82">한 칸 10m</text><text x="160" y="108">바뀐 곳을 찾습니다</text><text x="520" y="82">한 칸 약 2cm</text><text x="520" y="108">원인을 확인합니다</text><text x="880" y="82">걸어 다닐 수 있는 공간</text><text x="880" y="108">모양 그대로 기록합니다</text></g><g stroke="#16262e" stroke-width="3" fill="none"><path d="M318 71h40M348 61l11 10-11 10M678 71h40M708 61l11 10-11 10"/></g><g stroke="#8aa0a9" stroke-width="2" stroke-dasharray="5 5"><path d="M160 134v44M520 134v44M880 134v44"/></g><rect x="10" y="180" width="1020" height="60" rx="12" fill="#0d2732"/><text x="520" y="218" fill="#fff">데이터센터 GPU: 모든 단계의 AI 학습과 자동 처리</text></g></svg></div>
 <div class="g2" style="margin-top:44px;align-items:center"><div class="cmp" id="cmp"><img src="img/wall_ndvi.webp" width="1300" height="1169" loading="lazy" alt="같은 곳의 식생지수 지도"><img class="top" src="img/wall_rgb.webp" width="1300" height="1169" loading="lazy" alt="드론으로 찍은 환해장성과 해안"><div class="ln"></div><span style="left:12px">드론 사진</span><span style="right:12px">식생지수</span><input type="range" min="0" max="100" value="50" aria-label="드론 사진과 식생지수 비교 위치"></div>
@@ -149,14 +149,13 @@ section img{height:auto}section a{color:#1d5f7c}
 <div class="g2" style="margin-top:44px"><div class="box"><h3>계절마다 다시 기록하기</h3><p style="margin:0">같은 장소의 3차원 자료를 시간 순서로 함께 학습하면 성벽의 식물, 해안 절벽, 공사 현장이 얼마나 달라졌는지 잴 수 있습니다. 앞으로 시작할 일입니다.</p></div><div class="box"><h3>자료를 밖으로 내보내지 않기</h3><p style="margin:0">미공개 조사 자료는 외부 AI에 올리기 어렵습니다. 센터 안에서만 움직이는 폐쇄형 AI로 조사 자료를 찾고 분석하며, 답에는 근거 쪽수를 붙이려 합니다.</p></div></div>
 </div></section>
 
-<section id="pilot"><div class="w"><h2>센터의 첫 이용 사례를 함께 만들겠습니다</h2><p class="lead">시운전 때부터 1년 이상 꾸준히 쓰면서, 도내 기업이 편하게 쓸 수 있는 이용 체계를 센터와 함께 만들고자 합니다.</p>
-<ol class="st"><li><div class="wh">시운전<small>2027년 1~2월</small></div><div><h3>작은 작업으로 이용 과정 점검</h3><p>접속, 자료 반입, 실행, 결과 반출까지 직접 해 보고 걸린 시간과 불편한 점을 기록합니다.</p></div></li><li><div class="wh">상반기</div><div><h3>동굴 한 곳을 나누지 않고 다시 학습</h3><p>이미 촬영한 자료로 시간과 품질을 비교합니다. 이 기록으로 이용 절차서와 사용량 기준표의 초안을 만듭니다.</p></div></li><li><div class="wh">하반기</div><div><h3>위성 분석 AI와 바이오 자료 연결</h3><p>제주 전역의 식생과 수분부터 학습합니다. 도내 바이오기업이나 연구기관과 협의해 약용식물 재배지의 영상과 성분 분석값도 비교해 보려 합니다.</p></div></li><li><div class="wh">2028년</div><div><h3>도내 기업으로 넓히기</h3><p>한 해 결과를 보고 이용 연장을 협의합니다. 정리한 안내서와 자동 처리 방법을 다른 기업도 쓸 수 있게 다듬습니다.</p></div></li></ol>
-<p class="sm" style="margin-top:8px">GPU 1~2장을 작업당 2~5일, 한 달에 1~2회 예약해 씁니다. 쓰지 않는 달은 비워 두며, 세부 일정은 센터 운영 상황과 사업 일정에 맞추어 조정합니다.</p>
+<section id="pilot"><div class="w"><h2>이렇게 쓰고 싶습니다</h2><p class="lead">1년 이상 꾸준히 이용하면서 한 가지씩 차근차근 해 나가려 합니다.</p>
+<ol class="st"><li><div class="wh">먼저</div><div><h3>동굴 한 곳을 나누지 않고 다시 학습</h3><p>이미 촬영한 자료로 시간과 품질이 얼마나 나아지는지 비교합니다.</p></div></li><li><div class="wh">이어서</div><div><h3>제주 전역 위성 분석 AI 학습</h3><p>식생과 수분부터 시작하고 드론 자료로 정확도를 확인합니다.</p></div></li><li><div class="wh">함께</div><div><h3>약용식물 재배지의 영상과 성분 연결</h3><p>도내 바이오기업이나 연구기관과 협의해 재배지 한 곳부터 비교해 보려 합니다.</p></div></li></ol>
+<p class="sm" style="margin-top:8px">GPU 1~2장을 작업당 2~5일, 한 달에 1~2회 정도 예상합니다. 이용 방법과 요금은 센터에서 정하는 기준에 따르겠습니다.</p>
 </div></section>
 
-<section id="ask" style="background:#fff"><div class="w"><h2>이용 체계를 만드는 데 보태겠습니다</h2><p class="lead">이용요금과 자원 배분 기준은 2027년 1~2월 시운전 과정에서 마련될 예정이라고 보도되었습니다. 제주그래퍼는 실제로 써 본 기록을 자료로 드리겠습니다.</p>
-<ul class="ask"><li><b>이용 절차서</b>신청, 예약, 원격 접속, 결과 반출까지 단계별로 정리</li><li><b>사용량 기준표</b>3차원 학습, 위성 분석, 폐쇄형 AI 등 작업별 GPU와 저장공간, 시간 기록</li><li><b>대용량 자료 반입 방법</b>수 테라바이트 사진과 라이다 자료를 들이고 내보내는 순서</li><li><b>작업 환경 목록</b>3차원·위성 분석에 필요한 프로그램과 설치 방법</li><li><b>자료 보호 점검표</b>저장공간 분리, 이용 종료 뒤 삭제 확인, 민감한 위치 정보 제외</li><li><b>이용 안내서와 사례</b>처음 쓰는 도내 기업이 따라 할 수 있는 설명</li></ul>
-<p style="max-width:46em;margin-top:30px"><b>함께 정하고 싶은 것은 세 가지입니다.</b> 입주하지 않은 도내 기업도 예약해서 쓰는 방법, 직접 만든 프로그램을 설치하는 방법, 함께 체계를 만드는 기간의 이용요금입니다.</p>
+<section id="ask"><div class="w"><h2>준비된 것</h2><p class="lead">지금 하고 있는 일을 더 크고 정밀하게 하려는 계획입니다.</p>
+<ul class="ask"><li><b>성분 분석의 이해</b>응용생물과학 석사, 바이오엔시스템스 HPLC·GC·MS 분석 경력</li><li><b>드론 식생 분석</b>다중분광 촬영과 식생지수 지도 제작</li><li><b>위성 분석</b>제주 전역 식생, 물, 땅의 구분 지도 제작</li><li><b>현장 3차원 기록</b>만장굴, 관덕정, 안덕계곡, 백록담 학습 경험</li><li><b>제주 현장 자료</b>직접 촬영해 보관 중인 원본 40TB</li><li><b>폐쇄형 AI</b>자료를 밖으로 보내지 않고 근거를 찾아 주는 AI 준비</li></ul>
 <div class="g2" style="margin-top:60px"><div><h3>낱말 풀이</h3><dl><dt>GPU</dt><dd>많은 계산을 한꺼번에 처리하는 장치. 그래픽카드라고도 합니다.</dd><dt>3차원 학습</dt><dd>사진 여러 장을 AI가 익혀 실제와 닮은 공간을 만드는 일</dd><dt>라이다</dt><dd>레이저로 거리를 재어 모양을 기록하는 장비</dd><dt>식생지수</dt><dd>식물이 얼마나 왕성한지 나타내는 값. 1에 가까울수록 왕성합니다.</dd><dt>HPLC, GC, MS</dt><dd>시료 속 성분을 나누어 종류와 양을 확인하는 분석 장비. 차례로 액체 크로마토그래피, 기체 크로마토그래피, 질량분석기입니다.</dd><dt>다중분광</dt><dd>빛을 여러 파장으로 나누어 따로 찍는 방식</dd></dl></div>
 <div><h3>자료 출처</h3><ul class="sm" style="padding-left:20px"><li>학습 시간, 재현율, 드론 분석: 제주그래퍼 작업 기록</li><li>위성 지도: Copernicus Sentinel-2 자료를 제주그래퍼가 처리</li><li>위성 사양: <a href="https://sentiwiki.copernicus.eu/web/s2-mission">Sentinel-2</a>, <a href="https://sentiwiki.copernicus.eu/web/s1-mission">Sentinel-1</a>, <a href="https://www.usgs.gov/landsat-missions/landsat-9">Landsat 9</a></li><li>제주 식물과 화장품 원료 수: <a href="https://www.investkorea.org/jj-kr/bbs/i-1154/detail.do?ntt_sn=4">인베스트코리아, 2021</a></li><li>제주 바이오산업 목표: <a href="https://www.segye.com/view/20230619518516">세계일보 2023. 6. 19.</a></li><li>천궁 성분 추정 연구: <a href="https://doi.org/10.7717/peerj.19264">PeerJ 13:e19264, 2025</a></li><li>센터 운영 일정: <a href="https://www.fnnews.com/news/202612171625531730">파이낸셜뉴스 2026. 12. 17.</a></li></ul></div></div></div></section>
 
