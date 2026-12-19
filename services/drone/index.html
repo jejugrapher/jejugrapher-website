@@ -8,79 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
-<style>
-:root{--bg:#F8F4EC;--paper:#F4EFE6;--navy:#1F3A5F;--ink:#2C2825;--terra:#C97B5B;--line:#E3DCCE;--mute:#6b645a}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.75 'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
-h1,h2,h3{font-family:'Gowun Batang',serif;color:var(--navy);margin:0;line-height:1.4;text-wrap:balance}
-a{color:var(--terra)}
-section{padding:72px 0;border-top:1px solid var(--line)}
-.eyebrow{font-size:13px;letter-spacing:3px;color:var(--terra);font-weight:500;margin-bottom:16px}
-.hero{padding:84px 0 64px;border-top:0}
-.hero h1{font-size:clamp(28px,5vw,42px);line-height:1.3}
-.hero .sub{font-size:clamp(16px,2.2vw,18px);color:#4a443c;max-width:760px;margin-top:22px}
-.snum{font-size:13px;letter-spacing:2px;color:var(--terra);font-weight:500;margin-bottom:10px}
-.lead{color:var(--mute);max-width:720px;margin-top:10px}
-.areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:34px}
-.area{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px 24px;color:inherit;text-decoration:none;transition:border-color .2s,transform .2s}
-.area:hover{border-color:var(--terra);transform:translateY(-2px)}
-.area b{display:block;font-family:'Gowun Batang',serif;font-size:13px;letter-spacing:2px;color:var(--terra);margin-bottom:8px}
-.area h3{font-size:19px;margin-bottom:8px}
-.area p{font-size:14.5px;color:var(--mute);margin:0}
-.area .go{display:inline-block;margin-top:14px;font-size:13.5px;color:var(--terra);border-bottom:1px solid var(--terra)}
-.gearwrap{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:30px}
-.gear{background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px 22px}
-.gear .gt{font-size:12px;letter-spacing:2px;color:var(--terra);font-weight:500;margin-bottom:10px}
-.gear h3{font-size:16px;margin-bottom:8px}
-.gear p{font-size:13.5px;color:var(--mute);margin:0}
-.hist{display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:24px;font-size:14.5px;color:#4a443c}
-.hist span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 16px}
-.cinfo{display:flex;flex-wrap:wrap;gap:12px 40px;margin:26px 0 30px;font-size:15px;color:#4a443c}
-.cinfo b{color:var(--navy);font-weight:500}
-.chips{display:flex;flex-wrap:wrap;gap:12px}
-.chip{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 18px;font-size:14px;text-decoration:none;color:var(--navy)}
-.chip:hover{border-color:var(--terra);color:var(--terra)}
-.svclist{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.svclist a{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:11px 20px;font-size:14.5px;color:var(--navy);text-decoration:none}
-.svclist a:hover{border-color:var(--terra);color:var(--terra)}
-.cta{display:inline-block;margin-top:28px;background:var(--terra);color:#fff;border-radius:999px;padding:14px 30px;font-size:15px;text-decoration:none}
-footer{border-top:1px solid var(--line);padding:30px 0;font-size:13px;color:var(--mute)}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-footer a{color:var(--terra)}
-@media (max-width:760px){.areas,.gearwrap{grid-template-columns:1fr}}
-</style>
-<style>
-.hero .ans{background:#fff;border:1px solid var(--line);border-left:4px solid var(--terra);border-radius:12px;padding:20px 22px;margin-top:22px;max-width:860px}
-.hero .ans p{margin:0 0 .6em;font-size:16.5px;color:#3a352e}.hero .ans p:last-child{margin:0}
-.crumb{font-size:13px;color:var(--mute);margin-bottom:14px}.crumb a{color:var(--mute)}
-.svcgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
-.svcgrid .it{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}
-.svcgrid .it h3{font-size:17px;margin-bottom:6px}.svcgrid .it p{font-size:14.5px;color:var(--mute);margin:0}
-.flow{counter-reset:f;list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.flow li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 14px;font-size:14.5px;line-height:1.55}
-.flow li::before{counter-increment:f;content:counter(f);display:block;font:700 13px/1 'Gowun Batang',serif;color:var(--terra);margin-bottom:8px}
-.tbl{overflow-x:auto;margin-top:24px}
-table.pt{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;font-size:15px}
-table.pt th,table.pt td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-table.pt th{font-weight:500;color:var(--navy);background:var(--paper)}table.pt td.p{white-space:nowrap;font-weight:500;color:var(--navy);text-align:right}
-table.pt td small{display:block;color:var(--mute);font-size:13px}
-.note{font-size:14px;color:var(--mute);margin-top:12px}
-.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
-.case{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;color:inherit;text-decoration:none}
-.case .th{position:relative;display:block;aspect-ratio:16/9;background:#1b1916}
-.case .th img,.case .th iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
-.case .th i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:50px;height:50px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-style:normal;display:flex;align-items:center;justify-content:center}
-.case .th.txt{display:flex;align-items:center;justify-content:center;background:var(--paper);color:var(--terra);font:700 15px 'Gowun Batang',serif;letter-spacing:1px}
-.case .bd{display:block;padding:14px 16px}.case b{display:block;font-family:'Gowun Batang',serif;color:var(--navy);font-size:16px;line-height:1.45}
-.case span.d{display:block;font-size:13.5px;color:var(--mute);margin-top:4px}
-.faq{margin-top:24px;max-width:860px}.faq h3{font-size:17px;margin:22px 0 6px}.faq p{margin:0;color:#3a352e}
-.rel{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.rel a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;text-decoration:none;color:var(--navy);max-width:340px}
-.rel a b{display:block;font-family:'Gowun Batang',serif}.rel a span{display:block;font-size:13.5px;color:var(--mute)}
-@media (max-width:860px){.svcgrid,.cases{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.svcgrid,.cases,.flow{grid-template-columns:minmax(0,1fr)}table.pt{font-size:14px}table.pt th,table.pt td{padding:10px}}
-</style>
+<link rel="stylesheet" href="/jg-pages.css?v=1220">
 <script src="/yt-nocaptions.js" defer></script><!-- jg-visit -->
 <script>(function(){try{var EP='https://script.google.com/macros/s/AKfycbwYW8zN_7UyGnbeYpf3A5hSeSp4GVTc3N3Rj3c28WgnOiAZHVDuovvn4WvN5zHE6_WV/exec';var t=new Date(),day=t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate(),f='0';try{if(localStorage.getItem('jg-vday')!==day){f='1';localStorage.setItem('jg-vday',day);}}catch(e){}var h='';try{h=document.referrer?(new URL(document.referrer).hostname):'';}catch(e){}var u=EP+(EP.indexOf('?')<0?'?':'&')+'mode=hit&u='+f+'&p='+encodeURIComponent(location.pathname)+'&r='+encodeURIComponent(h);try{new Image().src=u;}catch(e){}}catch(e){}})();</script>
 <!-- /jg-visit -->
@@ -97,7 +25,7 @@ table.pt td small{display:block;color:var(--mute);font-size:13px}
 <meta property="og:url" content="https://jejugrapher.com/services/drone/">
 <meta property="og:title" content="제주 드론촬영 가격 · 업체 — 시네마 드론 · FPV · 측량 비행 | 제주그래퍼">
 <meta property="og:description" content="제주 드론촬영 1일 기준가 — 시네마 드론 800,000원 · FPV 드론 600,000원 · 간이 촬영 400,000원 · 정밀 측량 비행(RTK) 1,200,000원. 2017년부터 제주에서 항공·FPV·8K 360° 드론 촬영을 하는 제주그래퍼.">
-<meta property="og:image" content="https://i.ytimg.com/vi/twj7m3-R7sY/hqdefault.jpg">
+<meta property="og:image" content="https://jejugrapher.com/media/pg/og_drone.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="제주 드론촬영 가격 · 업체 — 시네마 드론 · FPV · 측량 비행 | 제주그래퍼">
 <meta name="twitter:description" content="제주 드론촬영 1일 기준가 — 시네마 드론 800,000원 · FPV 드론 600,000원 · 간이 촬영 400,000원 · 정밀 측량 비행(RTK) 1,200,000원. 2017년부터 제주에서 항공·FPV·8K 360° 드론 촬영을 하는 제주그래퍼.">
@@ -108,7 +36,6 @@ table.pt td small{display:block;color:var(--mute);font-size:13px}
 <!-- /jg-jsonld -->
 </head>
 <body>
-
 <!-- jg-nav -->
 <style>
 #jgnav{position:sticky;top:0;z-index:200;background:rgba(248,244,236,.96);border-bottom:1px solid #E3DCCE;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-family:'IBM Plex Sans KR','Apple SD Gothic Neo',sans-serif}
@@ -189,66 +116,33 @@ table.pt td small{display:block;color:var(--mute);font-size:13px}
   }catch(_){}});});
 })();</script>
 <!-- /jg-nav -->
-
-<header class="hero">
-  <div class="wrap">
-    <div class="crumb"><a href="/">제주그래퍼</a> › <a href="/services/">서비스</a> › 드론촬영</div>
-    <div class="eyebrow">SERVICE · DRONE FILMING · 제주 드론촬영</div>
-    <h1>제주 드론촬영 — 시네마 드론 · FPV · 측량 비행</h1>
-    <div class="ans"><p><b>제주그래퍼</b>는 2017년부터 제주에서 드론촬영을 해 온 촬영 스튜디오입니다. 해안선·오름·행사장을 담는 시네마 드론, 좁은 공간을 지나는 FPV, 8K 360° 항공, 측량용 RTK 비행까지 제주 전역에서 직접 촬영합니다.</p><p>기준가는 <b>시네마 드론 1일 800,000원 · FPV 드론 1일 600,000원 · 간이 촬영 1일 400,000원 · 정밀 측량 비행 1일 1,200,000원</b>입니다(공급가액, 부가세 별도, 협의 가능). 비행 승인이 필요한 구역은 허가 대행(사이트당 150,000원)까지 맡습니다.</p></div>
-    <a class="cta" href="/inquiry.html">견적 문의하기</a>
-  </div>
-</header>
-
+<main>
+<header class="jh"><div class="bgm"><img src="/media/pg/drone.webp" alt="제주 바다 위에서 드론으로 찍은 해안" fetchpriority="high"></div><div class="wrap"><div class="crumb"><a href="/">제주그래퍼</a> › <a href="/services/">서비스</a> › 드론촬영</div><h1><small>제주 드론촬영 — 시네마 드론 · FPV · 측량 비행</small>새의 눈으로 보고, 바람처럼 지나갑니다</h1><p class="sub">해안선과 오름을 넓게 보여 주는 드론, 사람 곁과 동굴 속을 지나는 FPV. 장소에 맞는 기체를 골라 직접 날립니다.</p><div class="btns"><a class="btn " href="#cases">실제 작업</a><a class="btn gh" href="/inquiry.html">견적 문의하기</a></div></div><div class="cap">드론으로 찍은 제주 동쪽 바다</div></header>
+<section id="use"><div class="wrap">
+<h2>이런 일에 씁니다</h2><div class="use "><div><h3>숙소·관광지 소개</h3><p>바다까지의 거리, 주변 풍경을 한눈에 보여 줍니다.</p></div><div><h3>행사·축제 기록</h3><p>사람이 모인 규모와 현장 분위기를 담습니다.</p></div><div><h3>속도감 있는 홍보 장면</h3><p>문을 지나고 나무 사이를 빠져나가는 한 번의 비행으로 보여 줍니다.</p></div><div><h3>땅과 시설 측량</h3><p>위에서 잰 지도와 높이 자료로 만듭니다.</p></div></div>
+</div></section>
+<section id="cases" class="alt"><div class="wrap">
+<h2>실제 작업</h2><p class="lead">누르면 영상이 그 자리에서 재생되거나 작업 이야기로 이어집니다.</p><div class="works"><a class="work big" href="/story/jeju-cave-spring/"><span class="ph"><img src="/story/jeju-cave-spring/img/08_light.jpg" alt="땅 아래 맑은 물이 흐르는 굴" loading=lazy></span><b>땅 아래 맑은 물이 흐르는 굴</b><span class="d">기체에 단 조명만으로 어두운 용암동굴의 물길 끝까지 날았습니다.</span></a><a class="work " href="https://www.youtube.com/watch?v=EjoskJrO9Gk" data-yt="EjoskJrO9Gk" target="_blank" rel="noopener"><span class="ph"><img src="https://i.ytimg.com/vi/EjoskJrO9Gk/maxresdefault.jpg" alt="제주 바다를 크게 돌아보는 비행" loading=lazy><i aria-hidden="true">▶</i></span><b>제주 바다를 크게 돌아보는 비행</b><span class="d">항구와 방파제 위를 기울여 돌며 찍은 FPV</span></a><a class="work " href="https://www.youtube.com/watch?v=JJzrLO8Mbvc" data-yt="JJzrLO8Mbvc" target="_blank" rel="noopener"><span class="ph"><img src="https://i.ytimg.com/vi/JJzrLO8Mbvc/maxresdefault.jpg" alt="아이들 곁 네트 사이" loading=lazy><i aria-hidden="true">▶</i></span><b>아이들 곁 네트 사이</b><span class="d">사람이 노는 공간 안으로 들어가 프롭가드 기체로 속도를 낮춰 그물 틈을 통과</span></a><a class="work " href="https://www.youtube.com/watch?v=m9nS_ENCcHA" data-yt="m9nS_ENCcHA" target="_blank" rel="noopener"><span class="ph"><img src="https://i.ytimg.com/vi/m9nS_ENCcHA/maxresdefault.jpg" alt="세화 모닝런 행사 기록" loading=lazy><i aria-hidden="true">▶</i></span><b>세화 모닝런 행사 기록</b><span class="d">구좌 러닝크루와 세화 해안도로 — 드론·FPV·360°</span></a><a class="work " href="https://www.youtube.com/watch?v=0fo0VJ-UfPg" data-yt="0fo0VJ-UfPg" target="_blank" rel="noopener"><span class="ph"><img src="https://i.ytimg.com/vi/0fo0VJ-UfPg/maxresdefault.jpg" alt="하늘에서 본 해녀박물관" loading=lazy><i aria-hidden="true">▶</i></span><b>하늘에서 본 해녀박물관</b><span class="d">구좌읍 하도리 · 360° 드론으로 찍은 8K 영상</span></a><a class="work " href="/story/chorok-eco/"><span class="ph"><img src="/story/chorok-eco/cover.jpg" alt="초록별 환경놀이터" loading=lazy></span><b>초록별 환경놀이터</b><span class="d">환경축제 하루를 하늘과 땅에서 함께 기록했습니다.</span></a><a class="work " href="https://www.youtube.com/watch?v=Ce0P-hy9mBQ" data-yt="Ce0P-hy9mBQ" target="_blank" rel="noopener"><span class="ph"><img src="https://i.ytimg.com/vi/Ce0P-hy9mBQ/maxresdefault.jpg" alt="빛이 없는 지하 공간" loading=lazy><i aria-hidden="true">▶</i></span><b>빛이 없는 지하 공간</b><span class="d">불빛 한 줄기 없는 일제 지하벙커를 기체 조명만으로 — 조명 드론 탐사</span></a><a class="work " href="/spatial/whanhae-wall/"><span class="ph"><img src="/spatial/whanhae-wall/map/site00_rgb.jpg" alt="별도환해장성 디지털 트윈" loading=lazy></span><b>별도환해장성 디지털 트윈</b><span class="d">멀티스펙트럴 드론으로 촬영해 만든 3D 디지털 트윈</span></a><a class="work " href="https://www.youtube.com/watch?v=IG3LuH9EKPg" data-yt="IG3LuH9EKPg" target="_blank" rel="noopener"><span class="ph"><img src="https://i.ytimg.com/vi/IG3LuH9EKPg/maxresdefault.jpg" alt="안덕계곡 협곡 저공 비행" loading=lazy><i aria-hidden="true">▶</i></span><b>안덕계곡 협곡 저공 비행</b><span class="d">계곡 바닥을 따라 낮게 — 8K 360°</span></a></div><div class="more"><a class="btn ol" href="/media.html">포트폴리오 더 보기</a></div>
+</div></section>
 <section id="what"><div class="wrap">
-  <div class="snum">WHAT WE DO</div><h2>하는 일</h2>
-  <div class="svcgrid"><div class="it"><h3>시네마틱 항공 촬영</h3><p>해안선과 오름, 행사장을 부드러운 항공 시점으로 담습니다. 4K/5.1K 고해상도라 대형 화면에도 견딥니다.</p></div><div class="it"><h3>FPV 다이나믹 촬영</h3><p>고공 낙하, 좁은 공간 통과, 인물 추적 — 일반 드론이 만들 수 없는 속도감 있는 시점을 만듭니다.</p></div><div class="it"><h3>8K 360° 항공 촬영</h3><p>360° 드론으로 하늘에서 공간 전체를 기록합니다. VR 감상과 일반 영상(리프레이밍) 편집 모두 됩니다.</p></div><div class="it"><h3>어두운 곳·좁은 곳</h3><p>빛이 없는 지하 공간은 기체 조명으로, 사람이 가까이 있는 곳은 프롭가드 기체로 속도를 낮춰 찍습니다.</p></div><div class="it"><h3>정밀 측량 비행(RTK)</h3><p>측량·분석용 데이터를 취득합니다. 정사영상·DSM·DTM과 3D 모델은 <a href="/spatial/">3D 스캔·공간데이터</a>로 이어집니다.</p></div></div>
+<h2>하는 일</h2><p class="lead"><b>제주그래퍼</b>는 2017년부터 제주에서 드론촬영을 해 온 촬영 스튜디오입니다. 해안선·오름·행사장을 담는 시네마 드론, 좁은 공간을 지나는 FPV, 8K 360° 항공, 측량용 RTK 비행까지 제주 전역에서 직접 촬영합니다.</p><div class="what"><div class="it"><h3>시네마틱 항공 촬영</h3><p>해안선과 오름, 행사장을 부드러운 항공 시점으로 담습니다. 4K/5.1K 고해상도라 대형 화면에도 견딥니다.</p></div><div class="it"><h3>FPV 다이나믹 촬영</h3><p>고공 낙하, 좁은 공간 통과, 인물 추적 — 일반 드론이 만들 수 없는 속도감 있는 시점을 만듭니다.</p></div><div class="it"><h3>8K 360° 항공 촬영</h3><p>360° 드론으로 하늘에서 공간 전체를 기록합니다. VR 감상과 일반 영상(리프레이밍) 편집 모두 됩니다.</p></div><div class="it"><h3>어두운 곳·좁은 곳</h3><p>빛이 없는 지하 공간은 기체 조명으로, 사람이 가까이 있는 곳은 프롭가드 기체로 속도를 낮춰 찍습니다.</p></div><div class="it"><h3>정밀 측량 비행(RTK)</h3><p>측량·분석용 데이터를 취득합니다. 정사영상·DSM·DTM과 3D 모델은 <a href="/spatial/">3D 스캔·공간데이터</a>로 이어집니다.</p></div></div><dl class="gl"><div style="grid-column:1/-1"><h3>낯선 말 풀이</h3></div><div><dt>FPV</dt><dd>조종사가 기체 앞 화면을 고글로 보며 날리는 드론. 좁은 틈을 지나거나 사람을 따라갈 수 있습니다.</dd></div><div><dt>프롭가드</dt><dd>날개를 감싸는 보호대. 사람이나 벽 가까이에서 쓰는 기체에 답니다.</dd></div><div><dt>RTK</dt><dd>위성 위치의 오차를 실시간으로 바로잡는 방식. 측량할 때 씁니다.</dd></div><div><dt>정사영상 · DSM · DTM</dt><dd>차례로, 지도처럼 펼친 항공사진, 건물과 나무를 포함한 높이 지도, 땅만 남긴 높이 지도입니다.</dd></div></dl>
 </div></section>
-
-<section id="flow"><div class="wrap">
-  <div class="snum">PROCESS</div><h2>진행 순서</h2>
-  <ol class="flow"><li>장소·날짜·쓰임새를 알려 주세요</li><li>비행 가능 구역을 확인하고, 필요하면 비행 허가를 대신 받습니다</li><li>시간대·동선·기체를 정해 촬영 계획을 세웁니다</li><li>현장 촬영</li><li>원본 전달, 또는 편집해서 납품(편집은 따로 산정)</li></ol>
+<section id="flow" class="alt"><div class="wrap">
+<h2>진행 순서</h2><ol class="flow"><li>장소·날짜·쓰임새를 알려 주세요</li><li>비행 가능 구역을 확인하고, 필요하면 비행 허가를 대신 받습니다</li><li>시간대·동선·기체를 정해 촬영 계획을 세웁니다</li><li>현장 촬영</li><li>원본 전달, 또는 편집해서 납품(편집은 따로 산정)</li></ol><h3 id="gear" style="font-size:26px;margin-top:80px">장비</h3><div class="gearwrap"><div class="gear"><h3>Mavic 3 Cine</h3><p>시네마 항공 촬영</p></div><div class="gear"><h3>Avata 2 · Avata 360</h3><p>FPV · 8K 360° 항공</p></div><div class="gear"><h3>Mini 4 Pro</h3><p>간이 촬영·답사</p></div><div class="gear"><h3>M3M RTK</h3><p>정밀 측량 비행</p></div></div>
 </div></section>
-
 <section id="price"><div class="wrap">
-  <div class="snum">PRICE</div><h2>기준 가격</h2>
-  <p class="lead">공급가액 기준이며 부가세 10%는 별도입니다. 제주 도내 기준이고, 모든 항목은 협의할 수 있습니다. 전체 표는 <a href="/price.html">가격 안내</a>에 있습니다.</p>
-  <div class="tbl"><table class="pt"><thead><tr><th>항목</th><th style="text-align:right">기준가</th></tr></thead><tbody><tr><td>시네마 드론 1일<small>Mavic 3 Cine · 4K/5.1K 항공 영상</small></td><td class="p">800,000원</td></tr><tr><td>FPV 드론 1일<small>Avata 2 · Avata 360 · 좁은 공간·저공 추적 비행</small></td><td class="p">600,000원</td></tr><tr><td>간이 촬영 1일<small>Mini 4 Pro · 소규모 현장·답사</small></td><td class="p">400,000원</td></tr><tr><td>정밀 측량 비행 1일<small>M3M RTK · 측량·분석용 데이터 취득</small></td><td class="p">1,200,000원</td></tr><tr><td>비행 허가 대행<small>승인이 필요한 구역 · 처리 기간 추가</small></td><td class="p">150,000원 / 사이트</td></tr></tbody></table></div>
-  <p class="note">촬영 당일 기준입니다. 편집은 <a href="/services/video/">영상 제작</a> 단가(숏폼 1편 300,000~500,000원 등)로 따로 산정하며, 촬영과 함께 맡기시면 묶음 할인이 적용됩니다.</p>
+<h2>기준 가격</h2><p class="lead">기준가는 <b>시네마 드론 1일 800,000원 · FPV 드론 1일 600,000원 · 간이 촬영 1일 400,000원 · 정밀 측량 비행 1일 1,200,000원</b>입니다(공급가액, 부가세 별도, 협의 가능). 비행 승인이 필요한 구역은 허가 대행(사이트당 150,000원)까지 맡습니다.</p><div class="tbl"><table class="pt"><thead><tr><th>항목</th><th class="p">기준가</th></tr></thead><tbody><tr><td>시네마 드론 1일<small>Mavic 3 Cine · 4K/5.1K 항공 영상</small></td><td class="p">800,000원</td></tr><tr><td>FPV 드론 1일<small>Avata 2 · Avata 360 · 좁은 공간·저공 추적 비행</small></td><td class="p">600,000원</td></tr><tr><td>간이 촬영 1일<small>Mini 4 Pro · 소규모 현장·답사</small></td><td class="p">400,000원</td></tr><tr><td>정밀 측량 비행 1일<small>M3M RTK · 측량·분석용 데이터 취득</small></td><td class="p">1,200,000원</td></tr><tr><td>비행 허가 대행<small>승인이 필요한 구역 · 처리 기간 추가</small></td><td class="p">150,000원 / 사이트</td></tr></tbody></table></div><p class="note">촬영 당일 기준입니다. 편집은 <a href="/services/video/">영상 제작</a> 단가(숏폼 1편 300,000~500,000원 등)로 따로 산정하며, 촬영과 함께 맡기시면 묶음 할인이 적용됩니다.</p><p class="note">공급가액 기준이며 부가세 10%는 별도입니다. 제주 도내 기준이고, 모든 항목은 협의할 수 있습니다. 전체 표는 <a href="/price.html">가격 안내</a>에 있습니다.</p>
 </div></section>
-
-<section id="cases"><div class="wrap">
-  <div class="snum">WORK</div><h2>실제 작업</h2>
-  <p class="lead">제주그래퍼가 직접 찍고 만든 작업입니다. 더 많은 작업은 <a href="/media.html">포트폴리오</a>에 있습니다.</p>
-  <div class="cases"><a class="case" href="https://www.youtube.com/watch?v=twj7m3-R7sY" data-yt="twj7m3-R7sY" target="_blank" rel="noopener"><span class="th"><img src="https://i.ytimg.com/vi/twj7m3-R7sY/hqdefault.jpg" alt="용암동굴 통과 FPV" loading="lazy"><i aria-hidden="true">▶</i></span><span class="bd"><b>용암동굴 통과 FPV</b><span class="d">천장이 낮고 길이 좁은 용암동굴 안을 FPV로 지나며 촬영</span></span></a><a class="case" href="https://www.youtube.com/watch?v=Ce0P-hy9mBQ" data-yt="Ce0P-hy9mBQ" target="_blank" rel="noopener"><span class="th"><img src="https://i.ytimg.com/vi/Ce0P-hy9mBQ/hqdefault.jpg" alt="빛이 없는 지하 공간" loading="lazy"><i aria-hidden="true">▶</i></span><span class="bd"><b>빛이 없는 지하 공간</b><span class="d">불빛 한 줄기 없는 일제 지하벙커를 기체 조명만으로 — 조명 드론 탐사</span></span></a><a class="case" href="https://www.youtube.com/watch?v=JJzrLO8Mbvc" data-yt="JJzrLO8Mbvc" target="_blank" rel="noopener"><span class="th"><img src="https://i.ytimg.com/vi/JJzrLO8Mbvc/hqdefault.jpg" alt="아이들 곁 네트 사이" loading="lazy"><i aria-hidden="true">▶</i></span><span class="bd"><b>아이들 곁 네트 사이</b><span class="d">사람이 노는 공간 안으로 들어가 프롭가드 기체로 속도를 낮춰 그물 틈을 통과</span></span></a><a class="case" href="https://www.youtube.com/watch?v=IG3LuH9EKPg" data-yt="IG3LuH9EKPg" target="_blank" rel="noopener"><span class="th"><img src="https://i.ytimg.com/vi/IG3LuH9EKPg/hqdefault.jpg" alt="안덕계곡 협곡 저공 비행" loading="lazy"><i aria-hidden="true">▶</i></span><span class="bd"><b>안덕계곡 협곡 저공 비행</b><span class="d">계곡 바닥을 따라 낮게 — 8K 360°로 기록</span></span></a><a class="case" href="https://www.youtube.com/watch?v=9LojjzD7vqQ" data-yt="9LojjzD7vqQ" target="_blank" rel="noopener"><span class="th"><img src="https://i.ytimg.com/vi/9LojjzD7vqQ/hqdefault.jpg" alt="세화 모닝런 행사 기록" loading="lazy"><i aria-hidden="true">▶</i></span><span class="bd"><b>세화 모닝런 행사 기록</b><span class="d">구좌 러닝크루와 세화 해안도로 — 드론·FPV·360°</span></span></a><a class="case" href="/spatial/whanhae-wall/"><span class="th"><img src="/spatial/whanhae-wall/map/site00_class.jpg" alt="별도환해장성 디지털 트윈" loading="lazy"></span><span class="bd"><b>별도환해장성 디지털 트윈</b><span class="d">멀티스펙트럴 드론으로 촬영해 만든 3D 디지털 트윈</span></span></a></div>
+<section id="faq" class="alt"><div class="wrap">
+<h2>자주 묻는 질문</h2><div class="faq"><details open><summary>제주 드론촬영 가격은 얼마인가요?</summary><p>촬영 당일 기준으로 시네마 드론 1일 800,000원, FPV 드론 1일 600,000원, 간이 촬영 1일 400,000원, 정밀 측량 비행 1일 1,200,000원입니다(공급가액, 부가세 별도). 모든 항목은 협의할 수 있습니다.</p></details><details><summary>FPV 드론 촬영은 일반 드론과 무엇이 다른가요?</summary><p>FPV는 고공 낙하, 좁은 공간 통과, 인물 추적처럼 일반 드론이 만들 수 없는 속도감 있는 시점을 만듭니다. 제주그래퍼는 용암동굴 안이나 사람이 노는 그물 사이처럼 좁은 곳도 FPV로 촬영해 왔습니다.</p></details><details><summary>비행 승인이 필요한 곳도 촬영할 수 있나요?</summary><p>네. 비행 승인이 필요한 구역은 허가를 대신 받아 진행합니다. 허가 대행료는 사이트당 150,000원이고 처리 기간이 더해집니다.</p></details><details><summary>촬영만 맡기고 원본만 받을 수 있나요?</summary><p>네. 촬영 단가는 촬영 당일 기준이고, 편집은 따로 산정합니다. 촬영과 편집을 함께 맡기시면 묶음 할인이 적용됩니다.</p></details><details><summary>드론 측량도 하나요?</summary><p>네. 정밀 측량 비행(M3M RTK)은 1일 1,200,000원이고, 정사영상·DSM·DTM을 묶은 GIS 통합 패키지는 1㎢ 2,000,000원, 정사영상(GSD 2cm) 단독은 800,000원입니다.</p></details><details><summary>제주 밖에서도 촬영하나요?</summary><p>네. 도외 출장은 출장 수당(1인 1일 200,000원)과 항공·숙박·렌터카 실비, 장비 항공 운송(왕복 150,000원)이 더해집니다.</p></details></div>
 </div></section>
-
-<section id="gear"><div class="wrap">
-  <div class="snum">EQUIPMENT · HISTORY</div><h2>장비와 이력</h2>
-  <div class="gearwrap"><div class="gear"><div class="gt">GEAR</div><h3>Mavic 3 Cine</h3><p>시네마 항공 촬영</p></div><div class="gear"><div class="gt">GEAR</div><h3>Avata 2 · Avata 360</h3><p>FPV · 8K 360° 항공</p></div><div class="gear"><div class="gt">GEAR</div><h3>Mini 4 Pro</h3><p>간이 촬영·답사</p></div><div class="gear"><div class="gt">GEAR</div><h3>M3M RTK</h3><p>정밀 측량 비행</p></div></div>
-  <div class="hist"><span>2017년 제주에서 설립</span><span>영상·사진 16년+</span><span>360° VR 13년+</span><span>2018 제주창조경제혁신센터 입주기업</span><span>2019 청년창업사관학교 9기 수료</span><span>2022 제주 로컬크리에이터</span></div>
+<section id="ask" class="dark"><div class="wrap">
+<h2>문의</h2><div class="ask"><div><p>하시려는 일과 날짜만 알려 주셔도 됩니다. 범위를 함께 정하고 견적서를 보내 드립니다.</p><div class="btns"><a class="btn " href="/inquiry.html">문의 남기기</a></div></div>
+<dl><div><dt>전화</dt><dd><a href="tel:010-6778-9199">010-6778-9199</a></dd></div><div><dt>이메일</dt><dd><a href="mailto:whipia@naver.com">whipia@naver.com</a></dd></div><div><dt>주소</dt><dd>제주 제주시 산천단동1길 15, 1동 3층 303호</dd></div></dl></div><h3 class="relt">함께 보면 좋은 서비스</h3><div class="rel"><a href="/services/video/"><b>영상 제작</b><span>행사 기록과 홍보영상을 찍고 편집합니다.</span></a><a href="/services/vr360/"><b>360° VR</b><span>고개를 돌려 둘러보는 영상과 사진, VR 투어.</span></a><a href="/spatial/"><b>3D 스캔 · 공간데이터</b><span>현장을 3D로 옮겨 보고, 재고, 걷습니다.</span></a><a href="/services/"><b>서비스 전체</b><span>제주그래퍼가 하는 일 한눈에 보기</span></a></div>
 </div></section>
-
-<section id="faq"><div class="wrap">
-  <div class="snum">FAQ</div><h2>자주 묻는 질문</h2>
-  <div class="faq"><h3>제주 드론촬영 가격은 얼마인가요?</h3><p>촬영 당일 기준으로 시네마 드론 1일 800,000원, FPV 드론 1일 600,000원, 간이 촬영 1일 400,000원, 정밀 측량 비행 1일 1,200,000원입니다(공급가액, 부가세 별도). 모든 항목은 협의할 수 있습니다.</p><h3>FPV 드론 촬영은 일반 드론과 무엇이 다른가요?</h3><p>FPV는 고공 낙하, 좁은 공간 통과, 인물 추적처럼 일반 드론이 만들 수 없는 속도감 있는 시점을 만듭니다. 제주그래퍼는 용암동굴 안이나 사람이 노는 그물 사이처럼 좁은 곳도 FPV로 촬영해 왔습니다.</p><h3>비행 승인이 필요한 곳도 촬영할 수 있나요?</h3><p>네. 비행 승인이 필요한 구역은 허가를 대신 받아 진행합니다. 허가 대행료는 사이트당 150,000원이고 처리 기간이 더해집니다.</p><h3>촬영만 맡기고 원본만 받을 수 있나요?</h3><p>네. 촬영 단가는 촬영 당일 기준이고, 편집은 따로 산정합니다. 촬영과 편집을 함께 맡기시면 묶음 할인이 적용됩니다.</p><h3>드론 측량도 하나요?</h3><p>네. 정밀 측량 비행(M3M RTK)은 1일 1,200,000원이고, 정사영상·DSM·DTM을 묶은 GIS 통합 패키지는 1㎢ 2,000,000원, 정사영상(GSD 2cm) 단독은 800,000원입니다.</p><h3>제주 밖에서도 촬영하나요?</h3><p>네. 도외 출장은 출장 수당(1인 1일 200,000원)과 항공·숙박·렌터카 실비, 장비 항공 운송(왕복 150,000원)이 더해집니다.</p></div>
-</div></section>
-
-<section id="ask"><div class="wrap">
-  <div class="snum">CONTACT</div><h2>문의</h2>
-  <p class="lead">하시려는 일을 알려 주시면 범위를 잡아 견적서를 보내 드립니다. 이메일 whipia@naver.com · 전화 010-6778-9199 · 제주시 산천단동1길 15, 1동 3층 303호</p>
-  <a class="cta" href="/inquiry.html">문의 남기기</a>
-  <h3 style="margin-top:44px;font-size:18px">함께 보면 좋은 서비스</h3>
-  <div class="rel"><a href="/services/vr360/"><b>360° VR 촬영 · VR 투어 →</b><span>360° 촬영 포인트당 160,000원 · 초고해상도 360 사진 포인트당 350,000원 · 360° VR 영상 편집 600,000~1,500,000원 · VR 투어 1,500,000~4,000,000원</span></a><a href="/services/video/"><b>홍보영상 · 행사 영상 제작 →</b><span>지상 촬영 1일 600,000원(반일 400,000원) · 행사 기록 영상 편집 1편 800,000~1,500,000원 · 숏폼 1편 300,000~500,000원</span></a><a href="/spatial/"><b>3D 스캔 · 라이다 · 드론 측량 →</b><span>동굴·유적·건축물·지형을 3D로 — 포토그래메트리 3,000,000원~ · 3D 가우시안 스플래팅 4,000,000원 · GIS 패키지 2,000,000원/㎢</span></a><a href="/services/"><b>서비스 전체 →</b><span>제주그래퍼가 하는 일 한눈에 보기</span></a></div>
-</div></section>
-
-<script>document.querySelectorAll('.case[data-yt]').forEach(function(a){a.addEventListener('click',function(e){if(a.dataset.page)return;e.preventDefault();var p=a.querySelector('.th');if(p.querySelector('iframe'))return;var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.yt+'?autoplay=1&rel=0&playsinline=1';f.title=a.querySelector('b').textContent;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;p.appendChild(f)})})</script>
-<footer>
-  <div class="wrap">
-    <span>© 2026 JEJUGRAPHER · 전현석</span>
-    <span><a href="https://jajumap.com" target="_blank" rel="noopener">jajumap.com</a> · <a href="https://jejuecotourism.com" target="_blank" rel="noopener">jejuecotourism.com</a></span>
-  </div>
-</footer>
+</main>
+<script src="/jg-pages.js?v=1220" defer></script>
+<footer class="jf"><div class="wrap"><span>© 2026 JEJUGRAPHER · 전현석 · 사업자등록번호 512-11-63348</span><span><a href="https://jajumap.com" target="_blank" rel="noopener">jajumap.com</a> · <a href="https://jejuecotourism.com" target="_blank" rel="noopener">jejuecotourism.com</a></span></div></footer>
 
 <!-- jg-i18n -->
 <script src="/i18n_dict.js" defer></script>

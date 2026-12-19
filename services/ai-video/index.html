@@ -8,79 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
-<style>
-:root{--bg:#F8F4EC;--paper:#F4EFE6;--navy:#1F3A5F;--ink:#2C2825;--terra:#C97B5B;--line:#E3DCCE;--mute:#6b645a}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.75 'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
-h1,h2,h3{font-family:'Gowun Batang',serif;color:var(--navy);margin:0;line-height:1.4;text-wrap:balance}
-a{color:var(--terra)}
-section{padding:72px 0;border-top:1px solid var(--line)}
-.eyebrow{font-size:13px;letter-spacing:3px;color:var(--terra);font-weight:500;margin-bottom:16px}
-.hero{padding:84px 0 64px;border-top:0}
-.hero h1{font-size:clamp(28px,5vw,42px);line-height:1.3}
-.hero .sub{font-size:clamp(16px,2.2vw,18px);color:#4a443c;max-width:760px;margin-top:22px}
-.snum{font-size:13px;letter-spacing:2px;color:var(--terra);font-weight:500;margin-bottom:10px}
-.lead{color:var(--mute);max-width:720px;margin-top:10px}
-.areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:34px}
-.area{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px 24px;color:inherit;text-decoration:none;transition:border-color .2s,transform .2s}
-.area:hover{border-color:var(--terra);transform:translateY(-2px)}
-.area b{display:block;font-family:'Gowun Batang',serif;font-size:13px;letter-spacing:2px;color:var(--terra);margin-bottom:8px}
-.area h3{font-size:19px;margin-bottom:8px}
-.area p{font-size:14.5px;color:var(--mute);margin:0}
-.area .go{display:inline-block;margin-top:14px;font-size:13.5px;color:var(--terra);border-bottom:1px solid var(--terra)}
-.gearwrap{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:30px}
-.gear{background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px 22px}
-.gear .gt{font-size:12px;letter-spacing:2px;color:var(--terra);font-weight:500;margin-bottom:10px}
-.gear h3{font-size:16px;margin-bottom:8px}
-.gear p{font-size:13.5px;color:var(--mute);margin:0}
-.hist{display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:24px;font-size:14.5px;color:#4a443c}
-.hist span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 16px}
-.cinfo{display:flex;flex-wrap:wrap;gap:12px 40px;margin:26px 0 30px;font-size:15px;color:#4a443c}
-.cinfo b{color:var(--navy);font-weight:500}
-.chips{display:flex;flex-wrap:wrap;gap:12px}
-.chip{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 18px;font-size:14px;text-decoration:none;color:var(--navy)}
-.chip:hover{border-color:var(--terra);color:var(--terra)}
-.svclist{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.svclist a{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:11px 20px;font-size:14.5px;color:var(--navy);text-decoration:none}
-.svclist a:hover{border-color:var(--terra);color:var(--terra)}
-.cta{display:inline-block;margin-top:28px;background:var(--terra);color:#fff;border-radius:999px;padding:14px 30px;font-size:15px;text-decoration:none}
-footer{border-top:1px solid var(--line);padding:30px 0;font-size:13px;color:var(--mute)}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-footer a{color:var(--terra)}
-@media (max-width:760px){.areas,.gearwrap{grid-template-columns:1fr}}
-</style>
-<style>
-.hero .ans{background:#fff;border:1px solid var(--line);border-left:4px solid var(--terra);border-radius:12px;padding:20px 22px;margin-top:22px;max-width:860px}
-.hero .ans p{margin:0 0 .6em;font-size:16.5px;color:#3a352e}.hero .ans p:last-child{margin:0}
-.crumb{font-size:13px;color:var(--mute);margin-bottom:14px}.crumb a{color:var(--mute)}
-.svcgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
-.svcgrid .it{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}
-.svcgrid .it h3{font-size:17px;margin-bottom:6px}.svcgrid .it p{font-size:14.5px;color:var(--mute);margin:0}
-.flow{counter-reset:f;list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.flow li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 14px;font-size:14.5px;line-height:1.55}
-.flow li::before{counter-increment:f;content:counter(f);display:block;font:700 13px/1 'Gowun Batang',serif;color:var(--terra);margin-bottom:8px}
-.tbl{overflow-x:auto;margin-top:24px}
-table.pt{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;font-size:15px}
-table.pt th,table.pt td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-table.pt th{font-weight:500;color:var(--navy);background:var(--paper)}table.pt td.p{white-space:nowrap;font-weight:500;color:var(--navy);text-align:right}
-table.pt td small{display:block;color:var(--mute);font-size:13px}
-.note{font-size:14px;color:var(--mute);margin-top:12px}
-.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
-.case{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;color:inherit;text-decoration:none}
-.case .th{position:relative;display:block;aspect-ratio:16/9;background:#1b1916}
-.case .th img,.case .th iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
-.case .th i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:50px;height:50px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-style:normal;display:flex;align-items:center;justify-content:center}
-.case .th.txt{display:flex;align-items:center;justify-content:center;background:var(--paper);color:var(--terra);font:700 15px 'Gowun Batang',serif;letter-spacing:1px}
-.case .bd{display:block;padding:14px 16px}.case b{display:block;font-family:'Gowun Batang',serif;color:var(--navy);font-size:16px;line-height:1.45}
-.case span.d{display:block;font-size:13.5px;color:var(--mute);margin-top:4px}
-.faq{margin-top:24px;max-width:860px}.faq h3{font-size:17px;margin:22px 0 6px}.faq p{margin:0;color:#3a352e}
-.rel{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.rel a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;text-decoration:none;color:var(--navy);max-width:340px}
-.rel a b{display:block;font-family:'Gowun Batang',serif}.rel a span{display:block;font-size:13.5px;color:var(--mute)}
-@media (max-width:860px){.svcgrid,.cases{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.svcgrid,.cases,.flow{grid-template-columns:minmax(0,1fr)}table.pt{font-size:14px}table.pt th,table.pt td{padding:10px}}
-</style>
+<link rel="stylesheet" href="/jg-pages.css?v=1220">
 <script src="/yt-nocaptions.js" defer></script><!-- jg-visit -->
 <script>(function(){try{var EP='https://script.google.com/macros/s/AKfycbwYW8zN_7UyGnbeYpf3A5hSeSp4GVTc3N3Rj3c28WgnOiAZHVDuovvn4WvN5zHE6_WV/exec';var t=new Date(),day=t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate(),f='0';try{if(localStorage.getItem('jg-vday')!==day){f='1';localStorage.setItem('jg-vday',day);}}catch(e){}var h='';try{h=document.referrer?(new URL(document.referrer).hostname):'';}catch(e){}var u=EP+(EP.indexOf('?')<0?'?':'&')+'mode=hit&u='+f+'&p='+encodeURIComponent(location.pathname)+'&r='+encodeURIComponent(h);try{new Image().src=u;}catch(e){}}catch(e){}})();</script>
 <!-- /jg-visit -->
@@ -97,7 +25,7 @@ table.pt td small{display:block;color:var(--mute);font-size:13px}
 <meta property="og:url" content="https://jejugrapher.com/services/ai-video/">
 <meta property="og:title" content="AI 영상 제작 — 홍보영상 · 뮤직비디오 · 인물 이야기, 길이별 비용 | 제주그래퍼">
 <meta property="og:description" content="기획·시나리오부터 AI 이미지·영상 클립, 나레이션·음악, 편집까지 AI 영상을 한 번에 만듭니다. 30초~1분 1,200,000원 · 1~1분 30초 1,800,000원 · 3~5분 3,500,000원(공급가액). 제주의 인물 AI 영상 시리즈 제작.">
-<meta property="og:image" content="https://jejugrapher.com/story/jeju-figures/cover_latest.jpg">
+<meta property="og:image" content="https://jejugrapher.com/media/pg/og_ai.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AI 영상 제작 — 홍보영상 · 뮤직비디오 · 인물 이야기, 길이별 비용 | 제주그래퍼">
 <meta name="twitter:description" content="기획·시나리오부터 AI 이미지·영상 클립, 나레이션·음악, 편집까지 AI 영상을 한 번에 만듭니다. 30초~1분 1,200,000원 · 1~1분 30초 1,800,000원 · 3~5분 3,500,000원(공급가액). 제주의 인물 AI 영상 시리즈 제작.">
@@ -108,7 +36,6 @@ table.pt td small{display:block;color:var(--mute);font-size:13px}
 <!-- /jg-jsonld -->
 </head>
 <body>
-
 <!-- jg-nav -->
 <style>
 #jgnav{position:sticky;top:0;z-index:200;background:rgba(248,244,236,.96);border-bottom:1px solid #E3DCCE;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-family:'IBM Plex Sans KR','Apple SD Gothic Neo',sans-serif}
@@ -189,66 +116,33 @@ table.pt td small{display:block;color:var(--mute);font-size:13px}
   }catch(_){}});});
 })();</script>
 <!-- /jg-nav -->
-
-<header class="hero">
-  <div class="wrap">
-    <div class="crumb"><a href="/">제주그래퍼</a> › <a href="/services/">서비스</a> › AI 영상</div>
-    <div class="eyebrow">SERVICE · AI FILM · AI 영상 제작</div>
-    <h1>AI 영상 제작 — 홍보영상 · 뮤직비디오 · 인물 이야기</h1>
-    <div class="ans"><p><b>제주그래퍼</b>는 기획·시나리오부터 AI 이미지·영상 클립 생성, 나레이션·음악, 편집까지 AI 영상을 처음부터 끝까지 만드는 제주의 스튜디오입니다. 실제 사진·그림·기록을 바탕으로 장면을 그리는 「제주의 인물 — AI 영상 시리즈」와 자체 뮤직비디오를 직접 만들어 공개하고 있습니다.</p><p>기준가는 <b>30초~1분 1,200,000원 · 1~1분 30초 1,800,000원(표준) · 1분 30초~2분 2,000,000원 · 2~3분 2,200,000원 · 3~5분 3,500,000원</b>입니다(공급가액, 부가세 별도, 협의 가능).</p></div>
-    <a class="cta" href="/inquiry.html">견적 문의하기</a>
-  </div>
-</header>
-
+<main>
+<header class="jh"><div class="bgm"><video src="/media/pg/ai_loop.mp4" poster="/media/pg/ai.webp" autoplay muted loop playsinline preload="metadata" data-loop aria-hidden="true"></video></div><div class="wrap"><div class="crumb"><a href="/">제주그래퍼</a> › <a href="/services/">서비스</a> › AI 영상</div><h1><small>AI 영상 제작 — 홍보영상 · 뮤직비디오 · 인물 이야기</small>찍을 수 없는 장면을 그립니다</h1><p class="sub">삼백 년 전의 제주, 우주에서 본 섬, 노래 속 한 사람. 이야기를 먼저 세우고, 그 장면을 만들어 한 편으로 엮습니다.</p><div class="btns"><a class="btn " href="#cases">실제 작업</a><a class="btn gh" href="/inquiry.html">견적 문의하기</a></div></div><div class="cap">「번져 가라」 뮤직비디오 장면 · AI로 만든 영상</div></header>
+<section id="use"><div class="wrap">
+<h2>이런 일에 씁니다</h2><div class="use "><div><h3>역사와 인물 이야기</h3><p>사진이 남지 않은 시대를 기록과 유물에 바탕해 그립니다.</p></div><div><h3>뮤직비디오</h3><p>노래의 줄거리를 인물과 장면으로 풀어냅니다.</p></div><div><h3>아직 없는 것의 홍보</h3><p>짓기 전의 공간, 준비 중인 사업을 미리 보여 줍니다.</p></div><div><h3>어려운 설명</h3><p>자료와 숫자를 인물과 장면이 있는 이야기로 바꿉니다.</p></div></div>
+</div></section>
+<section id="cases" class="alt"><div class="wrap">
+<h2>실제 작업</h2><p class="lead">역사 인물 이야기부터 뮤직비디오까지, 기획하고 만들어 공개한 작품입니다.</p><div class="works"><a class="work big" href="/story/warm-signal/"><span class="ph"><img src="/story/warm-signal/img/s3.webp" alt="번져 가라 — 뮤직비디오" loading=lazy></span><b>번져 가라 — 뮤직비디오</b><span class="d">제주의 겨울 마을에 불시착한 우주인 이야기</span></a><a class="work " href="/story/jeju-figures/"><span class="ph"><img src="/story/jeju-figures/cover_latest.jpg" alt="제주의 인물 — AI 영상 시리즈" loading=lazy></span><b>제주의 인물 — AI 영상 시리즈</b><span class="d">한 편에 한 사람씩, 한·영·중·일</span></a><a class="work " href="/story/chusa-jeju/"><span class="ph"><img src="/story/chusa-jeju/cover.jpg" alt="추사 김정희, 제주 대정의 아홉 해" loading=lazy></span><b>추사 김정희, 제주 대정의 아홉 해</b><span class="d">실제 글씨·세한도와 AI로 그린 장면 · 3분</span></a><a class="work " href="/story/kimmandeok-startup/"><span class="ph"><img src="/story/kimmandeok-startup/cover.jpg" alt="김만덕이 직접 들려주는 「제주 1호 스타트업」" loading=lazy></span><b>김만덕이 직접 들려주는 「제주 1호 스타트업」</b><span class="d">230년 전 제주 상인의 1인칭 이야기 · 3분 27초</span></a><a class="work " href="/story/look-up/"><span class="ph"><img src="/story/look-up/img/hero.webp" alt="고개를 들어 — 뮤직비디오" loading=lazy></span><b>고개를 들어 — 뮤직비디오</b><span class="d">혼자 걷던 사람이 고개를 들자 보이는 것들</span></a><a class="work " href="/story/a-season-never-worn/"><span class="ph"><img src="/story/a-season-never-worn/img/hero.webp" alt="처음 입는 계절 — 뮤직비디오" loading=lazy></span><b>처음 입는 계절 — 뮤직비디오</b><span class="d">새해를 맞는 마음을 담은 노래와 영상</span></a><a class="work " href="https://www.youtube.com/watch?v=ihgfKZY7Hfs" data-yt="ihgfKZY7Hfs" target="_blank" rel="noopener"><span class="ph"><img src="https://i.ytimg.com/vi/ihgfKZY7Hfs/maxresdefault.jpg" alt="가을에 놓다" loading=lazy><i aria-hidden="true">▶</i></span><b>가을에 놓다</b><span class="d">Progressive House · 9개 언어로 다시 부른 뮤직비디오</span></a><a class="work " href="/story/rewind/"><span class="ph"><img src="/story/rewind/img/cover.jpg" alt="되감기 (Rewind) — 뮤직비디오" loading=lazy></span><b>되감기 (Rewind) — 뮤직비디오</b><span class="d">서른셋 두 단짝이 열일곱의 여름으로 되감기는 이야기</span></a><a class="work " href="https://www.youtube.com/watch?v=s6JVKpELk3E" data-yt="s6JVKpELk3E" target="_blank" rel="noopener"><span class="ph"><img src="https://i.ytimg.com/vi/s6JVKpELk3E/maxresdefault.jpg" alt="Hello Stranger — Ep.1 Signal of Edge" loading=lazy><i aria-hidden="true">▶</i></span><b>Hello Stranger — Ep.1 Signal of Edge</b><span class="d">자체 IP 뮤직비디오 시리즈 · 제주를 배경으로 한 이방인들의 이야기</span></a></div><div class="more"><a class="btn ol" href="/media.html">포트폴리오 더 보기</a></div>
+</div></section>
 <section id="what"><div class="wrap">
-  <div class="snum">WHAT WE DO</div><h2>하는 일</h2>
-  <div class="svcgrid"><div class="it"><h3>AI 홍보영상</h3><p>장소·회사·사업 소개를 AI 장면과 실제 사진·영상을 섞어 만듭니다.</p></div><div class="it"><h3>인물 · 역사 이야기</h3><p>실제 그림·글씨·유적 사진과 기록을 바탕으로 인물과 장면을 그려, 한 사람의 이야기를 한 편에 담습니다.</p></div><div class="it"><h3>AI 뮤직비디오</h3><p>노래 만들기부터 장면 생성, 편집까지. 같은 노래를 최대 9개 언어로 다시 부르기도 합니다.</p></div><div class="it"><h3>다국어판</h3><p>같은 영상을 한국어·영어·중국어·일본어 등으로 내보냅니다.</p></div><div class="it"><h3>인포그래픽 · 모션</h3><p>숫자와 지도, 정보 카드를 영상 위에 얹습니다.</p></div></div>
+<h2>하는 일</h2><p class="lead"><b>제주그래퍼</b>는 기획·시나리오부터 AI 이미지·영상 클립 생성, 나레이션·음악, 편집까지 AI 영상을 처음부터 끝까지 만드는 제주의 스튜디오입니다. 실제 사진·그림·기록을 바탕으로 장면을 그리는 「제주의 인물 — AI 영상 시리즈」와 자체 뮤직비디오를 직접 만들어 공개하고 있습니다.</p><div class="what"><div class="it"><h3>AI 홍보영상</h3><p>장소·회사·사업 소개를 AI 장면과 실제 사진·영상을 섞어 만듭니다.</p></div><div class="it"><h3>인물 · 역사 이야기</h3><p>실제 그림·글씨·유적 사진과 기록을 바탕으로 인물과 장면을 그려, 한 사람의 이야기를 한 편에 담습니다.</p></div><div class="it"><h3>AI 뮤직비디오</h3><p>노래 만들기부터 장면 생성, 편집까지. 같은 노래를 최대 9개 언어로 다시 부르기도 합니다.</p></div><div class="it"><h3>다국어판</h3><p>같은 영상을 한국어·영어·중국어·일본어 등으로 내보냅니다.</p></div><div class="it"><h3>인포그래픽 · 모션</h3><p>숫자와 지도, 정보 카드를 영상 위에 얹습니다.</p></div></div><dl class="gl"><div style="grid-column:1/-1"><h3>낯선 말 풀이</h3></div><div><dt>키프레임</dt><dd>장면의 기준이 되는 그림 한 장. 이 그림을 움직여 영상을 만듭니다.</dd></div><div><dt>클립</dt><dd>키프레임으로 만든 몇 초짜리 영상 조각입니다.</dd></div><div><dt>실제 자료와 AI 장면</dt><dd>그림과 글씨, 유적은 실제 자료를 쓰고 출처를 적습니다. 남아 있지 않은 장면만 그립니다.</dd></div></dl>
 </div></section>
-
-<section id="flow"><div class="wrap">
-  <div class="snum">PROCESS</div><h2>진행 순서</h2>
-  <ol class="flow"><li>기획 — 주제·길이·쓰임새</li><li>시나리오와 장면 구성</li><li>AI 키프레임 → 영상 클립 생성</li><li>나레이션·음악 → 편집</li><li>시사·수정(기본 1회) 후 납품</li></ol>
+<section id="flow" class="alt"><div class="wrap">
+<h2>진행 순서</h2><ol class="flow"><li>기획 — 주제·길이·쓰임새</li><li>시나리오와 장면 구성</li><li>AI 키프레임 → 영상 클립 생성</li><li>나레이션·음악 → 편집</li><li>시사·수정(기본 1회) 후 납품</li></ol><h3 id="gear" style="font-size:26px;margin-top:80px">함께 해 드리는 것</h3><div class="gearwrap"><div class="gear"><h3>이야기부터</h3><p>전할 말 한 문장을 정하고 장면을 짭니다.</p></div><div class="gear"><h3>노래와 목소리까지</h3><p>음악, 나레이션, 여러 언어판을 함께 만듭니다.</p></div></div>
 </div></section>
-
 <section id="price"><div class="wrap">
-  <div class="snum">PRICE</div><h2>기준 가격</h2>
-  <p class="lead">공급가액 기준이며 부가세 10%는 별도입니다. 제주 도내 기준이고, 모든 항목은 협의할 수 있습니다. 전체 표는 <a href="/price.html">가격 안내</a>에 있습니다.</p>
-  <div class="tbl"><table class="pt"><thead><tr><th>항목</th><th style="text-align:right">기준가</th></tr></thead><tbody><tr><td>30초~1분<small>키프레임 15 · 클립 10</small></td><td class="p">1,200,000원</td></tr><tr><td>1~1분 30초 (표준)<small>키프레임 22 · 클립 17</small></td><td class="p">1,800,000원</td></tr><tr><td>1분 30초~2분<small>키프레임 30 · 클립 20</small></td><td class="p">2,000,000원</td></tr><tr><td>2~3분<small>키프레임 35 · 클립 25</small></td><td class="p">2,200,000원</td></tr><tr><td>3~5분<small>키프레임 50 · 클립 35</small></td><td class="p">3,500,000원</td></tr></tbody></table></div>
-  <p class="note">단위 단가 — AI 키프레임 1컷 12,000원 · AI 영상 클립 1개 20,000원 · 인포그래픽 1컷 50,000원. 기본 수정 1회 포함, 추가 수정은 클립당 50,000원입니다.</p>
+<h2>기준 가격</h2><p class="lead">기준가는 <b>30초~1분 1,200,000원 · 1~1분 30초 1,800,000원(표준) · 1분 30초~2분 2,000,000원 · 2~3분 2,200,000원 · 3~5분 3,500,000원</b>입니다(공급가액, 부가세 별도, 협의 가능).</p><div class="tbl"><table class="pt"><thead><tr><th>항목</th><th class="p">기준가</th></tr></thead><tbody><tr><td>30초~1분<small>키프레임 15 · 클립 10</small></td><td class="p">1,200,000원</td></tr><tr><td>1~1분 30초 (표준)<small>키프레임 22 · 클립 17</small></td><td class="p">1,800,000원</td></tr><tr><td>1분 30초~2분<small>키프레임 30 · 클립 20</small></td><td class="p">2,000,000원</td></tr><tr><td>2~3분<small>키프레임 35 · 클립 25</small></td><td class="p">2,200,000원</td></tr><tr><td>3~5분<small>키프레임 50 · 클립 35</small></td><td class="p">3,500,000원</td></tr></tbody></table></div><p class="note">단위 단가 — AI 키프레임 1컷 12,000원 · AI 영상 클립 1개 20,000원 · 인포그래픽 1컷 50,000원. 기본 수정 1회 포함, 추가 수정은 클립당 50,000원입니다.</p><p class="note">공급가액 기준이며 부가세 10%는 별도입니다. 제주 도내 기준이고, 모든 항목은 협의할 수 있습니다. 전체 표는 <a href="/price.html">가격 안내</a>에 있습니다.</p>
 </div></section>
-
-<section id="cases"><div class="wrap">
-  <div class="snum">WORK</div><h2>실제 작업</h2>
-  <p class="lead">제주그래퍼가 직접 찍고 만든 작업입니다. 더 많은 작업은 <a href="/media.html">포트폴리오</a>에 있습니다.</p>
-  <div class="cases"><a class="case" href="/story/jeju-figures/"><span class="th"><img src="/story/jeju-figures/cover_latest.jpg" alt="제주의 인물 — AI 영상 시리즈" loading="lazy"></span><span class="bd"><b>제주의 인물 — AI 영상 시리즈</b><span class="d">한 편에 한 사람씩, 한·영·중·일</span></span></a><a class="case" href="/story/chusa-jeju/"><span class="th"><img src="/story/chusa-jeju/cover.jpg" alt="추사 김정희, 제주 대정의 아홉 해" loading="lazy"><i aria-hidden="true">▶</i></span><span class="bd"><b>추사 김정희, 제주 대정의 아홉 해</b><span class="d">실제 글씨·세한도와 AI로 그린 장면 · 3분</span></span></a><a class="case" href="/story/kimmandeok-startup/"><span class="th"><img src="/story/kimmandeok-startup/cover.jpg" alt="김만덕이 직접 들려주는 「제주 1호 스타트업」" loading="lazy"><i aria-hidden="true">▶</i></span><span class="bd"><b>김만덕이 직접 들려주는 「제주 1호 스타트업」</b><span class="d">230년 전 제주 상인의 1인칭 이야기 · 3분 27초</span></span></a><a class="case" href="/story/rewind/"><span class="th"><img src="/story/rewind/img/cover.jpg" alt="되감기 (Rewind) — 뮤직비디오" loading="lazy"></span><span class="bd"><b>되감기 (Rewind) — 뮤직비디오</b><span class="d">AI 영상 뮤직비디오</span></span></a><a class="case" href="https://www.youtube.com/watch?v=s6JVKpELk3E" data-yt="s6JVKpELk3E" target="_blank" rel="noopener"><span class="th"><img src="https://i.ytimg.com/vi/s6JVKpELk3E/hqdefault.jpg" alt="Hello Stranger — Ep.1 Signal of Edge" loading="lazy"><i aria-hidden="true">▶</i></span><span class="bd"><b>Hello Stranger — Ep.1 Signal of Edge</b><span class="d">자체 IP 뮤직비디오 시리즈 · 제주를 배경으로 한 이방인들의 이야기</span></span></a><a class="case" href="https://www.youtube.com/watch?v=ihgfKZY7Hfs" data-yt="ihgfKZY7Hfs" target="_blank" rel="noopener"><span class="th"><img src="https://i.ytimg.com/vi/ihgfKZY7Hfs/hqdefault.jpg" alt="가을에 놓다" loading="lazy"><i aria-hidden="true">▶</i></span><span class="bd"><b>가을에 놓다</b><span class="d">Progressive House · 9개 언어로 다시 부른 뮤직비디오</span></span></a></div>
+<section id="faq" class="alt"><div class="wrap">
+<h2>자주 묻는 질문</h2><div class="faq"><details open><summary>AI 영상 제작 비용은 얼마인가요?</summary><p>길이별로 30초~1분 1,200,000원, 1~1분 30초 1,800,000원(표준), 1분 30초~2분 2,000,000원, 2~3분 2,200,000원, 3~5분 3,500,000원입니다(공급가액, 부가세 별도). 기획·시나리오, AI 이미지·클립 생성, 나레이션·음악, 편집이 모두 포함됩니다.</p></details><details><summary>실제 장소나 인물을 넣을 수 있나요?</summary><p>네. 제주의 인물 시리즈처럼 실제 그림·글씨·유적 사진과 기록을 바탕으로 장면을 그리고, 보내 주신 실사 사진·영상을 함께 씁니다. 출처가 필요한 자료는 영상과 페이지에 표기합니다.</p></details><details><summary>외국어 버전도 만들 수 있나요?</summary><p>네. 제주의 인물 시리즈는 한국어·영어·중국어·일본어로, 뮤직비디오는 같은 노래를 최대 9개 언어로 냈습니다.</p></details><details><summary>AI로 만든 영상이라는 표시를 하나요?</summary><p>네. 제주그래퍼가 만든 AI 영상은 페이지와 설명에 AI 영상임을 밝힙니다.</p></details><details><summary>수정은 어떻게 하나요?</summary><p>기본 수정 1회가 포함되고, 그 뒤로는 클립당 50,000원입니다.</p></details></div>
 </div></section>
-
-<section id="gear"><div class="wrap">
-  <div class="snum">EQUIPMENT · HISTORY</div><h2>장비와 이력</h2>
-  <div class="gearwrap"><div class="gear"><div class="gt">GEAR</div><h3>AI 영상 4년+</h3><p>이미지·영상·음악 생성과 편집을 한 흐름으로</p></div><div class="gear"><div class="gt">GEAR</div><h3>유튜브 채널 운영</h3><p>뮤직비디오·아동·광고 실험 채널을 직접 운영</p></div></div>
-  <div class="hist"><span>2017년 제주에서 설립</span><span>영상·사진 16년+</span><span>360° VR 13년+</span><span>2018 제주창조경제혁신센터 입주기업</span><span>2019 청년창업사관학교 9기 수료</span><span>2022 제주 로컬크리에이터</span></div>
+<section id="ask" class="dark"><div class="wrap">
+<h2>문의</h2><div class="ask"><div><p>하시려는 일과 날짜만 알려 주셔도 됩니다. 범위를 함께 정하고 견적서를 보내 드립니다.</p><div class="btns"><a class="btn " href="/inquiry.html">문의 남기기</a></div></div>
+<dl><div><dt>전화</dt><dd><a href="tel:010-6778-9199">010-6778-9199</a></dd></div><div><dt>이메일</dt><dd><a href="mailto:whipia@naver.com">whipia@naver.com</a></dd></div><div><dt>주소</dt><dd>제주 제주시 산천단동1길 15, 1동 3층 303호</dd></div></dl></div><h3 class="relt">함께 보면 좋은 서비스</h3><div class="rel"><a href="/services/video/"><b>영상 제작</b><span>행사 기록과 홍보영상을 찍고 편집합니다.</span></a><a href="/services/drone/"><b>드론촬영</b><span>바다와 오름, 행사장, 동굴 속까지 날아가 찍습니다.</span></a><a href="/services/web/"><b>웹 제작</b><span>사진과 영상이 잘 보이는 홈페이지와 지도, 게임.</span></a><a href="/services/"><b>서비스 전체</b><span>제주그래퍼가 하는 일 한눈에 보기</span></a></div>
 </div></section>
-
-<section id="faq"><div class="wrap">
-  <div class="snum">FAQ</div><h2>자주 묻는 질문</h2>
-  <div class="faq"><h3>AI 영상 제작 비용은 얼마인가요?</h3><p>길이별로 30초~1분 1,200,000원, 1~1분 30초 1,800,000원(표준), 1분 30초~2분 2,000,000원, 2~3분 2,200,000원, 3~5분 3,500,000원입니다(공급가액, 부가세 별도). 기획·시나리오, AI 이미지·클립 생성, 나레이션·음악, 편집이 모두 포함됩니다.</p><h3>실제 장소나 인물을 넣을 수 있나요?</h3><p>네. 제주의 인물 시리즈처럼 실제 그림·글씨·유적 사진과 기록을 바탕으로 장면을 그리고, 보내 주신 실사 사진·영상을 함께 씁니다. 출처가 필요한 자료는 영상과 페이지에 표기합니다.</p><h3>외국어 버전도 만들 수 있나요?</h3><p>네. 제주의 인물 시리즈는 한국어·영어·중국어·일본어로, 뮤직비디오는 같은 노래를 최대 9개 언어로 냈습니다.</p><h3>AI로 만든 영상이라는 표시를 하나요?</h3><p>네. 제주그래퍼가 만든 AI 영상은 페이지와 설명에 AI 영상임을 밝힙니다.</p><h3>수정은 어떻게 하나요?</h3><p>기본 수정 1회가 포함되고, 그 뒤로는 클립당 50,000원입니다.</p></div>
-</div></section>
-
-<section id="ask"><div class="wrap">
-  <div class="snum">CONTACT</div><h2>문의</h2>
-  <p class="lead">하시려는 일을 알려 주시면 범위를 잡아 견적서를 보내 드립니다. 이메일 whipia@naver.com · 전화 010-6778-9199 · 제주시 산천단동1길 15, 1동 3층 303호</p>
-  <a class="cta" href="/inquiry.html">문의 남기기</a>
-  <h3 style="margin-top:44px;font-size:18px">함께 보면 좋은 서비스</h3>
-  <div class="rel"><a href="/services/video/"><b>홍보영상 · 행사 영상 제작 →</b><span>지상 촬영 1일 600,000원(반일 400,000원) · 행사 기록 영상 편집 1편 800,000~1,500,000원 · 숏폼 1편 300,000~500,000원</span></a><a href="/shortjeju.html"><b>숏제주 — 숏폼 제작 대행 →</b><span>보내 주신 사진·영상으로 세로 숏폼 2편 또는 가로 롱폼 1편과 소개 웹페이지 — 기본 50,000원(부가세 포함)</span></a><a href="/aiclass.html"><b>AI 강의 · 교육 →</b><span>성인·기관 AI 영상 제작 실습과 어린이 「스케치 무대」 — 특강 시간당 300,000~500,000원</span></a><a href="/services/"><b>서비스 전체 →</b><span>제주그래퍼가 하는 일 한눈에 보기</span></a></div>
-</div></section>
-
-<script>document.querySelectorAll('.case[data-yt]').forEach(function(a){a.addEventListener('click',function(e){if(a.dataset.page)return;e.preventDefault();var p=a.querySelector('.th');if(p.querySelector('iframe'))return;var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.yt+'?autoplay=1&rel=0&playsinline=1';f.title=a.querySelector('b').textContent;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;p.appendChild(f)})})</script>
-<footer>
-  <div class="wrap">
-    <span>© 2026 JEJUGRAPHER · 전현석</span>
-    <span><a href="https://jajumap.com" target="_blank" rel="noopener">jajumap.com</a> · <a href="https://jejuecotourism.com" target="_blank" rel="noopener">jejuecotourism.com</a></span>
-  </div>
-</footer>
+</main>
+<script src="/jg-pages.js?v=1220" defer></script>
+<footer class="jf"><div class="wrap"><span>© 2026 JEJUGRAPHER · 전현석 · 사업자등록번호 512-11-63348</span><span><a href="https://jajumap.com" target="_blank" rel="noopener">jajumap.com</a> · <a href="https://jejuecotourism.com" target="_blank" rel="noopener">jejuecotourism.com</a></span></div></footer>
 
 <!-- jg-i18n -->
 <script src="/i18n_dict.js" defer></script>
