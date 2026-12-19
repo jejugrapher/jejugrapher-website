@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>데이터센터 GPU 활용 계획 | 제주그래퍼</title>
+<meta name="description" content="제주 디딤 AI 데이터센터의 GPU로 제주의 식물과 환경을 분석하고 현장을 3차원으로 담는 계획을 그림으로 설명합니다.">
+<meta property="og:title" content="데이터센터 GPU로 제주를 더 정밀하게, 더 넓게">
+<meta property="og:description" content="성분 분석 경험에서 드론과 위성 분석까지. 제주그래퍼의 GPU 활용 계획">
+<meta property="og:image" content="https://jejugrapher.com/plan/datacenter-gpu/img/cover.jpg">
+<style>
+:root{--ink:#16262e;--sub:#52666f;--line:#cfdbe0;--bg:#f4f8f9;--card:#fff;--deep:#0d2732;--sat:#12728c;--sat2:#dcedf2;--land:#c2542a;--land2:#fae7de;--green:#2c7a4b}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
+img,svg{display:block;max-width:100%}.w{max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.3;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5.6vw,60px);line-height:1.2}h2{font-size:clamp(26px,3.8vw,40px);margin-bottom:14px}h3{font-size:20px;margin-bottom:8px}
+p{margin:0 0 14px}.lead{font-size:clamp(17px,2vw,20px);color:var(--sub);max-width:44em;margin-bottom:30px}
+section{padding:clamp(56px,9vw,104px) 0;border-top:1px solid var(--line)}
+.sm{font-size:14.5px;color:var(--sub);line-height:1.65}figcaption{font-size:14.5px;color:var(--sub);margin-top:9px;line-height:1.6}figure{margin:0}
+/* 첫 화면 */
+.hero{position:relative;background:#0b2a3a;color:#fff;border:0;padding:0}
+.hero>img{width:100%;height:min(88vh,820px);object-fit:cover;opacity:.92}
+.hero .tx{position:absolute;inset:auto 0 0;padding:150px 0 44px;background:linear-gradient(transparent,rgba(5,22,31,.72) 38%,rgba(5,22,31,.94))}
+.hero p{font-size:clamp(17px,2.1vw,21px);color:#dbe8ed;max-width:38em;margin:18px 0 0}
+nav{position:sticky;top:0;z-index:9;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+nav .w{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}nav a{flex:none;padding:14px 12px;color:var(--ink);text-decoration:none;font-size:15px;font-weight:600}nav a:hover{color:var(--sat)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f0a35e;outline-offset:2px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:26px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.g2>*,.g3>*{min-width:0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px}
+.two{display:grid;grid-template-columns:1fr 1fr;border-radius:14px;overflow:hidden}
+.two>div{padding:30px;color:#fff}.two .a{background:var(--land)}.two .b{background:var(--sat)}.two b{display:block;font-size:clamp(34px,5vw,54px);line-height:1.15;letter-spacing:-.03em;margin:4px 0 8px}.two h3{font-size:18px;font-weight:600;margin:0}.two p{margin:0;font-size:16px;line-height:1.65}
+/* GPU 비교 */
+.cells{display:grid;grid-template-columns:repeat(16,1fr);gap:4px;margin:14px 0}.cells i{aspect-ratio:1;background:#d6e1e5;border-radius:3px;transition:background .25s}.cells i.on{background:var(--sat)}#c1 i.on{background:var(--land)}
+button{font:inherit;cursor:pointer}.btn{background:var(--ink);color:#fff;border:0;border-radius:8px;padding:11px 20px;font-weight:700;min-height:46px}
+/* 시간 막대 */
+.bar{display:grid;grid-template-columns:118px 1fr;gap:14px;align-items:center;margin:15px 0}.bar b{font-size:16px}.bar .t{height:36px;position:relative;background:#e6eef1;border-radius:5px}.bar .t i{position:absolute;inset:0 auto 0 0;background:var(--land);border-radius:5px;min-width:5px}.bar .t span{position:absolute;top:0;line-height:36px;font-size:15px;font-weight:700;white-space:nowrap;padding:0 10px}
+/* 지도 */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.tabs button{background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:10px 16px;font-weight:700;color:var(--ink);min-height:46px}.tabs button[aria-pressed=true]{background:var(--sat);border-color:var(--sat);color:#fff}
+#map{background:#dbe6ec;border-radius:12px;overflow:hidden;aspect-ratio:1600/912}#map img{width:100%}
+.leg{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin:14px 0 8px;font-size:15px}.leg i{display:inline-block;width:150px;height:14px;border-radius:3px;vertical-align:middle;margin:0 8px}.leg em{font-style:normal}.leg em i{width:16px;height:16px;margin:0 7px 2px 0}
+/* 표 */
+.tb{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:12px}table{border-collapse:collapse;width:100%;min-width:680px;font-size:16px;line-height:1.6}th,td{padding:15px 18px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}thead th{border:0;background:#e9f1f4;font-size:15px}tbody th{white-space:nowrap;font-size:17px}
+.ok,.todo{display:inline-block;border-radius:5px;padding:1px 9px;font-size:14px;font-weight:700;margin-right:6px}.ok{background:#dbefe1;color:#1d5f38}.todo{background:var(--sat2);color:#0d566a}
+/* 비교 */
+.cmp{position:relative;border-radius:12px;overflow:hidden;touch-action:pan-y}.cmp img{width:100%}.cmp .top{position:absolute;inset:0;clip-path:inset(0 50% 0 0)}.cmp .ln{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#fff;margin-left:-1.5px;pointer-events:none}.cmp .ln:after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;color:var(--ink);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:20px}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}.cmp span{position:absolute;top:12px;background:rgba(10,28,36,.82);color:#fff;font-size:14px;font-weight:700;padding:4px 11px;border-radius:6px;pointer-events:none}
+/* 계산기 */
+.calc label{display:block;font-weight:700;margin:0 0 20px}.calc output{float:right;color:var(--sat)}.calc input{width:100%;accent-color:var(--sat);height:30px;margin:4px 0 0}
+.big{font-size:clamp(34px,5.4vw,58px);font-weight:800;letter-spacing:-.03em;line-height:1.2;color:var(--sat)}
+.st{list-style:none;margin:0;padding:0}.st li{display:grid;grid-template-columns:130px 1fr;gap:20px;padding:24px 0;border-top:1px solid var(--line)}.wh{font-weight:800;font-size:20px;color:var(--land)}.wh small{display:block;font-size:14px;font-weight:600;color:var(--sub)}.st p{margin:0}
+.ask{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 34px}.ask li{padding:18px 0;border-top:1px solid var(--line)}.ask b{display:block;font-size:18px}
+dl{margin:0}dt{font-weight:800;margin-top:14px}dd{margin:0;color:var(--sub)}
+.end{background:var(--deep);color:#fff;border:0}.end a{color:#ffd0a6}.end p{color:#cfe0e6}
+svg text{font-family:inherit}.sc{overflow-x:auto}.sc svg{min-width:640px;width:100%}
+@media(max-width:760px){.g2,.g3,.two,.ask{grid-template-columns:1fr}.hero>img{height:88vh;object-position:52% 50%}.two>div{padding:24px 20px}.bar{grid-template-columns:78px 1fr;gap:10px}.st li{grid-template-columns:1fr;gap:4px}.box{padding:20px 17px}body{font-size:16.5px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+section img{height:auto}section a{color:#1d5f7c}
+@media(max-width:760px){.sc::before,.tb::before{content:"옆으로 밀어서 보세요";display:block;position:sticky;left:0;font-size:13.5px;color:var(--sub);padding:6px 2px 8px}.tb::before{padding:10px 16px 6px}}
+</style>
+</head>
+<body>
+<header class="hero"><img src="img/hero_jeju.webp" width="1600" height="935" alt="위성 사진 여러 장을 합쳐 구름 없이 만든 제주도 전체 모습" fetchpriority="high">
+<div class="tx"><div class="w"><h1>데이터센터 GPU로<br>제주를 더 정밀하게, 더 넓게</h1><p>실험실에서 식물의 성분을 분석하던 경험으로 이제 드론과 위성이 본 제주를 분석합니다. 제주 디딤 AI 데이터센터의 GPU로 제주의 식물과 환경을 읽고, 현장을 3차원으로 남기려 합니다.</p></div></div></header>
+<nav aria-label="페이지 안 이동"><div class="w"><a href="#why">GPU가 필요한 이유</a><a href="#bio">바이오와 제주그래퍼</a><a href="#sat">위성 분석</a><a href="#five">다섯 분야</a><a href="#site">현장 3차원</a><a href="#link">하나로 연결</a><a href="#pilot">함께 만들기</a><a href="#ask">보탤 것</a></div></nav>
+
+<section id="why"><div class="w">
+<h2>왜 데이터센터의 GPU가 필요할까요</h2>
+<p class="lead">GPU는 단순한 계산 수천 개를 한꺼번에 처리하는 장치입니다. 사진 수만 장이나 위성 자료처럼 같은 계산을 수없이 되풀이하는 일에 알맞습니다.</p>
+<div class="two"><div class="a"><h3>만장굴 한 곳을 3차원으로 학습한 시간</h3><b>245시간</b><p>약 열흘입니다. 사진 34,589장을 썼고, 그동안 같은 장비로 다른 학습은 할 수 없었습니다.</p></div><div class="b"><h3>제주 전체를 10m 간격으로 나눈 지점</h3><b>1,850만 곳</b><p>위성이 한 번 지날 때의 수입니다. 여기에 파장 수와 관측 횟수, 여러 해가 곱해집니다.</p></div></div>
+<div class="g2" style="margin-top:34px"><div class="box"><h3>하나씩 처리할 때</h3><div class="cells" id="c1"></div><p class="sm" style="margin:0">한 현장이 끝나야 다음 현장을 시작합니다.</p></div><div class="box"><h3>여러 개를 동시에 처리할 때</h3><div class="cells" id="c2"></div><p class="sm" style="margin:0">일을 나누어 함께 처리하므로 먼저 끝납니다.</p></div></div>
+<p style="margin:20px 0 0"><button class="btn" id="go">처리 방식 비교해 보기</button> <span class="sm" style="margin-left:8px">원리를 보여 주는 그림이며 실제 속도 차이는 아닙니다.</span></p>
+</div></section>
+
+<section id="bio" style="background:#fff"><div class="w">
+<h2>성분을 분석하던 사람이 제주의 식물을 봅니다</h2>
+<p class="lead">제주그래퍼 대표 전현석은 응용생물과학을 전공하고 분석 장비로 성분을 확인하는 일을 했습니다. 지금은 드론의 다중분광 카메라로 식생을 분석합니다.</p>
+<div class="g3 path"><div class="box"><h3>전공: 식물의 성분</h3><p>건국대학교 대학원 응용생물과학 석사. 논문에서 수수, 조, 기장의 페놀 화합물을 분석했습니다.</p></div><div class="box"><h3>실무: 성분 분석</h3><p>바이오엔시스템스에서 HPLC, GC, MS로 시료 속 성분을 나누고 확인했습니다.</p></div><div class="box"><h3>현재: 드론 식생 분석</h3><p>눈에 보이지 않는 근적외선까지 찍어 환해장성의 식물을 분석했습니다. 성벽 구간의 식생 비율은 67.2%였습니다.</p></div></div>
+<h3 style="margin-top:56px;font-size:26px">실험실의 분석과 하늘의 분석은 원리가 닮았습니다</h3><p style="max-width:46em">둘 다 물질이 남긴 신호를 재어 무엇이 있고 얼마나 있는지 알아내는 일입니다. 실험실에서는 시료를 나누어 성분의 신호를 읽고, 드론과 위성에서는 잎이 반사한 빛을 읽습니다.</p>
+<div class="g2" style="margin-top:24px"><figure class="box"><h3>실험실: 성분이 나오는 시간</h3><svg viewBox="0 0 480 230" role="img" aria-label="성분마다 다른 시간에 봉우리가 나타나는 크로마토그램 설명 그림"><path d="M40 190H460M40 190V24" stroke="#8aa0a9" stroke-width="2" fill="none"/><path d="M40 186 H92 C104 186 106 96 114 96 S124 186 136 186 H206 C220 186 223 38 232 38 S244 186 258 186 H318 C332 186 334 124 343 124 S354 186 368 186 H455" fill="none" stroke="#c2542a" stroke-width="4" stroke-linejoin="round"/><g font-size="15" fill="#16262e" text-anchor="middle" font-weight="700"><text x="114" y="84">성분 1</text><text x="232" y="28">성분 2</text><text x="343" y="112">성분 3</text></g><text x="460" y="216" text-anchor="end" font-size="15" fill="#52666f">시간</text><text x="48" y="18" font-size="15" fill="#52666f">신호 크기</text></svg><figcaption>봉우리의 위치로 성분을 알고, 크기로 양을 잽니다.</figcaption></figure>
+<figure class="box"><h3>드론·위성: 잎이 반사한 빛</h3><svg viewBox="0 0 480 230" role="img" aria-label="건강한 잎과 약해진 잎의 파장별 반사율 차이를 나타낸 설명 그림"><path d="M40 190H460M40 190V24" stroke="#8aa0a9" stroke-width="2" fill="none"/><path d="M45 176 C90 172 105 146 130 146 S165 172 205 172 C235 172 236 58 276 50 C330 42 350 56 372 64 S420 104 455 112" fill="none" stroke="#2c7a4b" stroke-width="4"/><path d="M45 168 C90 160 112 130 135 130 S175 138 205 136 C240 130 246 96 282 90 C330 84 360 86 380 88 S430 98 455 96" fill="none" stroke="#b98a2e" stroke-width="4" stroke-dasharray="9 6"/><g font-size="15" font-weight="700"><text x="286" y="36" fill="#1f6238">건강한 잎</text><text x="286" y="122" fill="#85611a">약해진 잎</text></g><g font-size="15" fill="#52666f" text-anchor="middle"><text x="125" y="216">눈에 보이는 빛</text><text x="325" y="216">적외선</text></g><text x="48" y="18" font-size="15" fill="#52666f">반사 정도</text></svg><figcaption>잎이 약해지면 반사하는 빛의 모양이 달라집니다.</figcaption></figure></div>
+<p class="sm" style="margin-top:12px">두 그래프는 원리를 설명하는 그림이며 실제 측정값이 아닙니다.</p>
+<h3 style="margin-top:56px;font-size:26px">두 분석을 잇는 데 GPU가 필요합니다</h3>
+<div class="sc"><svg viewBox="0 0 1040 246" role="img" aria-label="드론과 위성 영상, 그리고 실험실 성분 분석값을 GPU로 함께 학습하여 밭 전체의 품질 지도와 수확 시기 안내를 만드는 흐름도"><rect x="8" y="8" width="310" height="100" rx="12" fill="#dcedf2"/><rect x="8" y="138" width="310" height="100" rx="12" fill="#fae7de"/><rect x="402" y="62" width="250" height="122" rx="12" fill="#0d2732"/><rect x="736" y="62" width="296" height="122" rx="12" fill="#dbefe1"/><g text-anchor="middle" fill="#16262e"><g font-size="20" font-weight="700"><text x="163" y="50">드론·위성 영상</text><text x="163" y="180">실험실 성분 분석값</text><text x="884" y="106">품질 지도와 수확 시기</text></g><g font-size="16" fill="#3d525b"><text x="163" y="80">밭 전체의 빛 반사</text><text x="163" y="210">시료 몇 점의 정확한 값</text><text x="884" y="136">밭 전체의 성분 추정</text><text x="884" y="160">좋은 원료가 나는 곳</text></g><g fill="#fff"><text x="527" y="112" font-size="20" font-weight="700">데이터센터 GPU</text><text x="527" y="142" font-size="16">둘의 관계를 AI가 학습</text></g></g><path d="M324 58 C360 58 360 106 394 110M324 188 C360 188 360 140 394 136M660 123H726M716 113l11 10-11 10" fill="none" stroke="#16262e" stroke-width="3"/></svg></div>
+<div class="g2" style="margin-top:26px"><p>실험실 분석은 정확하지만 시료 몇 점만 잴 수 있습니다. 드론과 위성은 밭과 산 전체를 보지만 성분을 직접 재지는 못합니다. 성분 분석값을 정답으로 삼아 영상을 학습하면 두 방법의 장점을 함께 쓸 수 있습니다.</p><p>외국에는 이미 연구 사례가 있습니다. 약재인 천궁을 수확 약 보름 전부터 드론 다중분광으로 찍어 유효 성분인 페룰산의 양을 추정했고, 평균 오차율은 10.25%였습니다. 페룰산은 페놀 화합물의 한 종류입니다. <a href="https://doi.org/10.7717/peerj.19264">PeerJ, 2025</a></p></div>
+<p style="max-width:46em;margin-top:6px"><b>제주그래퍼가 바이오 데이터센터를 써야 하는 이유가 여기에 있습니다.</b> 성분 분석값의 뜻을 이해하고, 드론으로 현장을 직접 찍고, 위성 자료까지 다루는 일을 한곳에서 이어 할 수 있습니다.</p>
+
+<h3 style="margin-top:60px;font-size:26px">제주 바이오산업에 이렇게 보탬이 되겠습니다</h3>
+<p style="max-width:46em">제주의 육상식물은 2,000여 종, 해양식물은 700여 종입니다. 제주테크노파크 생물종다양성연구소에 등록된 제주 화장품 원료는 2019년 기준 321종입니다. 좋은 원료를 꾸준히 확보하려면 어디에서 어떻게 자라는지부터 알아야 합니다.</p>
+<div class="tb" style="margin-top:20px"><table><thead><tr><th>바이오기업의 고민</th><th>제주그래퍼가 할 수 있는 일</th><th>얻는 것</th></tr></thead><tbody>
+<tr><th>원료를 어디서 찾을까</th><td>위성으로 약용·자생식물이 자라기 알맞은 곳을 추리고 드론으로 확인</td><td>원료 후보지 지도</td></tr>
+<tr><th>언제 거두어야 좋을까</th><td>드론 영상과 성분 분석값을 함께 학습해 유효 성분이 많은 시기 추정</td><td>수확 시기 안내, 분석할 시료 선정</td></tr>
+<tr><th>품질을 고르게 하려면</th><td>재배지, 날씨, 생육, 성분 분석값을 하나의 기록으로 연결</td><td>원료 이력과 품질 관리 자료</td></tr>
+<tr><th>기후가 바뀌면 어떻게 될까</th><td>여러 해의 온도와 식생 변화를 분석해 재배지와 자생지의 변화 파악</td><td>재배지 이동과 보전 계획 자료</td></tr>
+<tr><th>연구 자료를 지키려면</th><td>센터 안에서만 움직이는 폐쇄형 AI로 분석 기록과 논문 검색</td><td>자료를 내보내지 않는 연구 보조</td></tr></tbody></table></div>
+<p class="sm" style="margin-top:14px">드론 식생 분석과 위성 지도 제작은 지금 하고 있는 일입니다. 성분 분석값과 연결하는 일은 도내 바이오기업, 연구기관과 함께 시작하려는 계획입니다.</p>
+<div class="two" style="margin-top:34px"><div class="b"><h3>제주도의 2030년 바이오산업 목표</h3><b>1조 3,000억 원</b><p>2021년 6,500억 원의 두 배입니다. 제주도가 2023년에 발표했습니다.</p></div><div style="background:var(--green)"><h3>천연물 신약·의약품 소재 개발 목표</h3><b>5건</b><p>원료가 자라는 곳의 자료는 소재를 찾고 고르는 첫 단계에 쓰일 수 있습니다.</p></div></div>
+</div></section>
+
+<section id="sat"><div class="w">
+<h2>위성으로 제주 전체를 읽기</h2>
+<p class="lead">제주그래퍼는 공개 위성 자료로 제주 전역 지도를 이미 만들었습니다. 2025년과 2026년 가을에 찍힌 영상 15장을 합쳐 구름을 걷어 낸 결과입니다.</p>
+<div class="tabs" id="tabs"></div><div id="map"><img alt="" width="1600" height="912"></div><div class="leg" id="leg"></div><p id="mapd" style="max-width:46em"></p>
+<p class="sm">Contains modified Copernicus Sentinel data 2025–2026. 처리 제주그래퍼. 40m 간격으로 계산했고, 구분 지도는 지수 값으로 나눈 1차 구분이며 공식 토지피복도가 아닙니다.</p>
+
+<h3 style="margin-top:60px;font-size:26px">눈에 보이지 않는 파장까지 씁니다</h3><p style="max-width:46em">위성은 사람이 보는 빛 말고도 적외선과 열, 전파까지 잽니다. 식물과 물, 땅은 파장마다 다르게 반사하므로 함께 보면 눈으로는 알 수 없는 상태가 드러납니다. 분야를 눌러 어떤 파장을 쓰는지 확인해 보세요.</p>
+<div class="tabs" id="ftabs"></div><div class="sc"><svg id="spec" viewBox="0 0 1040 236" role="img" aria-label="가시광부터 레이더까지 위성이 재는 파장의 종류"></svg></div><p id="fd" style="min-height:3.5em;max-width:46em;margin-top:8px"></p>
+<p class="sm">파장 간격은 알아보기 쉽게 그린 것으로 실제 비율과 다릅니다. 가시광·적외선은 Sentinel-2(13개 파장), 열은 Landsat 8·9, 레이더는 Sentinel-1 위성 자료를 씁니다. 모두 무료로 공개된 자료입니다.</p>
+
+<div class="g2" style="margin-top:60px"><div class="box calc"><h3 style="margin-bottom:20px">다룰 자료는 얼마나 될까요</h3>
+<label>살펴보는 간격 <output id="o1"></output><input id="r1" type="range" min="0" max="2" step="1" value="2"></label><label>파장 수 <output id="o2"></output><input id="r2" type="range" min="3" max="13" value="13"></label><label>한 해 관측 횟수 <output id="o3"></output><input id="r3" type="range" min="5" max="73" value="73"></label><label style="margin:0">기간 <output id="o4"></output><input id="r4" type="range" min="1" max="10" value="5"></label></div>
+<div style="align-self:center"><p style="margin:0;font-weight:700">계산할 값의 개수</p><div class="big" id="cv" aria-live="polite"></div><p id="cx" style="margin-top:10px"></p><p class="sm">제주도 면적 약 1,850㎢ 기준입니다. 구름 낀 날을 포함한 단순 계산이며, 열과 레이더 자료를 더하면 늘어납니다. 73회는 5일에 한 번 관측할 때의 횟수입니다.</p></div></div>
+</div></section>
+
+<section id="five" style="background:#fff"><div class="w">
+<h2>식생, 기후, 수분, 수량, 변화</h2><p class="lead">다섯 분야를 제주 전체에서 같은 기준으로 꾸준히 분석하려 합니다. 이미 결과가 있는 것과 데이터센터에서 시작할 것을 나누어 적었습니다.</p>
+<div class="tb"><table><thead><tr><th>분야</th><th>알 수 있는 것</th><th>지금까지 한 일</th><th>데이터센터 GPU로 할 일</th></tr></thead><tbody>
+<tr><th>식생</th><td>숲과 밭의 분포, 식물의 활력, 구상나무 같은 식생의 쇠퇴</td><td><span class="ok">완성</span>제주 전역 식생지수 지도</td><td>10m 간격으로 세밀하게, 계절마다 갱신</td></tr>
+<tr><th>기후</th><td>땅 표면 온도, 도심 열섬, 고도별 온도 차이</td><td><span class="todo">계획</span></td><td>열적외선으로 여러 해의 지표 온도 지도 제작</td></tr>
+<tr><th>수분</th><td>식물과 흙이 머금은 물, 가뭄과 건조 지역</td><td><span class="todo">계획</span></td><td>단파적외선과 레이더를 함께 학습해 건조 지역 탐지</td></tr>
+<tr><th>수량</th><td>저수지·습지·하천의 수면 넓이, 침수 범위</td><td><span class="ok">완성</span>전역 물 지수 지도, 오조리 내수면 비교</td><td>수면 넓이와 지형 자료를 합쳐 저수량 추정</td></tr>
+<tr><th>변화</th><td>산림 훼손, 개발지 확대, 해안선 변화</td><td><span class="ok">시범</span>오조리 2018~2026년</td><td>제주 전역의 여러 해 자료에서 바뀐 곳을 AI가 탐지</td></tr></tbody></table></div>
+<div class="g2" style="margin-top:54px"><figure class="box"><h3>오조리 내수면의 물 넓이, 2018~2026년</h3><svg id="oj" viewBox="0 0 480 300" role="img" aria-label="2018년부터 2026년까지 위성 영상 38장에서 잰 오조리 내수면의 물 넓이. 81에서 106헥타르 사이에서 오르내린다"></svg><figcaption>점 하나가 위성 영상 한 장입니다. 물때에 따라 81~106ha 사이를 오르내립니다. 늘 물에 잠긴 넓이는 2018~2020년 83.1ha, 2024~2026년 84.3ha로 거의 같았습니다.</figcaption></figure>
+<figure class="box"><h3>높이에 따라 달라지는 제주의 초록</h3><svg id="el" viewBox="0 0 480 300" role="img" aria-label="고도별 평균 식생지수. 해발 600에서 1000미터가 0.764로 가장 높다"></svg><figcaption>고도별 평균 식생지수입니다. 해발 600~1,000m가 0.764로 가장 높고, 시가지와 밭이 많은 해안 지역이 낮습니다. 2025·2026년 가을 기준입니다.</figcaption></figure></div>
+<p class="sm" style="margin-top:14px">Contains modified Copernicus Sentinel data 2018–2026. 처리 제주그래퍼.</p>
+</div></section>
+
+<section id="site"><div class="w">
+<h2>현장을 나누지 않고 한 번에 담기</h2>
+<p class="lead">드론, 라이다, 360도 카메라로 찍은 사진 수만 장을 AI가 학습하면, 그 안을 걸어 다닐 수 있는 3차원 공간이 됩니다.</p>
+<div class="g2"><figure><img src="img/gwandeokjeong.webp" width="1100" height="619" loading="lazy" style="border-radius:12px" alt="제주목 관아 마당과 기와 건물을 담은 3차원 공간 화면"><figcaption>제주목 관아. 사진이 아니라 3차원 공간을 비춘 화면입니다.</figcaption></figure><figure><img src="img/anduck.webp" width="1100" height="619" loading="lazy" style="border-radius:12px" alt="안덕계곡의 절벽과 물길을 담은 3차원 공간 화면"><figcaption>안덕계곡. 절벽과 물길, 나무까지 함께 담았습니다.</figcaption></figure></div>
+<h3 style="margin-top:46px">한 번 학습하는 데 걸린 실제 시간</h3><div id="bars"></div>
+<p class="sm">현장마다 장비와 설정이 달라 현장끼리 성능을 비교하는 값은 아닙니다.</p>
+<div class="g2" style="margin-top:40px;align-items:center"><div>
+<svg viewBox="0 0 520 300" role="img" aria-label="지금은 동굴을 세 구역으로 나누어 학습한 뒤 이어 붙이고, 데이터센터에서는 동굴 전체를 한 번에 학습하려는 계획을 비교한 그림"><g font-size="17" font-weight="700" fill="#16262e"><text x="6" y="24">지금: 세 구역으로 나누어 학습한 뒤 합치기</text><text x="6" y="180">계획: 전체를 한 번에 학습하기</text></g>
+<g fill="none" stroke-width="34" stroke-linecap="butt"><path d="M20 92 C65 50 110 50 160 84" stroke="#c2542a"/><path d="M180 96 C225 124 280 124 330 88" stroke="#d9845f"/><path d="M350 78 C400 48 450 58 500 96" stroke="#c2542a"/><path d="M20 246 C90 190 140 210 190 248 S320 270 370 232 S450 214 500 250" stroke="#12728c"/></g>
+<g stroke="#16262e" stroke-width="2" stroke-dasharray="5 5"><path d="M170 52V132M340 46V126"/></g><g font-size="15" fill="#52666f" text-anchor="middle"><text x="170" y="150">이음매</text><text x="340" y="150">이음매</text></g></svg></div>
+<div><h3>더 많이 담을수록 또렷해집니다</h3><p>지금 장비는 한 번에 담을 수 있는 양에 상한이 있습니다. 용암동굴 한 곳을 세 구역으로 나누어 더 많은 정보를 담았더니, 벽면의 세밀한 무늬가 더 잘 살아났습니다.</p>
+<div class="bar"><b>나누기 전</b><div class="t"><i style="width:49.6%;background:#d9a48c"></i><span style="left:0">0.496</span></div></div><div class="bar"><b>나눈 뒤</b><div class="t"><i style="width:60.1%"></i><span style="left:0;color:#fff">0.601</span></div></div>
+<p class="sm">세밀한 무늬의 재현율. 1에 가까울수록 실제 사진과 같습니다. 같은 화면 51곳에서 비교했습니다.</p><p style="margin:0">데이터센터에서는 나누지 않고 이 품질을 얻으려 합니다. 이미 촬영해 둔 원본 40TB도 다시 찍지 않고 더 좋은 품질로 처리할 수 있습니다.</p></div></div>
+</div></section>
+
+<section id="link" style="background:#fff"><div class="w">
+<h2>위성으로 찾고, 드론으로 확인하고, 3차원으로 남깁니다</h2><p class="lead">위성은 넓게 보지만 한 칸이 10m입니다. 이상이 보이는 곳은 드론으로 가까이 확인하고, 오래 남길 곳은 3차원으로 기록합니다.</p>
+<div class="sc"><svg viewBox="0 0 1040 250" role="img" aria-label="위성 10미터 간격에서 드론 약 2센티미터 간격, 라이다와 3차원 기록으로 이어지고 데이터센터 GPU가 모든 단계의 학습을 맡는 흐름도"><g font-weight="700" font-size="21" text-anchor="middle"><g fill="#dcedf2"><rect x="10" y="10" width="300" height="122" rx="12"/><rect x="370" y="10" width="300" height="122" rx="12"/></g><rect x="730" y="10" width="300" height="122" rx="12" fill="#fae7de"/><g fill="#16262e"><text x="160" y="50">위성: 제주 전체</text><text x="520" y="50">드론: 이상한 곳</text><text x="880" y="50">라이다·3차원: 남길 곳</text></g><g font-size="17" font-weight="500" fill="#3d525b"><text x="160" y="82">한 칸 10m</text><text x="160" y="108">바뀐 곳을 찾습니다</text><text x="520" y="82">한 칸 약 2cm</text><text x="520" y="108">원인을 확인합니다</text><text x="880" y="82">걸어 다닐 수 있는 공간</text><text x="880" y="108">모양 그대로 기록합니다</text></g><g stroke="#16262e" stroke-width="3" fill="none"><path d="M318 71h40M348 61l11 10-11 10M678 71h40M708 61l11 10-11 10"/></g><g stroke="#8aa0a9" stroke-width="2" stroke-dasharray="5 5"><path d="M160 134v44M520 134v44M880 134v44"/></g><rect x="10" y="180" width="1020" height="60" rx="12" fill="#0d2732"/><text x="520" y="218" fill="#fff">데이터센터 GPU: 모든 단계의 AI 학습과 자동 처리</text></g></svg></div>
+<div class="g2" style="margin-top:44px;align-items:center"><div class="cmp" id="cmp"><img src="img/wall_ndvi.webp" width="1300" height="1169" loading="lazy" alt="같은 곳의 식생지수 지도"><img class="top" src="img/wall_rgb.webp" width="1300" height="1169" loading="lazy" alt="드론으로 찍은 환해장성과 해안"><div class="ln"></div><span style="left:12px">드론 사진</span><span style="right:12px">식생지수</span><input type="range" min="0" max="100" value="50" aria-label="드론 사진과 식생지수 비교 위치"></div>
+<div><h3>드론으로 본 환해장성</h3><p>가운데 선을 좌우로 움직여 보세요. 왼쪽은 드론 사진, 오른쪽은 식물의 활력을 색으로 나타낸 지도입니다. 짙은 초록일수록 식물이 왕성합니다.</p><p>같은 해안을 드론과 위성으로 재어 보니 두 값의 경향이 비슷했습니다. 육지 664칸을 비교한 상관계수는 촬영일에 따라 0.64~0.70이었습니다. 위성이 찾은 곳을 드론으로 확인하는 방식이 가능하다는 뜻입니다.</p><p style="margin:0">작물의 생육과 수분 부족, 병해충을 판독하는 AI도 같은 방식으로 만듭니다.</p></div></div>
+<div class="g2" style="margin-top:44px"><div class="box"><h3>계절마다 다시 기록하기</h3><p style="margin:0">같은 장소의 3차원 자료를 시간 순서로 함께 학습하면 성벽의 식물, 해안 절벽, 공사 현장이 얼마나 달라졌는지 잴 수 있습니다. 앞으로 시작할 일입니다.</p></div><div class="box"><h3>자료를 밖으로 내보내지 않기</h3><p style="margin:0">미공개 조사 자료는 외부 AI에 올리기 어렵습니다. 센터 안에서만 움직이는 폐쇄형 AI로 조사 자료를 찾고 분석하며, 답에는 근거 쪽수를 붙이려 합니다.</p></div></div>
+</div></section>
+
+<section id="pilot"><div class="w"><h2>센터의 첫 이용 사례를 함께 만들겠습니다</h2><p class="lead">시운전 때부터 1년 이상 꾸준히 쓰면서, 도내 기업이 편하게 쓸 수 있는 이용 체계를 센터와 함께 만들고자 합니다.</p>
+<ol class="st"><li><div class="wh">시운전<small>2027년 1~2월</small></div><div><h3>작은 작업으로 이용 과정 점검</h3><p>접속, 자료 반입, 실행, 결과 반출까지 직접 해 보고 걸린 시간과 불편한 점을 기록합니다.</p></div></li><li><div class="wh">상반기</div><div><h3>동굴 한 곳을 나누지 않고 다시 학습</h3><p>이미 촬영한 자료로 시간과 품질을 비교합니다. 이 기록으로 이용 절차서와 사용량 기준표의 초안을 만듭니다.</p></div></li><li><div class="wh">하반기</div><div><h3>위성 분석 AI와 바이오 자료 연결</h3><p>제주 전역의 식생과 수분부터 학습합니다. 도내 바이오기업이나 연구기관과 협의해 약용식물 재배지의 영상과 성분 분석값도 비교해 보려 합니다.</p></div></li><li><div class="wh">2028년</div><div><h3>도내 기업으로 넓히기</h3><p>한 해 결과를 보고 이용 연장을 협의합니다. 정리한 안내서와 자동 처리 방법을 다른 기업도 쓸 수 있게 다듬습니다.</p></div></li></ol>
+<p class="sm" style="margin-top:8px">GPU 1~2장을 작업당 2~5일, 한 달에 1~2회 예약해 씁니다. 쓰지 않는 달은 비워 두며, 세부 일정은 센터 운영 상황과 사업 일정에 맞추어 조정합니다.</p>
+</div></section>
+
+<section id="ask" style="background:#fff"><div class="w"><h2>이용 체계를 만드는 데 보태겠습니다</h2><p class="lead">이용요금과 자원 배분 기준은 2027년 1~2월 시운전 과정에서 마련될 예정이라고 보도되었습니다. 제주그래퍼는 실제로 써 본 기록을 자료로 드리겠습니다.</p>
+<ul class="ask"><li><b>이용 절차서</b>신청, 예약, 원격 접속, 결과 반출까지 단계별로 정리</li><li><b>사용량 기준표</b>3차원 학습, 위성 분석, 폐쇄형 AI 등 작업별 GPU와 저장공간, 시간 기록</li><li><b>대용량 자료 반입 방법</b>수 테라바이트 사진과 라이다 자료를 들이고 내보내는 순서</li><li><b>작업 환경 목록</b>3차원·위성 분석에 필요한 프로그램과 설치 방법</li><li><b>자료 보호 점검표</b>저장공간 분리, 이용 종료 뒤 삭제 확인, 민감한 위치 정보 제외</li><li><b>이용 안내서와 사례</b>처음 쓰는 도내 기업이 따라 할 수 있는 설명</li></ul>
+<p style="max-width:46em;margin-top:30px"><b>함께 정하고 싶은 것은 세 가지입니다.</b> 입주하지 않은 도내 기업도 예약해서 쓰는 방법, 직접 만든 프로그램을 설치하는 방법, 함께 체계를 만드는 기간의 이용요금입니다.</p>
+<div class="g2" style="margin-top:60px"><div><h3>낱말 풀이</h3><dl><dt>GPU</dt><dd>많은 계산을 한꺼번에 처리하는 장치. 그래픽카드라고도 합니다.</dd><dt>3차원 학습</dt><dd>사진 여러 장을 AI가 익혀 실제와 닮은 공간을 만드는 일</dd><dt>라이다</dt><dd>레이저로 거리를 재어 모양을 기록하는 장비</dd><dt>식생지수</dt><dd>식물이 얼마나 왕성한지 나타내는 값. 1에 가까울수록 왕성합니다.</dd><dt>HPLC, GC, MS</dt><dd>시료 속 성분을 나누어 종류와 양을 확인하는 분석 장비. 차례로 액체 크로마토그래피, 기체 크로마토그래피, 질량분석기입니다.</dd><dt>다중분광</dt><dd>빛을 여러 파장으로 나누어 따로 찍는 방식</dd></dl></div>
+<div><h3>자료 출처</h3><ul class="sm" style="padding-left:20px"><li>학습 시간, 재현율, 드론 분석: 제주그래퍼 작업 기록</li><li>위성 지도: Copernicus Sentinel-2 자료를 제주그래퍼가 처리</li><li>위성 사양: <a href="https://sentiwiki.copernicus.eu/web/s2-mission">Sentinel-2</a>, <a href="https://sentiwiki.copernicus.eu/web/s1-mission">Sentinel-1</a>, <a href="https://www.usgs.gov/landsat-missions/landsat-9">Landsat 9</a></li><li>제주 식물과 화장품 원료 수: <a href="https://www.investkorea.org/jj-kr/bbs/i-1154/detail.do?ntt_sn=4">인베스트코리아, 2021</a></li><li>제주 바이오산업 목표: <a href="https://www.segye.com/view/20230619518516">세계일보 2023. 6. 19.</a></li><li>천궁 성분 추정 연구: <a href="https://doi.org/10.7717/peerj.19264">PeerJ 13:e19264, 2025</a></li><li>센터 운영 일정: <a href="https://www.fnnews.com/news/202612171625531730">파이낸셜뉴스 2026. 12. 17.</a></li></ul></div></div></div></section>
+
+<section class="end"><div class="w"><h2>제주그래퍼</h2><p>대표 전현석 · <a href="tel:01067789199">010-6778-9199</a> · <a href="mailto:whipia@naver.com">whipia@naver.com</a></p><p style="margin:0"><a href="/spatial/raven-lidar/">현장 3차원 기록 보기</a> · <a href="/spatial/whanhae-wall/">환해장성 분석 보기</a></p></div></section>
+<script>
+const $=q=>document.querySelector(q),E=(t,a)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const k in a)k=='t'?e.textContent=a[k]:e.setAttribute(k,a[k]);return e};
+// GPU 원리
+for(const c of['#c1','#c2'])$(c).innerHTML='<i></i>'.repeat(64);
+let tm=[];$('#go').onclick=()=>{tm.forEach(clearTimeout);tm=[];const a=[...$('#c1').children],b=[...$('#c2').children];[...a,...b].forEach(i=>i.classList.remove('on'));a.forEach((i,n)=>tm.push(setTimeout(()=>i.classList.add('on'),n*95+200)));b.forEach((i,n)=>tm.push(setTimeout(()=>i.classList.add('on'),Math.floor(n/16)*380+200)))};
+// 시간
+[['만장굴',245.2,'245시간 12분'],['관덕정 일대',21.75,'21시간 44분'],['안덕계곡',15.82,'15시간 49분'],['백록담',7.83,'7시간 49분']].forEach(([n,h,t])=>{const p=h/245.2*100;$('#bars').insertAdjacentHTML('beforeend',`<div class="bar"><b>${n}</b><div class="t"><i style="width:${p}%"></i><span style="left:${p>50?0:p}%;color:${p>50?'#fff':'inherit'}">${t}</span></div></div>`)});
+// 지도
+const g=c=>`<i style="background:linear-gradient(90deg,${c})"></i>`,k=(c,t)=>`<em><i style="background:${c}"></i>${t}</em>`;
+const M=[['식생지수','map_ndvi','<span>적음'+g('#8c5a3c,#e8d9a8,#b7d77a,#4a9a3a,#0f5a2a')+'왕성함</span>','식물이 얼마나 왕성한지 보여 줍니다. 한라산 둘레의 숲과 동쪽·서쪽의 곶자왈이 짙은 초록으로, 제주시와 서귀포 시가지가 옅은 색으로 나타납니다.'],['물 지수','map_mndwi','<span>마름'+g('#f4eedf,#d8e7d9,#8ec5dc,#2f7fbf,#0b3d78')+'물</span>','물이 있는 곳을 찾는 지도입니다. 파랄수록 물에 가깝습니다. 저수지와 습지, 하천 하구를 찾는 바탕이 됩니다.'],['잎의 활력','map_ndre','<span>낮음'+g('#5b2a6e,#c4628f,#f2d08a,#7dbf7a,#14695a')+'높음</span>','적색과 적외선 사이의 파장으로 잎의 엽록소 상태를 살핍니다. 초록이 무성해 식생지수로는 차이가 잘 안 보이는 숲에서 도움이 됩니다.'],['땅의 구분','map_class',k('#17613a','숲·짙은 식생 1,303.6㎢')+k('#c5dc86','풀밭·밭 429.5㎢')+k('#c8927a','시가지·맨땅 114.8㎢')+k('#1f6fb2','물 9.0㎢'),'식생지수와 물 지수로 제주를 네 가지로 나누었습니다. 데이터센터에서는 모든 파장을 학습한 AI로 숲의 종류와 작물까지 더 자세히 구분하려 합니다.']];
+function tabs(el,arr,fn){arr.forEach((m,i)=>{const b=document.createElement('button');b.type='button';b.textContent=m[0];b.onclick=()=>{[...el.children].forEach(x=>x.setAttribute('aria-pressed',x==b));fn(m)};el.append(b)});el.children[0].click()}
+tabs($('#tabs'),M,m=>{const i=$('#map img');i.src='img/'+m[1]+'.webp';i.alt='제주 전역 '+m[0]+' 지도';$('#leg').innerHTML=m[2];$('#mapd').textContent=m[3]});
+// 파장
+const B=[['가시광',20,210,['#4b7bd1','#4fae5b','#d4473c'],'눈에 보이는 빛'],['적색경계',240,130,['#a8324a'],'잎의 엽록소'],['근적외선',380,150,['#8c3f6d'],'식물의 세포'],['단파적외선',540,150,['#6a4a9c'],'잎과 흙의 물기'],['열적외선',700,150,['#d9742b'],'표면의 온도'],['레이더',860,160,['#2f6f86'],'구름을 지나는 전파']];
+const sv=$('#spec');const df=E('defs',{}),lg=E('linearGradient',{id:'vis'});['#4b7bd1','#4fae5b','#e0c341','#d4473c'].forEach((c,i)=>lg.append(E('stop',{offset:i/3,'stop-color':c})));df.append(lg);sv.append(df);
+const bg=B.map(([n,x,w,c,d])=>{const q=E('g',{});q.append(E('rect',{x,y:30,width:w,height:104,rx:10,fill:c.length>1?'url(#vis)':c[0]}),E('text',{x:x+w/2,y:168,'text-anchor':'middle','font-size':20,'font-weight':700,fill:'#16262e',t:n}),E('text',{x:x+w/2,y:194,'text-anchor':'middle','font-size':16,fill:'#52666f',t:d}));q.style.transition='opacity .3s';sv.append(q);return q});
+sv.append(E('text',{x:20,y:18,'font-size':15,fill:'#52666f',t:'짧은 파장'}),E('text',{x:1020,y:18,'text-anchor':'end','font-size':15,fill:'#52666f',t:'긴 파장'}));
+tabs($('#ftabs'),[['식생',[0,1,2],'건강한 잎은 빨간빛을 흡수하고 근적외선을 강하게 반사합니다. 두 값의 차이로 식물의 활력을 알 수 있습니다.'],['기후',[4],'땅이 내는 열을 재어 표면 온도를 구합니다. 도심의 열섬과 높이에 따른 온도 차이를 볼 수 있습니다.'],['수분',[2,3,5],'물은 단파적외선을 잘 흡수합니다. 이 값이 줄어드는 정도로 잎의 물기를, 레이더로 흙의 물기를 살핍니다.'],['수량',[0,3,5],'물이 있는 곳을 가려 수면의 넓이를 잽니다. 구름이 낀 날에는 레이더를 쓰고, 지형 자료와 합쳐 물의 양을 추정합니다.'],['변화',[0,1,2,3,4,5],'모든 파장을 해마다 같은 기준으로 비교합니다. 숲이 줄거나 개발지가 늘어난 곳, 해안선이 바뀐 곳을 찾습니다.']],f=>{bg.forEach((q,i)=>q.style.opacity=f[1].includes(i)?1:.16);$('#fd').textContent=f[2]});
+// 계산
+const R=[40,20,10],kr=n=>n>=1e8?Math.round(n/1e8).toLocaleString()+'억 개':Math.round(n/1e4).toLocaleString()+'만 개';
+function calc(){const r=R[+$('#r1').value],b=+$('#r2').value,o=+$('#r3').value,y=+$('#r4').value,v=1850e6/(r*r)*b*o*y,base=1850e6/1600*6*15,m=v/base;$('#o1').textContent=r+'m';$('#o2').textContent=b+'개';$('#o3').textContent=o+'회';$('#o4').textContent=y+'년';$('#cv').textContent='약 '+kr(v);$('#cx').textContent=m>=1.5?`지금 만든 제주 전역 지도(40m 간격, 파장 6개, 영상 15장)의 약 ${Math.round(m).toLocaleString()}배입니다.`:'지금 만든 제주 전역 지도와 비슷하거나 적은 양입니다.'}
+['#r1','#r2','#r3','#r4'].forEach(q=>$(q).oninput=calc);calc();
+// 오조리
+(()=>{const D="2018-09-25,104|2018-09-30,102.6|2018-10-25,102|2018-10-30,95.8|2018-11-04,84.9|2018-11-19,93.7|2018-11-29,87.2|2019-10-10,98.7|2019-10-30,106.2|2019-11-09,97.6|2019-11-29,104.5|2020-09-04,106|2020-10-14,97.5|2020-10-24,92.5|2020-10-29,99.8|2020-11-08,86.7|2020-11-13,93.1|2020-12-03,102.5|2021-09-09,105.8|2021-09-19,102|2021-10-19,100.3|2021-11-03,98.2|2021-11-18,98.5|2022-10-19,89.7|2022-11-03,81.4|2022-11-08,102.7|2022-11-18,93.2|2023-09-29,105.1|2023-10-14,87.7|2024-09-08,104.6|2024-11-07,102.2|2024-11-12,90.2|2025-09-03,97.2|2025-10-28,98.5|2025-11-02,92.8|2025-11-22,103.6|2026-10-28,104.3|2026-11-07,100.8".split('|').map(s=>s.split(','));const s=$('#oj'),Y=v=>250-(v-70)/40*220,X=d=>48+(new Date(d)-new Date('2018-01-01'))/(new Date('2027-01-01')-new Date('2018-01-01'))*425;
+[70,80,90,100,110].forEach(v=>s.append(E('line',{x1:46,x2:474,y1:Y(v),y2:Y(v),stroke:'#dbe5e9'}),E('text',{x:40,y:Y(v)+5,'text-anchor':'end','font-size':14,fill:'#52666f',t:v})));[2018,2020,2022,2024,2026].forEach(y=>s.append(E('text',{x:X(y+'-07-01'),y:276,'text-anchor':'middle','font-size':14,fill:'#52666f',t:y})));s.append(E('text',{x:40,y:16,'font-size':14,fill:'#52666f',t:'물 넓이(ha), 세로축은 70부터 시작'}));D.forEach(([d,v])=>{const c=E('circle',{cx:X(d),cy:Y(+v),r:5,fill:'#12728c','fill-opacity':.75});c.append(E('title',{t:d+' · '+v+'ha'}));s.append(c)})})();
+// 고도
+(()=>{const s=$('#el');[['0~100m',.571],['100~300m',.684],['300~600m',.733],['600~1,000m',.764],['1,000~1,400m',.705],['1,400m 이상',.706]].reverse().forEach(([n,v],i)=>{const y=12+i*47;s.append(E('text',{x:112,y:y+22,'text-anchor':'end','font-size':15,fill:'#16262e',t:n}),E('rect',{x:122,y,width:350,height:32,rx:4,fill:'#e6eef1'}),E('rect',{x:122,y,width:350*v,height:32,rx:4,fill:v>.76?'#17613a':'#5f9f6f'}),E('text',{x:132,y:y+22,'font-size':15,'font-weight':700,fill:'#fff',t:v.toFixed(3)}))})})();
+// 비교
+$('#cmp input').oninput=e=>{const v=e.target.value;$('#cmp .top').style.clipPath=`inset(0 ${100-v}% 0 0)`;$('#cmp .ln').style.left=v+'%'};
+</script>
+</body></html>
