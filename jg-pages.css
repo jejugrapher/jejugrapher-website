@@ -114,6 +114,12 @@ ul.hist b{font:700 19px/1.6 'Gowun Batang',serif;color:var(--terra2)}
 .nums b{display:block;font:700 clamp(32px,4.4vw,50px)/1.2 'Gowun Batang',serif;color:#fff;font-variant-numeric:tabular-nums}
 .nums b small{font-size:.5em;margin-left:3px}
 .nums span{display:block;font-size:15.5px;color:#B9C4D3;margin-top:8px;line-height:1.6}
+.career{padding-bottom:84px}.career .nums b{color:var(--terra2);font-size:clamp(40px,6vw,74px)}.career .nums span{color:var(--mute)}
+.career .use{margin-top:56px}
+ul.cred{list-style:none;overflow:hidden;display:flex;flex-wrap:wrap;gap:6px 26px;margin:44px 0 0;padding:22px 0 0;border-top:1px solid #CFC5B2;font-size:15.5px;color:#4a443c}
+ul.cred li{position:relative}ul.cred li+li::before{content:"";position:absolute;left:-14px;top:.75em;width:3px;height:3px;border-radius:50%;background:var(--terra)}
+.stdh{font-size:24px;margin-top:64px}.dark table.std td{color:#DDE4EC}table.std td:first-child{width:46%}
+.ask p.rep{margin-top:12px;color:var(--sand);font-weight:500}
 /* 질문 */
 .faq{margin-top:34px;max-width:880px;border-top:1px solid #CFC5B2}
 .faq details{border-bottom:1px solid #CFC5B2}
@@ -188,3 +194,4 @@ main a:focus-visible,main button:focus-visible,main summary:focus-visible{outlin
  .btns .btn{flex:1 1 auto;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.slides img{animation:none}.work:hover .ph img{transform:none}}
+html:lang(zh) table.pt td.p,html:lang(ja) table.pt td.p,table.pt td.p{word-break:keep-all}
