@@ -215,6 +215,12 @@ dl.kv dt{color:var(--muted)}dl.kv dd{margin:0;white-space:pre-wrap}
 .fincap strong{font-weight:600;font-size:15px}
 .fincap span{font-size:12.5px;color:var(--muted)}
 @media(max-width:420px){.finthumb{flex-basis:110px;width:110px}}
+.ver{border:1px solid var(--line);border-radius:14px;padding:16px 16px 4px;margin:0 0 14px;background:var(--surface)}
+.ver-h{font-weight:600;font-size:15px;margin:0 0 10px;color:var(--ink,#2C2825)}
+.ver .deliver{margin:4px 0 12px;padding:14px}
+.ver .hint{margin:0 0 10px}
+details.ver-old{margin:0 0 14px}
+details.ver-old>summary{cursor:pointer;font-size:14px;color:var(--muted);padding:10px 0}
 .memo{border-left:2px solid var(--terra);padding:4px 0 4px 16px;white-space:pre-wrap;font-size:14.5px}
 .up-list,.log-list{display:grid;gap:6px;font-size:13.5px;color:var(--muted)}
 .bar{height:2px;background:var(--line);margin-top:4px}.bar>i{display:block;height:100%;background:var(--navy);width:0}
@@ -710,6 +716,29 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
     return a;
   };
   // 유튜브 임베드 한 개(가로 16:9 / 세로 Shorts 9:16·좁게). label=위 작은 표기, autoplay=음소거 자동재생.
+  // 판(1차본·2차본…) 묶음 — 메모에 「■ 2차본 · 2026-12-22 · 바뀐 점」 줄을 쓰면 그 아래(빈 줄 전까지)를 한 판으로 묶는다.
+  // 맨 위 판 = 최신(펼쳐 보임), 아래 판 = 이전 판(접어 두되 보기·받기 그대로). 사용자 2026-12-21 「게시판에는 버전을 표시하여 수정한 영상들의 이전버전도 보고, 받을수 있도록 해줘.」
+  const verParse = (memo) => {
+    const vers = [], rest = []; let cur = null;
+    String(memo || "").split("\n").forEach(line => {
+      const m = line.match(/^\s*■\s*(\d+\s*차본.*)$/);
+      if (m) { cur = { title: m[1].trim(), lines: [] }; vers.push(cur); return; }
+      if (cur) { if (!line.trim()) { cur = null; rest.push(""); return; } cur.lines.push(line); } else rest.push(line);
+    });
+    return { vers, rest: rest.join("\n") };
+  };
+  const verBlock = (v, newest) => {
+    const box = el("div", "ver"); box.append(el("div", "ver-h", v.title + (newest ? "  · 최신" : "")));
+    v.lines.forEach(line => {
+      const i = line.search(/https?:\/\//); const lab = i > 0 ? line.slice(0, i).replace(/[:：\s]+$/, "").trim() : "";
+      const yts = ytScan(line);
+      if (yts.length) { yts.forEach(y => box.append(ytEmbed(y.id, y.shorts, lab || (y.shorts ? "세로 (Shorts)" : "가로"), false))); return; }
+      const url = (line.match(/https?:\/\/[^\s"'<>]+/) || [])[0];
+      if (url) { const d = el("div", "deliver"); d.append(el("span", null, lab || "파일 받기")); const a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener"; a.className = "btn small"; a.textContent = "받기"; d.append(a); box.append(d); return; }
+      if (line.trim()) box.append(el("div", "hint", line.trim()));
+    });
+    return box;
+  };
   const ytEmbed = (id, shorts, label, autoplay) => {
     const wrap = el("div"); wrap.style.cssText = shorts ? "max-width:300px;margin:4px 0 12px" : "margin:4px 0 12px";
     if (label) { const l = el("div", null, label); l.style.cssText = "font-size:12.5px;color:#8a8172;margin:0 0 4px"; wrap.append(l); }
@@ -849,6 +878,7 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
     const finLink = post["완성본링크"] || "";
     const dlink = post["다운로드링크"] || "";
     const memoRaw = post["제주그래퍼메모"] || "";
+    const VP = verParse(memoRaw);         // 판 묶음(없으면 vers 빈 배열 → 예전 그대로)
     const mains = ytScan(finLink);       // 완성본링크의 유튜브(보통 가로 1개)
     const extra = ytScan(memoRaw);       // 메모 속 유튜브(세로 Shorts 등 보조)
     const du = detailURL(post);          // 우리 사이트 소개 페이지(/shortjeju/<slug>/)
@@ -875,6 +905,13 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
       block1.append(sv);
       if (qid) block1.append(quoteBtn(qid));   // 「소개 페이지 HTML로 받기」 바로 아래
       if (dlink) { const d = el("div", "deliver"); const a = document.createElement("a"); a.href = dlink; a.target = "_blank"; a.rel = "noopener"; a.className = "btn small"; a.textContent = "영상 다운로드"; d.append(a); block1.append(d); }
+    } else if (VP.vers.length) {          // ②-판 메모에 판(■ N차본) 줄이 있으면 판별로 — 최신 위, 이전 판은 접어서 아래
+      VP.vers.forEach((v, i) => {
+        if (i === 0) { block1.append(verBlock(v, true)); return; }
+        const dt = document.createElement("details"); dt.className = "ver-old";
+        const sm = document.createElement("summary"); sm.textContent = v.title + " — 이전 판 보기·받기";
+        dt.append(sm, verBlock(v, false)); block1.append(dt);
+      });
     } else if (mains.length || extra.length) {  // ② 소개 페이지가 없으면 기존처럼 인라인 임베드
       mains.forEach((v, i) => block1.append(ytEmbed(v.id, v.shorts, v.shorts ? "세로 (Shorts)" : null, i === 0)));
       extra.forEach(v => block1.append(ytEmbed(v.id, v.shorts, v.shorts ? "세로 (Shorts)" : "영상", false)));
@@ -914,7 +951,7 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
 
     // 제주그래퍼 메모 — 위에서 임베드한 유튜브 URL은 지우고 남은 글만 보인다
     // 견적서 줄은 「견적서 받기」 버튼으로 대신 보이므로 메모 본문에서는 뺀다(주소·금액 중복 표시 방지)
-    const memoText = ytStrip(memoRaw).split("\n").filter(l => !(l.indexOf("견적서") >= 0 && /https:\/\/[^\s"'<>]*(?:drive|docs)\.google\.com\//.test(l))).join("\n").replace(/\n{3,}/g, "\n\n").trim();
+    const memoText = ytStrip(VP.vers.length ? VP.rest : memoRaw).split("\n").filter(l => !(l.indexOf("견적서") >= 0 && /https:\/\/[^\s"'<>]*(?:drive|docs)\.google\.com\//.test(l))).join("\n").replace(/\n{3,}/g, "\n\n").trim();
     if (memoText) { const b = el("div", "block"); b.append(el("h4", null, "제주그래퍼")); const md = el("div", "memo"); linkifyInto(md, memoText); b.append(md); c.append(b); }
 
     // 의뢰 내용
