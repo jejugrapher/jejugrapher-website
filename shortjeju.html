@@ -899,6 +899,9 @@ footer .in{display:grid;gap:10px}footer p{margin:0;max-width:62em}
       const seenV = new Set(), inl = mains.concat(extra).filter(v => !seenV.has(v.id) && seenV.add(v.id));
       inl.forEach((v, i) => block1.append(ytEmbed(v.id, v.shorts, v.shorts ? "세로 (Shorts)" : (inl.length > 1 ? "영상 " + (i + 1) : null), false)));
       block1.append(card);
+      // 메모의 「○○ 홈페이지: 주소」 줄 → 버튼(고객 홈페이지를 따로 만든 의뢰, 2026-12-22)
+      { const hm = memoRaw.match(/^([^\n:：]{0,30}홈페이지)\s*[:：]\s*((?:https?:\/\/|\/)\S+)\s*$/m);
+        if (hm && !/소개 페이지/.test(hm[1])) { const hb = document.createElement("a"); hb.href = hm[2]; hb.className = "btn"; hb.style.cssText = "display:inline-flex;margin-top:12px;background:#2B2A28;color:#F4F1EA"; hb.textContent = hm[1].trim() + " 열기 →"; block1.append(hb); } }
       const sv = el("button", "btn small ghost", "⬇ 소개 페이지 HTML로 받기"); sv.type = "button"; sv.style.marginTop = "12px";
       sv.title = "사진과 글이 든 HTML 파일 하나로 저장합니다(인터넷 없이 열림, 영상은 온라인일 때 재생)";
       sv.addEventListener("click", () => { if (window.sjKit) window.sjKit.savePage(du, null, sv); });
