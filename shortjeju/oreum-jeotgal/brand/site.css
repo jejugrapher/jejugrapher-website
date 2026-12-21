@@ -266,3 +266,215 @@ p{margin:0 0 1em;max-width:38em}
 .ed .item figure img{width:100%;aspect-ratio:4/5;object-fit:cover}
 .ed.sm .item figure img{aspect-ratio:1/1}
 .trio figure>img:not([style]){width:100%;aspect-ratio:4/3;object-fit:cover}
+
+/* ===================== v4 (2026-12-22) — 홈 = 한 편의 이야기, 장면마다 화면 가득 사진 ===================== */
+.btn.hot{background:var(--oreum);border-color:var(--oreum);color:#fff}
+.btn.hot:hover{background:var(--oreum-deep);border-color:var(--oreum-deep)}
+.h1x{font:500 clamp(30px,3.6vw,50px)/1.22 var(--serif);letter-spacing:-.025em;margin:0 0 22px}
+.ch{padding:clamp(80px,10vw,150px) 0}
+.yr{display:block;font:500 clamp(84px,13vw,190px)/.86 var(--serif);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(236,96,66,.55);margin:0 0 18px;font-variant-numeric:lining-nums}
+.t-light .yr{-webkit-text-stroke:1px rgba(169,48,27,.5)}
+/* ① 동굴 — 화면 가득 */
+.cv{position:relative;min-height:calc(100svh - 104px);display:flex;align-items:flex-end;overflow:hidden;background:#0b0a09;color:var(--salt-100);isolation:isolate}
+.cv-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.cv::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,10,9,.25) 0%,rgba(11,10,9,.05) 35%,rgba(11,10,9,.72) 72%,rgba(11,10,9,.94) 100%)}
+.cv-in{width:100%;padding-top:120px;padding-bottom:clamp(36px,6vh,72px)}
+.cv-h{font:500 clamp(38px,5.6vw,80px)/1.14 var(--serif);letter-spacing:-.03em;margin:0 0 20px;text-shadow:0 2px 24px rgba(0,0,0,.45)}
+.cv-lead{max-width:560px;font-size:clamp(16px,1.35vw,19px);color:#E9E3D8;margin:0 0 6px}
+.cv-quick{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:30px;padding-top:18px;border-top:1px solid rgba(242,239,233,.22);font-size:14.5px}
+.cv-quick>span{font-weight:700;letter-spacing:.06em;color:var(--amber-light);margin-right:4px}
+.cv-quick a{text-decoration:none;color:#F2EFE9;border-bottom:1px solid rgba(242,239,233,.35);padding-bottom:1px}
+.cv-quick a:hover{border-bottom-color:var(--oreum-glow)}
+.cv-note{position:absolute;right:var(--pad);top:22px;margin:0;font-size:12px;letter-spacing:.04em;color:rgba(242,239,233,.72);background:rgba(11,10,9,.45);padding:5px 10px}
+/* ② 1991 */
+.c1{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.c1-gate{margin:0}
+.c1-gate img{width:100%;max-height:86vh;object-fit:cover;object-position:50% 40%}
+.c1-gate figcaption,.plaque figcaption{font-size:13px;color:var(--ash-400);margin-top:10px}
+.plaque{margin:6px 0 26px}
+.plaque img{width:100%;border:1px solid var(--basalt-700)}
+/* ③ 1994 */
+.c2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.clip{margin:0;background:#EDE6D6;padding:clamp(14px,2vw,26px);box-shadow:0 30px 60px -30px rgba(29,27,24,.45);transform:rotate(-1.2deg)}
+.clip img{width:100%;filter:contrast(1.08)}
+.src{font:600 14px/1.4 var(--sans);letter-spacing:.04em;color:var(--oreum-deep);margin:-6px 0 20px}
+.rec-h{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin:clamp(72px,8vw,120px) 0 26px;border-top:1px solid var(--salt-300);padding-top:28px}
+.rec-h .h2{margin:0}.rec-h p{margin:0;max-width:420px}
+.books{display:flex;gap:14px;align-items:flex-start}
+.bk{margin:0;flex-basis:0}
+.bk img{width:100%;height:clamp(180px,22vw,300px);object-fit:cover;object-position:50% 30%;background:#fff;border:1px solid var(--salt-300)}
+.bk figcaption{font-size:13.5px;line-height:1.5;margin-top:10px;color:var(--ink-600)}
+.bk .d{display:block;font-weight:700;color:var(--ink-900)}
+/* ④ 바다 — 화면 가득 */
+.bleed{position:relative;margin:0;overflow:hidden;isolation:isolate}
+.bleed>img{width:100%;height:min(92vh,62vw);min-height:460px;object-fit:cover;display:block}
+.bleed::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(11,10,9,0) 40%,rgba(11,10,9,.82) 100%)}
+.bleed-l::after{display:none}
+.bleed-t{position:absolute;left:0;right:0;bottom:clamp(32px,6vw,80px);z-index:1;color:var(--salt-100)}
+.bleed-t .lead{max-width:560px;color:#E9E3D8}
+.sea4{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#0b0a09}
+.sea4 img{width:100%;aspect-ratio:3/4;object-fit:cover}
+/* ⑤ 소금과 시간 */
+.c4{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.c4-im{margin:0}.c4-im img{width:100%;aspect-ratio:4/5;object-fit:cover}
+/* ⑥ 밥상 */
+.bleed-l>img{height:min(88vh,56vw)}
+.c5{padding-top:clamp(64px,7vw,100px)}
+.c5-h{max-width:720px;margin-bottom:clamp(36px,4vw,56px)}
+.bts{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,28px)}
+.bt{text-decoration:none;color:inherit;display:block}
+.bt-im{display:block;background:#fff;overflow:hidden}
+.bt-im img{width:100%;aspect-ratio:1/1;object-fit:contain;transition:transform .5s ease}
+.bt:hover .bt-im img{transform:scale(1.04)}
+.bt-n{font:500 22px/1.3 var(--serif);margin:16px 0 4px}
+.bt-c{font-size:14.5px;color:var(--ink-600);margin:0}
+/* ⑦ 제주다시·수상 */
+.c6{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.c6-im{margin:0}.c6-im img{width:100%}
+.aw4{list-style:none;padding:0;margin:clamp(56px,6vw,88px) 0 0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink-900)}
+.aw4 li{padding:22px 18px 6px 0;border-right:1px solid var(--salt-300);margin-right:18px}
+.aw4 li:last-child{border-right:0}
+.aw4 b{display:block;font:500 clamp(20px,1.9vw,26px)/1.3 var(--serif);margin-bottom:6px}
+.aw4 span{font-size:13.5px;color:var(--ink-600)}
+@media (max-width:860px){
+ .cv{min-height:calc(100svh - 96px)}
+ .cv-note{top:12px;font-size:11px}
+ .c1,.c2,.c4,.c6{grid-template-columns:1fr}
+ .c1-gate img{max-height:none}
+ .clip{transform:none}
+ .rec-h{display:block}.rec-h p{margin-top:8px}
+ .books{display:grid;grid-template-columns:1fr 1fr}
+ .bk img{height:auto;aspect-ratio:4/3}
+ .sea4{grid-template-columns:1fr 1fr}
+ .bleed>img{height:78svh;min-height:420px}
+ .bleed-l>img{height:52vw;min-height:240px}
+ .bts{grid-template-columns:1fr 1fr}
+ .aw4{grid-template-columns:1fr 1fr}
+ .aw4 li:nth-child(2){border-right:0}
+}
+
+/* ===== v4b (2026-12-22) — 홈을 내려가는 것 = 동굴로 들어가는 길. 단색 바탕 대신 실제 용암동굴 벽 사진이 화면 가장자리·구간 경계를 이룬다 ===== */
+.cs{position:relative;isolation:isolate;color:var(--salt-100);background:#0b0a09;margin-top:-18vh;padding:calc(18vh + clamp(64px,7vw,110px)) 0 clamp(96px,11vw,170px)}
+.cs.cv{margin-top:0;padding:0;min-height:calc(100svh - 104px);display:flex;align-items:flex-end}
+.cs>.wall{position:absolute;inset:0;z-index:-1;background-size:cover;background-repeat:no-repeat;
+ -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18vh);mask-image:linear-gradient(180deg,transparent 0,#000 18vh)}
+.cs.cv>.wall{-webkit-mask-image:none;mask-image:none;animation:cavein 38s ease-in-out infinite alternate;transform-origin:50% 30%}
+@keyframes cavein{from{transform:scale(1)}to{transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){.cs.cv>.wall{animation:none}.js .reveal{opacity:1!important;transform:none!important}}
+.cs-in{width:100%}
+/* 깊어질수록 어두워진다 — 사진 노출만 낮춘다 */
+.deep1>.wall{filter:brightness(.95)}.deep2>.wall{filter:brightness(.8)}.deep3>.wall{filter:brightness(.66)}.deep4>.wall{filter:brightness(.58)}
+.cs .h1x,.cs .cv-h,.cs .eyebrow,.cs p,.cs td,.cs th,.cs blockquote,.cs figcaption,.cs .tlink{text-shadow:0 1px 2px rgba(0,0,0,.95),0 0 18px rgba(0,0,0,.85),0 0 42px rgba(0,0,0,.6)}
+.cs .lead{color:#F3EEE6}.cs .muted{color:#DDD5C9}
+.cs .ledger th,.cs .ledger td{border-color:rgba(242,239,233,.28)}
+.cv .cs-in{padding-bottom:clamp(36px,6vh,72px)}
+.cv-in{padding-top:120px}
+/* 빛을 받아 드러나는 기록 */
+.lit{margin:0}
+.lit img{box-shadow:0 0 0 1px rgba(255,232,196,.16),0 34px 70px -18px rgba(0,0,0,.95),0 0 110px rgba(255,214,160,.13)}
+.c1{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.c1-ims{display:grid;gap:22px;justify-items:end}
+.c1-gate{max-width:440px}.c1-gate img{max-height:none;width:100%}
+.plaque{max-width:520px;margin:0}
+.c1-gate figcaption,.plaque figcaption{color:#D8D0C4}
+.cs .clip{background:#EDE6D6;padding:clamp(12px,1.6vw,22px)}
+.cs .src{color:var(--oreum-glow)}
+.cs .rec-h{border-top-color:rgba(242,239,233,.25)}
+.cs .bk img{border-color:rgba(255,232,196,.2)}
+.cs .bk figcaption{color:#E2DACE}.cs .bk .d{color:#fff}
+.c3-h{max-width:680px;margin-bottom:clamp(32px,4vw,54px)}
+.cs .sea4{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.4vw,20px);background:none}
+.cs .sea4 img{aspect-ratio:3/4;object-fit:cover;width:100%}
+.c4-im img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.exit{padding-bottom:22vh}
+.exit-in{max-width:var(--max)}
+.exit-in>*{max-width:520px;margin-left:auto}
+.bleed-l{margin-top:-14vh;position:relative;z-index:1}
+.bleed-l>img{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14vh);mask-image:linear-gradient(180deg,transparent 0,#000 14vh)}
+.c5{padding-top:clamp(56px,6vw,88px)}
+@media (max-width:860px){
+ .cs{margin-top:-10vh;padding-top:calc(10vh + 56px)}
+ .cs>.wall{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 10vh);mask-image:linear-gradient(180deg,transparent 0,#000 10vh)}
+ .cs.cv{min-height:calc(100svh - 96px)}
+ .c1{grid-template-columns:1fr}.c1-ims{justify-items:stretch}.c1-gate{max-width:none}
+ .cs .sea4{grid-template-columns:1fr 1fr}
+ .exit{padding-bottom:16vh}.exit-in>*{margin-left:0}
+ .bleed-l{margin-top:-8vh}
+}
+/* v4b 보정: 구간 바탕을 비워 위 구간의 벽이 다음 구간 경계까지 이어 보이게, 첫 화면 글은 입구 빛을 가리지 않는 오른쪽 바위 위에 */
+.cs{background:transparent}
+.cs.cv{background:#0b0a09}
+.cs.cv::after{background:linear-gradient(90deg,rgba(11,10,9,0) 45%,rgba(11,10,9,.45) 100%)}
+@media (min-width:861px){.cv .cv-in{display:flex;flex-direction:column;align-items:flex-start;max-width:600px;margin-left:auto;margin-right:max(var(--pad),calc((100vw - var(--max))/2))}.cv .cv-h{font-size:clamp(38px,4.4vw,66px)}}
+@media (max-width:860px){.cs.cv>.wall{background-position:22% 40%!important}.cs.cv::after{background:linear-gradient(180deg,rgba(11,10,9,0) 30%,rgba(11,10,9,.78) 62%,rgba(11,10,9,.92) 100%)}}
+@media (min-width:861px){.cs.cv::after{background:linear-gradient(90deg,rgba(11,10,9,0) 38%,rgba(11,10,9,.62) 58%,rgba(11,10,9,.7) 100%)}}
+@media (max-width:860px){.exit>.wall{background-position:88% 40%!important}.exit .exit-in{padding-top:30vh}}
+
+/* ===== v4c (2026-12-22) — 실제 용암 벽(360·X5 조명 촬영)으로 이어지는 길, 꼬리표·속 빈 숫자 없음 ===== */
+.cs .eyebrow,.cs .yr{display:none}
+/* 첫 화면: 밖에서 본 실제 동굴 입구. 글은 어두운 굴 입구 위에 */
+.cs.cv{align-items:flex-end}
+.cs.cv>.wall{transform-origin:55% 70%}
+.cs.cv::after{background:linear-gradient(180deg,rgba(11,10,9,.15) 0%,rgba(11,10,9,0) 30%,rgba(11,10,9,.35) 62%,rgba(11,10,9,.82) 100%)}
+@media (min-width:861px){.cv .cv-in{max-width:640px}}
+/* 1991: 현판이 빛을 받아 크게, 철문(최근 촬영)은 작게 */
+.c1-ims{gap:18px;justify-items:stretch}
+.plaque{max-width:none}
+.plaque img{border:0}
+.c1-gate{max-width:300px;justify-self:end}
+/* 1994: 베이지 받침 없이 벽 앞에서 빛을 받는 기사 */
+.cs .clip{background:none;padding:0;transform:rotate(-1deg)}
+.cs .clip img{box-shadow:0 0 0 1px rgba(255,236,206,.18),0 40px 80px -20px rgba(0,0,0,.95),0 0 140px 10px rgba(255,214,160,.16)}
+/* 깊어질수록 어둡게 */
+.deep1>.wall{filter:brightness(.62)}.deep2>.wall{filter:brightness(.5)}.deep4>.wall{filter:brightness(.36)}
+/* 다시 빛으로: 안에서 본 입구 빛 */
+.exitband{min-height:clamp(320px,42vw,620px);padding:0}
+.exitband>.wall{filter:none}
+/* 바다: 사진이 곧 배경 */
+.seaout>.wall{filter:brightness(.72)}
+.seaout .sea4 img{box-shadow:0 24px 50px -20px rgba(0,0,0,.8)}
+/* 밥상부터 밝아진다 */
+.tablein{position:relative}
+.tablein .tb-t{position:absolute;left:0;right:0;bottom:clamp(24px,4vw,56px)}
+.tablein .tb-t .h1x{color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.55)}
+@media (max-width:860px){
+ .cs.cv>.wall{background-position:62% 70%!important}
+ .c1-gate{max-width:none;justify-self:stretch}
+ .cs .clip{transform:none}
+ .exitband{min-height:300px}.exitband>.wall{background-position:50% 30%!important}
+ .tablein .tb-t .h1x{font-size:26px}
+}
+.cs.cv + .cs{margin-top:0;padding-top:clamp(72px,8vw,120px)}
+.cs.cv + .cs>.wall{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 90px);mask-image:linear-gradient(180deg,transparent 0,#000 90px)}
+.seaout>.wall{filter:brightness(.78)}
+@media (max-width:860px){.tablein{background:var(--salt-100)}.tablein .tb-t{position:static;padding-top:22px}.tablein .tb-t .h1x{color:var(--ink-900);text-shadow:none}}
+/* ===== v4d (2026-12-22) — 첫 화면 입구 원본 프레임, 꽃멸치 그물 전폭, 휴대폰은 입구 위·글 아래 ===== */
+@media (min-width:861px){.cv .cv-in{margin-left:max(var(--pad),calc((100vw - var(--max))/2));margin-right:auto;max-width:560px}}
+.cs.cv::after{background:linear-gradient(90deg,rgba(11,10,9,.55) 0%,rgba(11,10,9,.15) 42%,rgba(11,10,9,0) 60%),linear-gradient(180deg,rgba(11,10,9,0) 55%,rgba(11,10,9,.6) 100%)}
+.sea-big{margin:clamp(28px,4vw,56px) 0;padding:0}
+.sea-big img{display:block;width:100%;height:auto;max-height:86vh;object-fit:cover;box-shadow:0 30px 70px -30px rgba(0,0,0,.9)}
+.cs .sea4.sea3{grid-template-columns:repeat(3,1fr)}
+@media (max-width:860px){
+ .cs.cv{min-height:calc(100svh - 96px);align-items:flex-end;background:#0b0a09}
+ .cs.cv>.wall{background-size:auto 48svh!important;background-position:57% 0!important;background-repeat:no-repeat;bottom:auto;height:48svh;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,#000 70%,transparent 100%)}
+ .cs.cv::after{background:none}
+ .cv .cv-in{padding-top:calc(48svh - 40px)}
+ .exitband>.wall{background-position:52% 78%!important}
+ .cs .sea4.sea3{grid-template-columns:1fr 1fr 1fr;gap:6px}
+ .sea-big img{max-height:none}
+}
+/* ===== v4e (2026-12-22) — 첫 화면 k12(안에서 본 입구 빛), 나가는 빛은 같은 입구에 다가간 장면, 모든 쪽 머리에 같은 벽 ===== */
+@media (min-width:861px){.cv .cv-in{margin-left:auto;margin-right:max(var(--pad),calc((100vw - var(--max))/2));max-width:540px}}
+.cs.cv::after{background:linear-gradient(270deg,rgba(11,10,9,.6) 0%,rgba(11,10,9,.2) 40%,rgba(11,10,9,0) 58%),linear-gradient(180deg,rgba(11,10,9,0) 55%,rgba(11,10,9,.6) 100%)}
+.tablein{background:var(--salt-100)}
+.tablein .tb-t{position:static;padding-top:clamp(22px,3vw,40px)}
+.tablein .tb-t .h1x{color:var(--ink-900);text-shadow:none}
+.hw{position:relative;isolation:isolate;overflow:hidden}
+.hw>.wall{position:absolute;inset:0;z-index:-1;background-size:cover;background-repeat:no-repeat;filter:brightness(.42);-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,#000 72%,transparent 100%)}
+.hw.stage>.wall{filter:brightness(.3)}
+@media (max-width:860px){
+ .cs.cv>.wall{background-position:54% 0!important}
+ .exitband>.wall{background-position:58% 40%!important}
+ .hw>.wall{background-position:60% 30%!important}
+}
+@media (min-width:861px){.cv .cv-in{max-width:620px}.cv-quick{flex-wrap:nowrap;white-space:nowrap;gap:0 14px}}
