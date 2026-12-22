@@ -23,6 +23,10 @@
   var OKKEY = 'jg-card-ok:' + path;       // 이번 방문에서 비번 통과함
   var HINT = 'jg-card-locked:' + path;    // 지난 방문에서 잠겨 있었음(깜빡임 줄이기)
 
+  var PWKEY = 'jg-card-pw:' + path;       // 한 번 연 비밀번호 — 기한 없이 기억(사용자 2026-12-22), 바뀌었을 때만 다시 묻는다
+  function saved() { try { return localStorage.getItem(PWKEY) || ''; } catch (e) { return ''; } }
+  function keep(v) { try { v ? localStorage.setItem(PWKEY, v) : localStorage.removeItem(PWKEY); } catch (e) {} }
+
   function ok() { try { return sessionStorage.getItem(OKKEY) === '1'; } catch (e) { return false; } }
   function hint() { try { return localStorage.getItem(HINT) === '1'; } catch (e) { return false; } }
   function setHint(v) { try { v ? localStorage.setItem(HINT, '1') : localStorage.removeItem(HINT); } catch (e) {} }
@@ -71,7 +75,7 @@
       var pw = ov.querySelector('#jg-cl-pw').value.trim(); if (!pw) return;
       m.style.color = '#a9b8ac'; m.textContent = '확인 중…';
       ask('unlock', '&pw=' + encodeURIComponent(pw)).then(function (d) {
-        if (d && d.ok) reveal();
+        if (d && d.ok) { keep(pw); reveal(); }
         else { m.style.color = '#f08a6c'; m.textContent = '비밀번호가 맞지 않습니다.'; }
       }).catch(function () { m.style.color = '#f08a6c'; m.textContent = '서버에 닿지 못했습니다. 잠시 뒤 다시 시도해 주세요.'; });
     });
@@ -98,7 +102,13 @@
     if (s && s.ok && hiddenMatch(s.hidden)) { mount(); notice(); return; }   // 비공개
     var mode = (a && a.ok && a.mode) ? a.mode : 'unset';
     if (mode === 'unset') mode = DEF;
-    if (mode === 'locked') { mount(); gate(''); }
+    if (mode === 'locked') {
+      mount(); var sp = saved();
+      if (!sp || /[#&]pw=/.test(location.hash || '')) { gate(''); return; }
+      ask('unlock', '&pw=' + encodeURIComponent(sp)).then(function (d) {
+        if (d && d.ok) reveal(); else { keep(''); gate(''); }
+      }).catch(function () { gate('서버에 닿지 못했습니다. 잠시 뒤 다시 시도해 주세요.'); });
+    }
     else reveal();   // 공개
   }).catch(function () {
     if (DEF === 'locked' || hint()) { mount(); gate('서버에 닿지 못했습니다. 비밀번호로 열어 주세요.'); }

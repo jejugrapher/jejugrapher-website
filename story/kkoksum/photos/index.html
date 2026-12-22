@@ -55,11 +55,14 @@ footer a{color:var(--terra)}
 (function(){
   var L={s:"6pfM91MKdKEJ9kMA2Q7kdQ==",i:"eDxIEeNhsjZotnHz",c:"wxz3kUlGTSIaW506ZguvQ1R+CVc+cTJ2q9pCV6d+TbGkVn2mAkn3IeiTp+4phwVvX5db6yVO0u+80P1gvr3XtMDW+6J55jJ14+3ZJTaEUcpz7S8x4oqMuWABW+RI6MaGXQgSRyNEFJ1uuQy7sVOuWcxcoB8gXNXWrgUhIxpBF1/MtCF+PJk1xLcbNUGBR6UbgZiQzssMXmC4dNQABPvk7M2SPHpYTrIZWMppobOkhwsPGRPq1XHvw12pupvnLYHzXF5mvdnP9XgmVV9DuKlbwG3XkRqqh/qoHzna+pqk0xhxCvHvmQXONvxBAq9yXEerQSdRE1Fl1k6iVIvTklXrcAHlPrnMuzsVukC9yvr7NaObvDyAYfBOYRVdjP+GBOtMlfbwAs7635aR0XwYZ73DuPTdpZxjBVNkGIpgVISb69XBmcBIMGRVgcCS3qJCo3DVsv1pYvJ6ZA8Y9pNhyh4eU0h2oRlSzxvBTqSNDEySicSj7yCS9GrBkLKi6IIA3Yv61LeXXzDAiZjHb1nV2iRmmMOMC0fobUO9ki69xKGgCPvXa3I04VKZ5+p4dMOtXsHpZBKYLY+uMf2QHFurjK67VFu16L9rcCk6MWmtLLGQWTf24qebCL+wS8o1iOMvwUAvVTvtH1uHq9hdTnt3a43Rof+TFTXPqHP8l1gcGCOX2kUEid4a8BRkZseih2/lfXUYZm/ePRTUDJzeCp3YAD3C+8duH+zsHLGvPVCPtk5C8LFGtEqdjT9B3/NT4FmR/zNc3pMsERU5NwN5d/aOXnqCrXTO4Tzjcewj78ioC/I0roECcO4MGgbz3ykjRxsFtKZK2WhdjIMNeqSwKT+RgVjJWjvuz7n9lhS4iGY4EMZ2huJFEKKdMdDcWmoyi57a8UUunhmmZXPaxZn6Yd3NaedlUWGazC2ZiN+A0CjWmk8lQWQJY26OHcSzJSWT6TNtgOMS1Wt/LDehwWn44iP4at+3Y3gi0OuQKTFLKU9W4jzg1SR/BvLzycPWwNtMIqCspUWkqDM9ffyAOMLqb/MwTiNVXELGSrF2BWtR0Vz59E1y3N0ciCEvM5htkI+aJqce6M+a+vdE21cFjNaKmLm4GwtexP7wQ9JcBgCGwzVaQstSQ3g6OVwEGz2gBcILBGzIGzNaKhG3oBigW61MgN3b6h3r7i4+viwN/Za45yuo6iDa0wt3Hw3hyln9cskoGJw2bVf2SS9VL8yfNS9PgAyP1rI/vEcgRvv6F948g5Zn2tqR5y2do4OIzreAPy0hAogm++BIcidzRJrZw75bzj655S2rqW5y+04Qc+LhiRkxz6tvkg==",n:200000};
   var u8=function(b){return Uint8Array.from(atob(b),function(c){return c.charCodeAt(0)})};
+  /* 한 번 열면 계속 기억한다(기한 없음, 사용자 2026-12-22) */
+  var KEY="jggate:"+location.pathname.replace(/index[.]html$/,"");
   async function open_(pw){
     var k0=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
     var k=await crypto.subtle.deriveKey({name:"PBKDF2",salt:u8(L.s),iterations:L.n,hash:"SHA-256"},k0,
                                         {name:"AES-GCM",length:256},false,["decrypt"]);
     var html=new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:u8(L.i)},k,u8(L.c)));
+    try{localStorage.setItem(KEY,JSON.stringify({p:pw}))}catch(e){}
     document.getElementById("gate").remove();
     document.getElementById("head").style.display="block";
     document.getElementById("head").insertAdjacentHTML("afterend",html);
@@ -78,6 +81,8 @@ footer a{color:var(--terra)}
       var pw0=decodeURIComponent(hm[1]||"");
       if(pw0){ try{document.getElementById("msg").textContent="여는 중…";}catch(e){} open_(pw0).catch(function(){try{document.getElementById("msg").textContent="";}catch(e){}}); }
     }
+    else { var r=JSON.parse(localStorage.getItem(KEY)||"null");
+      if(r&&r.p){ document.getElementById("msg").textContent="여는 중…"; open_(r.p).catch(function(){ try{localStorage.removeItem(KEY)}catch(e){} document.getElementById("msg").textContent=""; }); } }
   }catch(e){}
 })();
 </script>
