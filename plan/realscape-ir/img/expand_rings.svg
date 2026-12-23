@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#16241f"/>
+<g fill="none" stroke="#e0795a"><circle cx="100" cy="104" r="88" stroke-opacity=".4" stroke-width="2"/><circle cx="100" cy="104" r="60" stroke-opacity=".7" stroke-width="2"/><circle cx="100" cy="104" r="32" stroke="#7fd3b8" stroke-width="3"/></g>
+<circle cx="100" cy="104" r="9" fill="#7fd3b8"/><circle cx="123" cy="82" r="5" fill="#7fd3b8"/><circle cx="150" cy="70" r="6" fill="#e0795a"/><circle cx="58" cy="146" r="6" fill="#e0795a"/><circle cx="40" cy="44" r="6" fill="#e0795a"/><circle cx="170" cy="150" r="6" fill="#e0795a"/>
+<g font-family="Pretendard,Apple SD Gothic Neo,sans-serif" font-size="15" font-weight="800" fill="#eef2ee"><text x="86" y="130">제주</text><text x="108" y="72">전국</text><text x="140" y="56">일본</text><text x="34" y="170">동남아</text><text x="26" y="30">유럽</text><text x="152" y="176">북미</text></g></svg>
