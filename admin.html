@@ -496,8 +496,13 @@ async function loadPages() {
   CAT_ORDER.forEach(c => {
     if (c) {
       const ix = p => (CAT_IDX[p.sub || p.path] ?? 9999);
+      /* 2026-12-23 기획제안: 비밀번호 있는 페이지 먼저, 그 안에서 새로 만든 페이지가 맨 위. 하위 페이지는 상위 카드 바로 아래.
+         손으로 적는 순서표(CAT_IDX)는 날짜가 같을 때만 쓴다 — 표에 없는 새 페이지가 맨 아래로 가던 문제를 없앰. */
+      const up = p => (p.sub && [...locked, ...open].find(x => x.path === p.sub)) || p;
+      const isL = p => locked.includes(up(p)) ? 0 : 1, made = p => up(p).created || '9999-99-99';
+      const byNew = (x, y) => c !== '기획제안' ? 0 : (isL(x[0]) - isL(y[0]) || made(y[0]).localeCompare(made(x[0])));
       const L = [...locked, ...open].filter(p => p.cat === c)
-        .map((p, k) => [p, k]).sort((x, y) => ix(x[0]) - ix(y[0]) || (x[0].sub ? 1 : 0) - (y[0].sub ? 1 : 0) || x[1] - y[1]).map(x => x[0]);
+        .map((p, k) => [p, k]).sort((x, y) => byNew(x, y) || ix(x[0]) - ix(y[0]) || up(x[0]).path.localeCompare(up(y[0]).path) || (x[0].sub ? 1 : 0) - (y[0].sub ? 1 : 0) || x[1] - y[1]).map(x => x[0]);
       L.forEach((p, k) => rows.push({p, head: k === 0 ? grpHead(CAT_HEAD[c], L.length) : ''}));
     } else {
       const L1 = locked.filter(p => !p.cat), L2 = open.filter(p => !p.cat);
