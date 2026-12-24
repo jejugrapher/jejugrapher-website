@@ -267,12 +267,13 @@ table.v4tb .yr{display:inline-block;width:.62em;height:.62em;border-radius:50%;m
 <!-- jg-jsonld -->
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "제주그래퍼", "item": "https://jejugrapher.com/"}, {"@type": "ListItem", "position": 2, "name": "3D 스캔", "item": "https://jejugrapher.com/spatial/"}, {"@type": "ListItem", "position": 3, "name": "별도환해장성 디지털 트윈", "item": "https://jejugrapher.com/spatial/whanhae-wall/"}]}</script>
 <!-- /jg-jsonld -->
+<style>#inspection{scroll-margin-top:72px}@media(max-width:700px){.jgnav .jglinks{display:flex;gap:14px;white-space:nowrap;overflow-x:auto;scrollbar-width:none;padding-right:110px}.jgnav .jglinks a{flex:none}}</style>
 </head>
 <body>
 <nav class="jgnav"><div class="jgin">
 <a class="jglogo" href="/">JEJUGRAPHER</a>
 <span class="jglinks"><a href="/spatial/index.html">공간데이터</a><a href="/media.html">포트폴리오</a>
-<a href="/proposals.html">기획제안</a><a href="report/">분석 보고서</a><a href="/inquiry.html">문의</a></span>
+<a href="/proposals.html">기획제안</a><a href="inspection/">정기 점검</a><a href="report/">분석 보고서</a><a href="/inquiry.html">문의</a></span>
 </div></nav>
 
 
@@ -288,10 +289,18 @@ table.v4tb .yr{display:inline-block;width:.62em;height:.62em;border-radius:50%;m
     <div><b>1,651 × 5</b><span>촬영 캡처 × 밴드 (RGB + 녹·적·레드에지·근적외)</span></div>
     <div><b>675 × 294 m</b><span>복원 범위</span></div>
     <div><b>1,645</b><span>카메라 위치 복원 (99.6%)</span></div>
-    <div><b>67.2%</b><span>성벽 띠(중심선 ±3 m)를 식물이 덮은 비율</span></div>
+    <div><b>54%</b><span>성벽 띠(중심선 ±3 m)를 식물이 덮은 비율</span></div>
   </div>
 </header>
 
+
+<section class="why" id="inspection">
+  <p class="eyebrow">정기 점검</p>
+  <h2>639 m를 펴서 살펴볼 자리를 표시했습니다</h2>
+  <p class="lead">성벽을 바다에서 마주 본 모습으로 길게 펴고, 돌이 빠지거나 낮아지고 덩굴이 두껍게 덮은 자리 <b>46곳</b>을 표시했습니다. <b>먼저 확인할 곳은 3곳</b>입니다. 해마다 같은 방법으로 다시 찍으면 무엇이 변했는지 견줄 수 있습니다.</p>
+  <a href="inspection/" style="display:block;margin-top:16px"><img src="inspection/cover.webp" alt="별도환해장성 점검 화면. 편 성벽, 지도, 가까운 사진, 살펴볼 자리 목록" loading="lazy" style="width:100%;height:auto;display:block"></a>
+  <p style="margin-top:16px"><a class="btn" href="inspection/" style="display:inline-block;text-decoration:none">점검 화면 열기</a></p>
+</section>
 
 <section class="why">
   <p class="eyebrow">왜 찍었나</p>
@@ -308,9 +317,9 @@ table.v4tb .yr{display:inline-block;width:.62em;height:.62em;border-radius:50%;m
         <figcaption><b>돌과 식물을 가른 뒤</b> — 회색이 성벽 돌, <span style="color:var(--survey);font-weight:600">붉은색이 성벽을 벌리는 덩굴</span>, 연두는 풀, 진녹색은 나무</figcaption></figure>
     </div>
     <div class="whyk">
-      <div><b>67.2%</b><span>성벽 띠(중심선 ±3 m)에서 식물이 덮은 비율</span></div>
-      <div class="bad"><b>2.0~23.4%</b><span>구역에 따라 성벽을 벌릴 수 있는 <b>덩굴·관목</b> 추정 비율 — 최다 5구역 23.4%</span></div>
-      <div class="bad"><b>5구역 · 23.4%</b><span>7개 구역 중 덩굴이 가장 많은 곳 — 1년차로 먼저 걷어 냅니다</span></div>
+      <div><b>54%</b><span>성벽 띠(중심선 ±3 m)에서 식물이 덮은 비율</span></div>
+      <div class="bad"><b>1~75%</b><span>구역에 따라 성벽을 벌릴 수 있는 <b>덩굴·관목</b> 추정 비율(마른 덩굴 포함) — 최다 6구역 75%</span></div>
+      <div class="bad"><b>6구역 · 75%</b><span>7개 구역 중 덩굴이 가장 많은 곳 — 1년차로 먼저 걷어 냅니다</span></div>
       <div><b>3년 순환</b><span>공식 7개 구역을 1·2·3년차로 나눔</span></div>
     </div>
   </div>
@@ -466,7 +475,7 @@ table.v4tb .yr{display:inline-block;width:.62em;height:.62em;border-radius:50%;m
       <text x="470" y="122" font-size="12.5" fill="#ef5aa8" font-weight="600">이 벌어짐이 클수록 = 잎이 많고 건강</text>
     </svg>
     <figcaption>잎은 적색을 빨아들여 바닥을 찍고, 레드에지를 지나며 급히 치솟아 근적외에서 절반 가까이 되쏩니다. 돌·흙은 밋밋하고, 물은 근적외를 거의 되쏘지 않습니다.
-    검은 현무암은 적색·근적외가 모두 아주 낮아 비율이 요동치기 때문에, 이번 분석에서는 <b>근적외 반사율이 일정 값을 넘을 때만</b> 식물로 봤습니다.</figcaption>
+    검은 현무암은 적색·근적외가 모두 아주 낮아 비율이 요동치기 때문에, 이번 분석에서는 <b>근적외 반사율에 색과 거칠기를 함께 보고</b> 식물을 가렸습니다.</figcaption>
   </figure>
 
   <div class="idx">
@@ -493,7 +502,7 @@ table.v4tb .yr{display:inline-block;width:.62em;height:.62em;border-radius:50%;m
   <ol class="msuse">
     <li><b>다섯 가지 빛으로 찍기</b><span>한 번의 비행에서 RGB 사진과 녹·적·레드에지·근적외 4밴드를 같은 자리에서 동시에 기록</span></li>
     <li><b>지수로 바꾸기</b><span>정사영상 위에서 픽셀마다 NDVI·NDRE·GNDVI를 계산해 지도로 만듦</span></li>
-    <li><b>식물과 돌 가르기</b><span>NDVI 0.30 이상 <b>그리고</b> 근적외 반사율이 일정 값 이상일 때만 식물 — 검은 현무암의 잡음을 걸러 냄</span></li>
+    <li><b>식물과 돌 가르기</b><span>NDVI와 근적외 반사율에 <b>색·거칠기·높이</b>를 더해 식물과 돌을 가름 — 검은 현무암의 잡음을 걸러 내고 마른 덩굴도 잡음</span></li>
     <li><b>높이와 합치기</b><span>표면 높이에서 땅 높이를 뺀 식생 높이와 겹쳐, 초지 · 덩굴 추정 · 수목으로 나누고 구간별 위험도를 매김</span></li>
   </ol>
 
@@ -519,23 +528,24 @@ table.v4tb .yr{display:inline-block;width:.62em;height:.62em;border-radius:50%;m
     <div>
       <p class="note" style="margin-bottom:12px">공식 7개 관리구역별로 성벽 중심선 ±3 m 띠의 식생을 쟀습니다.</p>
       <div class="whyk">
-        <div><b>67.2%</b><span>성벽 띠를 식물이 덮은 비율 (7개 구역 평균)</span></div>
-        <div class="bad"><b>2.0~23.4%</b><span>구역별 덩굴·관목 추정 비율 — 최다 5구역 23.4%</span></div>
+        <div><b>54%</b><span>성벽 띠를 식물이 덮은 비율 (7개 구역 평균)</span></div>
+        <div class="bad"><b>1~75%</b><span>구역별 덩굴·관목 추정 비율(마른 덩굴 포함) — 최다 6구역 75%</span></div>
       </div>
       <p class="note" style="margin-top:14px">위험도(식생 0.5 + 덩굴 추정 0.3 + 수목 0.2)가 높은 구역부터 1·2·3년차로 나눴습니다. 덩굴이 굵어져 돌을 벌리기 전에 3년 주기로 제거하는 관리안입니다.</p>
-      <p class="note" style="margin-top:8px">성벽 위 식물 높이는 성벽 윗면을 기준으로 잽니다(2026-10-28 보정). 이 성벽은 나무가 거의 없어 수목 항은 0에 가깝습니다. 1구역과 7구역의 연차는 점수 차가 작아 현장 확인으로 최종 정합니다.</p>
+      <p class="note" style="margin-top:8px">성벽 위 식물 높이는 성벽 윗면을 기준으로 잽니다(2026-10-28 보정). 이 성벽은 나무가 거의 없어 수목 항은 0에 가깝습니다. * 4구역과 7구역의 연차는 점수 차가 작아 현장 확인 뒤 확정합니다.</p>
+      <p class="note" style="margin-top:8px">2026-12-24 돌과 식생을 가르는 기준을 다시 맞추고 마른 덩굴까지 넣어 값을 고쳤습니다. 비율은 구역마다 90점을 사진에서 판독한 값이고, 식생 비율의 오차는 ±5~10%p입니다(95% 범위).</p>
     </div>
     <div class="tw">
       <table>
         <thead><tr><th>구역</th><th>식생</th><th>덩굴</th><th>위험도</th><th>배분</th></tr></thead>
         <tbody>
-          <tr><td>6</td><td class="n">95.7%</td><td class="n">18.0%</td><td class="n">0.535</td><td><span class="yr" style="background:var(--y1)">1년차</span></td></tr>
-          <tr><td>5</td><td class="n">85.8%</td><td class="n">23.4%</td><td class="n">0.504</td><td><span class="yr" style="background:var(--y1)">1년차</span></td></tr>
-          <tr><td>4</td><td class="n">69.1%</td><td class="n">18.7%</td><td class="n">0.402</td><td><span class="yr" style="background:var(--y1)">1년차</span></td></tr>
-          <tr><td>7</td><td class="n">77.6%</td><td class="n">4.2%</td><td class="n">0.401</td><td><span class="yr" style="background:var(--y1)">1년차</span></td></tr>
-          <tr><td>1</td><td class="n">67.4%</td><td class="n">2.0%</td><td class="n">0.343</td><td><span class="yr" style="background:var(--y2)">2년차</span></td></tr>
-          <tr><td>3</td><td class="n">50.6%</td><td class="n">4.5%</td><td class="n">0.267</td><td><span class="yr" style="background:var(--y3)">3년차</span></td></tr>
-          <tr><td>2</td><td class="n">47.4%</td><td class="n">3.8%</td><td class="n">0.248</td><td><span class="yr" style="background:var(--y3)">3년차</span></td></tr>
+          <tr><td>6</td><td class="n">92%</td><td class="n">75%</td><td class="n">0.69</td><td><span class="yr" style="background:var(--y1)">1년차</span></td></tr>
+          <tr><td>5</td><td class="n">79%</td><td class="n">73%</td><td class="n">0.62</td><td><span class="yr" style="background:var(--y1)">1년차</span></td></tr>
+          <tr><td>4</td><td class="n">65%</td><td class="n">55%</td><td class="n">0.49</td><td><span class="yr" style="background:var(--y1)">1년차*</span></td></tr>
+          <tr><td>7</td><td class="n">65%</td><td class="n">41%</td><td class="n">0.44</td><td><span class="yr" style="background:var(--y2)">2년차*</span></td></tr>
+          <tr><td>3</td><td class="n">35%</td><td class="n">17%</td><td class="n">0.23</td><td><span class="yr" style="background:var(--y3)">3년차</span></td></tr>
+          <tr><td>1</td><td class="n">41%</td><td class="n">1%</td><td class="n">0.21</td><td><span class="yr" style="background:var(--y3)">3년차</span></td></tr>
+          <tr><td>2</td><td class="n">28%</td><td class="n">5%</td><td class="n">0.15</td><td><span class="yr" style="background:var(--y3)">3년차</span></td></tr>
         </tbody>
       </table>
       <p class="note" style="margin-top:8px">공식 7개 관리구역을 위험도순으로 정렬했습니다. 성벽 중심선 ±3 m 띠 기준입니다.</p>
@@ -570,14 +580,14 @@ table.v4tb .yr{display:inline-block;width:.62em;height:.62em;border-radius:50%;m
 <script>
 /* ---------- 정사·분석 지도 (모듈과 무관하게 바로 동작) ---------- */
 const SITES=[
- {id:0,file:'site00',title:'전체 범위',note:'성벽 중심선 639 m를 공식 1~7구역으로 나눴습니다. 연차 배분 레이어에서 구역과 연차를 확인하세요.',size:[652,346],px:[1600,850],layers:['priority','class','ndvi','false','chm'],stats:[['1년차','4~7구역 · 309 m'],['2년차','1구역 · 111 m'],['3년차','2·3구역 · 220 m']]},
- {id:1,file:'zone1',title:'1구역 · 2년차',note:'포구 쪽 서측 성벽. 바깥면을 따라 마른 초본 띠가 있습니다.',size:[104,94],px:[1800,1619],stats:[['연차','2년차'],['위험도','0.343'],['길이','111.1 m'],['식생피복률','67.4%'],['덩굴 추정','2.0%'],['수목','0.0%'],['띠 면적','666 m²']]},
- {id:2,file:'zone2',title:'2구역 · 3년차',note:'북측 모서리를 돌아 내려오는 성벽. 바깥이 암반이라 식생이 가장 적습니다.',size:[96,98],px:[1762,1800],stats:[['연차','3년차'],['위험도','0.248'],['길이','129.9 m'],['식생피복률','47.4%'],['덩굴 추정','3.8%'],['수목','0.1%'],['띠 면적','778 m²']]},
- {id:3,file:'zone3',title:'3구역 · 3년차',note:'동쪽으로 꺾인 뒤 곧게 뻗는 구간. 비교적 양호합니다.',size:[101,71],px:[1800,1267],stats:[['연차','3년차'],['위험도','0.267'],['길이','89.6 m'],['식생피복률','50.6%'],['덩굴 추정','4.5%'],['수목','0.0%'],['띠 면적','537 m²']]},
- {id:4,file:'zone4',title:'4구역 · 1년차',note:'비닐하우스 앞부터. 중간(약 380~400 m 지점)에 덩굴이 몰려 있습니다.',size:[124,81],px:[1800,1186],stats:[['연차','1년차'],['위험도','0.402'],['길이','116.2 m'],['식생피복률','69.1%'],['덩굴 추정','18.7%'],['수목','0.2%'],['띠 면적','697 m²']]},
- {id:5,file:'zone5',title:'5구역 · 1년차',note:'덩굴 추정 비율이 가장 높은 구역입니다.',size:[84,33],px:[1800,699],stats:[['연차','1년차'],['위험도','0.504'],['길이','64.2 m'],['식생피복률','85.8%'],['덩굴 추정','23.4%'],['수목','2.4%'],['띠 면적','385 m²']]},
- {id:6,file:'zone6',title:'6구역 · 1년차',note:'위험도 1위. 담 대부분이 식생에 덮여 있습니다.',size:[89,45],px:[1800,916],stats:[['연차','1년차'],['위험도','0.535'],['길이','70.8 m'],['식생피복률','95.7%'],['덩굴 추정','18.0%'],['수목','1.0%'],['띠 면적','425 m²']]},
- {id:7,file:'zone7',title:'7구역 · 1년차',note:'동쪽 마을 앞 끝 구간.',size:[75,47],px:[1800,1122],stats:[['연차','1년차'],['위험도','0.401'],['길이','57.5 m'],['식생피복률','77.6%'],['덩굴 추정','4.2%'],['수목','0.0%'],['띠 면적','345 m²']]},
+ {id:0,file:'site00',title:'전체 범위',note:'성벽 중심선 639 m를 공식 1~7구역으로 나눴습니다. 연차 배분 레이어에서 구역과 연차를 확인하세요.',size:[652,346],px:[1600,850],layers:['priority','class','ndvi','false','chm'],stats:[['1년차','4*·5·6구역 · 251 m'],['2년차','7구역* · 58 m'],['3년차','1~3구역 · 331 m'],['*','현장 확인 뒤 확정']]},
+ {id:1,file:'zone1',title:'1구역 · 3년차',note:'포구 쪽 서측 성벽. 바깥면을 따라 마른 초본 띠가 있습니다.',size:[104,94],px:[1800,1619],stats:[['연차','3년차'],['위험도','0.21'],['길이','111.1 m'],['식생피복률','41%'],['덩굴 추정','1%'],['수목','0%'],['띠 면적','666 m²']]},
+ {id:2,file:'zone2',title:'2구역 · 3년차',note:'북측 모서리를 돌아 내려오는 성벽. 바깥이 암반이라 식생이 가장 적습니다.',size:[96,98],px:[1762,1800],stats:[['연차','3년차'],['위험도','0.15'],['길이','129.9 m'],['식생피복률','28%'],['덩굴 추정','5%'],['수목','0%'],['띠 면적','778 m²']]},
+ {id:3,file:'zone3',title:'3구역 · 3년차',note:'동쪽으로 꺾인 뒤 곧게 뻗는 구간. 비교적 양호합니다.',size:[101,71],px:[1800,1267],stats:[['연차','3년차'],['위험도','0.23'],['길이','89.6 m'],['식생피복률','35%'],['덩굴 추정','17%'],['수목','0%'],['띠 면적','537 m²']]},
+ {id:4,file:'zone4',title:'4구역 · 1년차*',note:'비닐하우스 앞부터. 중간(약 380~400 m 지점)에 덩굴이 몰려 있습니다.',size:[124,81],px:[1800,1186],stats:[['연차','1년차 (현장 확인 뒤 확정)'],['위험도','0.49'],['길이','116.2 m'],['식생피복률','65%'],['덩굴 추정','55%'],['수목','0%'],['띠 면적','697 m²']]},
+ {id:5,file:'zone5',title:'5구역 · 1년차',note:'6구역과 함께 덩굴이 가장 많은 구역입니다.',size:[84,33],px:[1800,699],stats:[['연차','1년차'],['위험도','0.62'],['길이','64.2 m'],['식생피복률','79%'],['덩굴 추정','73%'],['수목','2%'],['띠 면적','385 m²']]},
+ {id:6,file:'zone6',title:'6구역 · 1년차',note:'위험도 1위. 담 대부분이 식생에 덮여 있습니다.',size:[89,45],px:[1800,916],stats:[['연차','1년차'],['위험도','0.69'],['길이','70.8 m'],['식생피복률','92%'],['덩굴 추정','75%'],['수목','1%'],['띠 면적','425 m²']]},
+ {id:7,file:'zone7',title:'7구역 · 2년차*',note:'동쪽 마을 앞 끝 구간.',size:[75,47],px:[1800,1122],stats:[['연차','2년차 (현장 확인 뒤 확정)'],['위험도','0.44'],['길이','57.5 m'],['식생피복률','65%'],['덩굴 추정','41%'],['수목','0%'],['띠 면적','345 m²']]},
 ];
 SITES.forEach(s=>{if(!s.layers)s.layers=['priority','class','ndvi','false','chm']});
 const LN={priority:'연차 배분',class:'석재·식생 분류',ndvi:'NDVI',false:'근적외 위색',chm:'식생 높이'};
@@ -613,7 +623,7 @@ function renderMap(){
  const fn=k=>'map/site'+f2(s.id)+'_'+k+'.jpg';
  $('imgA').src=fn('rgb');$('imgB').src=fn(lay);$('tagB').textContent=LN[lay];
  $('siteTitle').textContent=s.title;$('siteNote').textContent=s.note+' 이미지 폭 '+s.size[0]+' m, 1픽셀 ≈ '+(s.size[0]/s.px[0]*100).toFixed(1)+' cm.';
- $('siteStats').innerHTML=(s.stats||[['공식 구역','7개'],['성벽 중심선','639 m'],['성벽 띠 식생','67.2%']]).map(r=>'<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>').join('');
+ $('siteStats').innerHTML=(s.stats||[['공식 구역','7개'],['성벽 중심선','639 m'],['성벽 띠 식생','54%']]).map(r=>'<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>').join('');
  $('legend').innerHTML=LEG[lay];
  $('siteChips').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===cur));
  const lc=$('layChips');lc.innerHTML='';s.layers.forEach(k=>{const b=document.createElement('button');b.textContent=LN[k];b.setAttribute('aria-pressed',k===lay);b.onclick=()=>{lay=k;renderMap()};lc.appendChild(b)});
@@ -730,7 +740,7 @@ if(!$('p-gs').hidden)applyGS();
 <section class="v4" id="veg">
   <p class="eyebrow">드론 식생 분석</p>
   <h2>돌담처럼 보여도, 이미 식생이 덮고 있습니다</h2>
-  <p class="lede">눈으로 보면 돌벽입니다. 그런데 근적외선으로 다시 보면 성벽 대부분이 이미 풀과 덩굴에 덮여 있습니다.
+  <p class="lede">눈으로 보면 돌벽입니다. 그런데 근적외선으로 다시 보면 성벽 띠의 절반가량이 풀과 덩굴에 덮여 있습니다. 동쪽 4~7구역은 4분의 3이 덮였습니다.
      그래서 <b>어디부터 정비할지</b>를 느낌이 아니라 데이터로 정했습니다.</p>
   <p class="key">성벽 중심선 <b>639 m</b>를 따라 양옆 <b>3 m</b> 띠를 분석해, 공식 7개 관리구역을
      <b>1 · 2 · 3년차</b>로 나눴습니다. 아래 단추를 차례로 눌러 보시면 어떻게 나왔는지 보실 수 있습니다.</p>
@@ -747,7 +757,7 @@ if(!$('p-gs').hidden)applyGS();
 <div class="v4nav"><button type="button" data-i="0" aria-pressed="true">① 일반 사진</button><button type="button" data-i="1" aria-pressed="false">② NDVI 식생지수</button><button type="button" data-i="2" aria-pressed="false">③ 석재 · 식생 분류</button><button type="button" data-i="3" aria-pressed="false">④ 1 · 2 · 3년차 관리 배분</button></div>
 <div class="v4stage"><img src="veg/b1.webp" alt="세트 2 — 4 ~ 6구역 확대 (가장 심한 구간) — ① 일반 사진" class="on" loading="lazy"><img src="veg/b2.webp" alt="세트 2 — 4 ~ 6구역 확대 (가장 심한 구간) — ② NDVI 식생지수" class="" loading="lazy"><img src="veg/b3.webp" alt="세트 2 — 4 ~ 6구역 확대 (가장 심한 구간) — ③ 석재 · 식생 분류" class="" loading="lazy"><img src="veg/b4.webp" alt="세트 2 — 4 ~ 6구역 확대 (가장 심한 구간) — ④ 1 · 2 · 3년차 관리 배분" class="" loading="lazy"><a class="v4big" href="veg/b1.webp" target="_blank" rel="noopener">⤢ 크게 보기</a></div>
 <p class="v4cap"><b>드론 사진(RGB)</b>으로 보면 돌담과 풀이 섞여 있어, 어디가 얼마나 덮였는지 눈으로는 알기 어렵습니다.</p>
-<p class="v4hint">1년차로 묶인 구간입니다. 빨강이 덩굴 추정입니다.</p>
+<p class="v4hint">1년차로 묶인 구간입니다. 4구역은 현장 확인 뒤 확정합니다. 빨강이 덩굴 추정(마른 덩굴 포함)입니다.</p>
 </figure>
 
   <p class="eyebrow">연차 배분</p>
@@ -756,7 +766,7 @@ if(!$('p-gs').hidden)applyGS();
     <div>
       <table class="v4tb">
         <thead><tr><th>연차</th><th>구역</th><th>성벽 길이</th><th>식생</th><th>덩굴 추정</th></tr></thead>
-        <tbody><tr class="y1"><td><span class="yr"></span>1년차</td><td>4 ~ 7구역</td><td>309 m</td><td>80.3%</td><td>16.8%</td></tr><tr class="y2"><td><span class="yr"></span>2년차</td><td>1구역 · 포구 쪽 서측 성벽</td><td>111 m</td><td>67.4%</td><td>2.0%</td></tr><tr class="y3"><td><span class="yr"></span>3년차</td><td>2 · 3구역</td><td>220 m</td><td>48.7%</td><td>4.1%</td></tr></tbody>
+        <tbody><tr class="y1"><td><span class="yr"></span>1년차</td><td>4* ~ 6구역</td><td>251 m</td><td>77%</td><td>65%</td></tr><tr class="y2"><td><span class="yr"></span>2년차</td><td>7구역* · 동쪽 마을 앞</td><td>58 m</td><td>65%</td><td>41%</td></tr><tr class="y3"><td><span class="yr"></span>3년차</td><td>1 ~ 3구역</td><td>331 m</td><td>34%</td><td>7%</td></tr></tbody>
       </table>
       <p class="v4note">같은 연차는 서로 붙어 있는 구역끼리 묶어, 인원이 한 곳에서 이어서 작업할 수 있게 했습니다.
          해마다 상 · 하반기에 같은 방식으로 촬영하면 정비 전후 변화를 같은 기준으로 비교할 수 있습니다.</p>
@@ -815,7 +825,7 @@ if(!$('p-gs').hidden)applyGS();
       <tr><td>돌출 높이</td><td><b>0.5 m 이상</b></td><td>성벽 꼭대기의 90%가 0.76 m 넘게 솟았고, 성벽 3 m 밖 지면은 99%가 0.85 m 아래. 두 분포가 갈리는 지점</td></tr>
       <tr><td>연속 길이</td><td><b>10 m 이상</b></td><td>해안 암반 덩이·돌무더기를 떨어낸다. 5 m로 두면 성벽 밖 오검출이 약 3배</td></tr>
       <tr><td>상부 폭 <span style="color:var(--mute)">(참고)</span></td><td><b>중앙값 1.15 m</b> (중간 50%: 0.95~1.45 m)</td><td>성벽 0.5 m 간격 1,279개 단면에서 꼭대기 15 cm 안쪽 폭</td></tr>
-      <tr><td>식생</td><td><b>떼어내지 않고 겹쳐 본다</b></td><td>먼저 떼어내면 덮인 성벽까지 지워져 검출률이 14%로 떨어진다</td></tr>
+      <tr><td>식생</td><td><b>떼어내지 않고 겹쳐 본다</b></td><td>먼저 떼어내면 덮인 성벽까지 지워져 검출률이 97%에서 61%로 떨어진다</td></tr>
     </tbody>
   </table>
   <p class="v4note">이 숫자들은 문헌값이 아니라 <b>우리 측정분에서 만든 값</b>입니다. 지역마다 축조 양식이 달라 전역 임계값을 정한 문헌이 사실상 없습니다.
@@ -853,8 +863,8 @@ if(!$('p-gs').hidden)applyGS();
   </figure>
 
   <h3>식물이 덮은 구간은 높이를 믿을 수 없습니다</h3>
-  <p class="rbody">성벽 꼭대기의 절반 이상이 풀과 덩굴에 덮여 있습니다. 식물을 지우고 빈 자리를 양옆으로 이어 메우면 성벽이 낮아집니다.
-     우리 측정분에서 덮인 폭이 2 m를 넘는 곳은 꼭대기가 중앙값 약 20 cm, 5 m를 넘는 곳은 약 50 cm 낮아졌고, 일부는 성벽이 통째로 사라졌습니다.
+  <p class="rbody">성벽 윗면의 40%가 풀과 덩굴에 덮여 있습니다. 서쪽 255 m는 거의 드러나 있고, 그 뒤 동쪽은 3분의 2가 덮여 있습니다. 식물을 지우고 빈 자리를 양옆으로 이어 메우면 성벽이 낮아집니다.
+     우리 측정분에서 덮인 폭이 2 m를 넘는 곳은 꼭대기가 중앙값 약 15 cm, 5 m를 넘는 곳은 약 24 cm 낮아졌고, 일부는 성벽이 통째로 사라졌습니다.
      그래서 위 판정은 식물을 지우지 않은 표면모형에서 합니다. 대신 덮인 구간의 높이는 식물 윗면까지 잰 값이라 실제 돌보다 높게 나올 수 있습니다.
      어느 쪽이든 <b>덮인 구간의 실제 돌 높이와 체적은 공중 사진만으로는 알 수 없습니다.</b></p>
   <p class="rbody">그런 구간은 <b>지상 라이다로 따로 재어 보완합니다.</b> 공중에서 보이지 않는 옆면을 지상에서 재어 같은 좌표계로 합칩니다.
@@ -965,7 +975,7 @@ if(!$('p-gs').hidden)applyGS();
   if(typeof LEG==='undefined') return;
   var more={
     priority:'<div class="legnote">위험도(식생 0.5 + 덩굴 추정 0.3 + 수목 0.2)로 공식 7개 구역을 1·2·3년차로 나눴습니다. 같은 연차는 붙어 있는 구역끼리 묶었습니다.</div>',
-    class:'<div class="legnote">NDVI와 높이로 픽셀을 다섯 갈래로 나눈 지도입니다. 성벽을 벌리는 <b>덩굴 추정</b>이 붉게 표시됩니다.</div>',
+    class:'<div class="legnote">근적외선·색·거칠기·높이로 픽셀을 다섯 갈래로 나눈 지도입니다. 성벽을 벌리는 <b>덩굴 추정</b>(마른 덩굴 포함)이 붉게 표시됩니다.</div>',
     ndvi:'<div class="legnote">(근적외 − 적색) ÷ (근적외 + 적색). <b>잎이 많고 건강할수록 초록</b>, 돌·모래는 가운데, 물은 음수입니다.</div>',
     'false':'<div class="legnote">근적외를 빨강 자리에 넣어 만든 그림. 사람 눈에 안 보이는 <b>근적외를 강하게 되쏘는 식물이 붉게</b> 드러납니다.</div>',
     chm:'<div class="legnote">표면 높이(DSM)에서 땅 높이(DTM)를 뺀 값. <b>풀인지 덤불인지 나무인지</b>를 높이로 가릅니다.</div>'};
@@ -1073,7 +1083,7 @@ if(!$('p-gs').hidden)applyGS();
 
 /* ── 드론 식생 분석 — 단계 전환 · 구역 비교 ── */
 (function(){
-  var CAP = ["<b>드론 사진(RGB)</b>으로 보면 돌담과 풀이 섞여 있어, 어디가 얼마나 덮였는지 눈으로는 알기 어렵습니다.", "<b>멀티스펙트럴 카메라의 근적외선</b>으로 엽록소가 있는 곳만 초록으로 드러냅니다. 살아 있는 잎만 골라 셀 수 있습니다.", "돌(회색) · 풀(연두) · <b>덩굴 추정(빨강)</b> · 나무(진초록)로 자동으로 나눴습니다. 덩굴은 돌 틈에서 굵어지며 돌을 벌려 성벽을 무너뜨립니다.", "공식 <b>7개 관리구역</b>마다 식생 비율을 계산해, 가장 심한 곳부터 1년차로 묶었습니다."];
+  var CAP = ["<b>드론 사진(RGB)</b>으로 보면 돌담과 풀이 섞여 있어, 어디가 얼마나 덮였는지 눈으로는 알기 어렵습니다.", "<b>멀티스펙트럴 카메라의 근적외선</b>으로 엽록소가 있는 곳만 초록으로 드러냅니다. 살아 있는 잎만 골라 셀 수 있습니다.", "돌(회색) · 풀(연두) · <b>덩굴 추정(빨강)</b> · 나무(진초록)로 자동으로 나눴습니다. 덩굴은 돌 틈에서 굵어지며 돌을 벌려 성벽을 무너뜨립니다.", "공식 <b>7개 관리구역</b>마다 식생 비율을 계산해, 가장 심한 곳부터 1년차로 묶었습니다. * 표시한 4·7구역은 현장 확인 뒤 확정합니다."];
   document.querySelectorAll('.v4step').forEach(function(fig){
     var btns = fig.querySelectorAll('.v4nav button'),
         imgs = fig.querySelectorAll('.v4stage img'),
@@ -1090,17 +1100,17 @@ if(!$('p-gs').hidden)applyGS();
     });
   });
 
-  var Z = {"1": {"year": 2, "veg": 0.674, "vine": 0.0201, "tree": 0.0, "grass": 0.6539, "stone": 0.326, "length": 111.1, "area": 666.4}, "2": {"year": 3, "veg": 0.4742, "vine": 0.0375, "tree": 0.0008, "grass": 0.4359, "stone": 0.5173, "length": 129.9, "area": 778.4}, "3": {"year": 3, "veg": 0.5065, "vine": 0.0455, "tree": 0.0001, "grass": 0.4608, "stone": 0.4898, "length": 89.6, "area": 537.4}, "4": {"year": 1, "veg": 0.6914, "vine": 0.1868, "tree": 0.0025, "grass": 0.5021, "stone": 0.3085, "length": 116.2, "area": 697.0}, "5": {"year": 1, "veg": 0.858, "vine": 0.2343, "tree": 0.0243, "grass": 0.5994, "stone": 0.1418, "length": 64.2, "area": 385.0}, "6": {"year": 1, "veg": 0.9573, "vine": 0.18, "tree": 0.01, "grass": 0.7673, "stone": 0.0426, "length": 70.8, "area": 424.7}, "7": {"year": 1, "veg": 0.776, "vine": 0.0417, "tree": 0.0, "grass": 0.7343, "stone": 0.2239, "length": 57.5, "area": 345.1}}, cmp = document.getElementById('v4cmp');
+  var Z = {"1": {"year": 3, "veg": 0.41, "vine": 0.01, "tree": 0.0, "grass": 0.4, "stone": 0.59, "length": 111.1, "area": 666.4}, "2": {"year": 3, "veg": 0.28, "vine": 0.05, "tree": 0.0, "grass": 0.23, "stone": 0.72, "length": 129.9, "area": 778.4}, "3": {"year": 3, "veg": 0.35, "vine": 0.17, "tree": 0.0, "grass": 0.18, "stone": 0.65, "length": 89.6, "area": 537.4}, "4": {"year": 1, "veg": 0.65, "vine": 0.55, "tree": 0.0, "grass": 0.1, "stone": 0.35, "length": 116.2, "area": 697.0}, "5": {"year": 1, "veg": 0.79, "vine": 0.73, "tree": 0.02, "grass": 0.04, "stone": 0.21, "length": 64.2, "area": 385.0}, "6": {"year": 1, "veg": 0.92, "vine": 0.75, "tree": 0.01, "grass": 0.16, "stone": 0.08, "length": 70.8, "area": 424.7}, "7": {"year": 2, "veg": 0.65, "vine": 0.41, "tree": 0.0, "grass": 0.24, "stone": 0.35, "length": 57.5, "area": 345.1}}, cmp = document.getElementById('v4cmp');
   if(!cmp) return;
   var tw = document.getElementById('v4tw'), kn = document.getElementById('v4kn'),
       ia = document.getElementById('v4a'), ib = document.getElementById('v4b'),
       num = document.getElementById('v4num'), btns = document.querySelectorAll('.v4zb button');
-  function pct(v){ return (v*100).toFixed(1) + '%'; }
+  function pct(v){ return (v*100).toFixed(0) + '%'; }
   function show(n){
     var z = Z[n]; if(!z) return;
     ia.src = 'veg/z'+n+'_class.webp'; ib.src = 'veg/z'+n+'_rgb.webp';
     btns.forEach(function(b){ b.setAttribute('aria-pressed', +b.dataset.z===n); });
-    num.innerHTML = '<span class="big">'+z.year+'년차</span>'
+    num.innerHTML = '<span class="big">'+z.year+'년차'+(n===4||n===7?'*':'')+'</span>'+(n===4||n===7?'<small>* 현장 확인 뒤 확정</small>':'')
       + '<dl><dt>성벽 길이</dt><dd>'+z.length.toFixed(0)+' m</dd>'
       + '<dt>분석 면적</dt><dd>'+z.area.toFixed(0)+' m²</dd>'
       + '<dt>식생이 덮은 비율</dt><dd>'+pct(z.veg)+'</dd>'

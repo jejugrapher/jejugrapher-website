@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>별도환해장성 정기 점검 — 돌성벽 639 m의 이상을 찾아 표시한 점검 화면 | 제주그래퍼</title>
+<meta name="description" content="드론으로 찍은 별도환해장성 639 m를 길게 펴서 살펴볼 자리 46곳을 표시했습니다. 먼저 확인할 곳, 덩굴을 걷고 볼 곳, 다음 촬영과 비교할 곳을 사진과 함께 봅니다.">
+<link rel="canonical" href="https://jejugrapher.com/spatial/whanhae-wall/inspection/">
+<meta property="og:title" content="별도환해장성 정기 점검"><meta property="og:description" content="돌성벽 639 m에서 살펴볼 자리 46곳을 사진과 함께 봅니다."><meta property="og:image" content="https://jejugrapher.com/spatial/whanhae-wall/inspection/og.jpg"><meta property="og:type" content="website">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"></head><body>
+<header><div><h1>별도환해장성 정기 점검</h1><p id="lead"></p></div>
+<nav role="tablist"><button role="tab" id="tab-now" aria-selected="true" aria-controls="now">이번 점검</button><button role="tab" id="tab-cmp" aria-selected="false" aria-controls="cmp">시기 비교</button><button id="csv">점검표 내려받기</button></nav></header>
+<section id="stage" aria-label="성벽을 길게 편 띠">
+ <div id="over"><img src="img/wall_all.jpg" alt=""><svg id="ov" preserveAspectRatio="none"></svg><div id="ovm"></div><div id="win"></div></div>
+ <div id="ends"><span>동쪽 끝 639 m</span><span id="hint">바다에서 마주 본 성벽. 끌어서 옮기고, 표시를 누르면 그 자리로 갑니다</span><span>서쪽 끝 0 m</span></div>
+ <div id="strip" tabindex="0" aria-label="편 성벽. 좌우 화살표로 이동"><div id="track"><div id="top"></div><div id="lanes"></div><div id="wall"></div><div id="sel"></div></div></div>
+</section>
+<main id="now" role="tabpanel" aria-labelledby="tab-now">
+ <section id="mapbox" aria-label="정사영상 지도"><div id="map"><div id="pane"></div><svg id="ml"></svg><div id="mk"></div></div>
+  <div id="north">북쪽이 위</div><div id="zoom"><button id="zi" aria-label="확대">+</button><button id="zo" aria-label="축소">−</button><button id="za">전체</button></div></section>
+ <section id="detail" aria-live="polite"></section>
+ <section id="list"><div id="filt" role="group" aria-label="판단으로 거르기"></div><ol id="rows"></ol></section>
+</main>
+<main id="cmp" role="tabpanel" aria-labelledby="tab-cmp" hidden></main>
+<footer><div id="rule"></div><p class="fine">위치는 촬영 기준에서 수평 약 0.8 m 옮겨져 있어 측량 성과로 쓰지 않습니다.</p><p class="by"><a href="../" style="color:inherit">별도환해장성 디지털 트윈으로</a> · <a href="/inquiry.html" style="color:inherit">점검 문의</a> · <a href="/" style="color:inherit">제주그래퍼</a></p></footer>
+<script src="data.js"></script><script src="app.js"></script></body></html>
