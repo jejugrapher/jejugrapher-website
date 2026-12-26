@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>고스란 제주 웹 체험판 — 웹에서 바로 해 보기 | 제주그래퍼</title>
+<meta name="description" content="제주를 실제와 똑같이 만든 오픈월드 게임 고스란 제주. 관덕정·목관아, 안덕계곡, 만장굴, 민속자연사박물관을 웹에서 바로 걸어 봅니다.">
+<link rel="canonical" href="https://jejugrapher.com/story/gosran-jeju-web/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://jejugrapher.com/story/gosran-jeju-web/">
+<meta property="og:title" content="고스란 제주 웹 체험판 — 웹에서 바로 해 보기">
+<meta property="og:description" content="제주를 실제와 똑같이 만든 오픈월드 게임 고스란 제주. 관덕정·목관아, 안덕계곡, 만장굴, 민속자연사박물관을 웹에서 바로 걸어 봅니다.">
+<meta property="og:image" content="https://jejugrapher.com/story/gosran-jeju-web/img/og.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="고스란 제주 GOSRAN JEJU"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://jejugrapher.com/story/gosran-jeju-web/img/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F4EF;--paper:#FFFDF8;--navy:#1F3A5F;--deep:#0F1B2E;--dawn:#1C2E4A;--terra:#C97B5B;--ink:#2C2825;--line:#E3DCCE;--mute:#6E675E;
+--green:#9DB86A;--red:#C8443C;--yellow:#F1C84B;
+--serif:"Gowun Batang","Noto Serif KR",serif;--sans:"IBM Plex Sans KR","Apple SD Gothic Neo",sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font:400 1.02rem/1.85 var(--sans);background:var(--bg);color:var(--ink);word-break:keep-all;overflow-wrap:break-word}
+a{color:inherit} img{display:block;max-width:100%}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.35}
+.wrap{width:min(1080px,100% - 2rem);margin-inline:auto}
+nav{position:sticky;top:0;z-index:20;background:rgba(246,244,239,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.navin{height:58px;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.logo{font-family:var(--serif);font-weight:700;font-size:18px;letter-spacing:2px;color:var(--navy);text-decoration:none}
+.back{font-size:14px;text-decoration:none;color:var(--mute)} .back:hover{color:var(--terra)}
+.hero{position:relative;isolation:isolate;min-height:min(80svh,740px);display:flex;align-items:flex-end;color:#F4F6FA;background:linear-gradient(180deg,#0F1B2E 0%,#1C2E4A 55%,#3A4E6E 100%);overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,18,32,.05) 0%,rgba(10,18,32,.12) 45%,rgba(10,18,32,.86) 100%)}
+.hero .wrap{padding:6rem 0 3rem}
+.eyebrow{font-size:13px;letter-spacing:.14em;color:#C9D8EE;margin-bottom:.6rem}
+.hero h1{font-size:clamp(2.1rem,6vw,3.6rem);margin-bottom:1rem}
+.hero p{max-width:640px;font-size:1.05rem;color:#E4EAF3}
+section{padding:3.6rem 0}
+.night{background:var(--deep);color:#E9EDF5}
+.dawn{background:var(--dawn);color:#E9EDF5}
+.kicker{font-size:12px;letter-spacing:.16em;color:var(--terra);margin-bottom:.4rem}
+.night .kicker,.dawn .kicker{color:#F3C77A}
+h2{font-size:clamp(1.5rem,3.6vw,2.1rem);margin-bottom:1.1rem}
+p+p{margin-top:.8rem}
+.vid{position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.sns{display:flex;flex-wrap:wrap;gap:10px;margin-top:1rem}
+.snsbtn{display:inline-block;padding:.55rem 1.1rem;border:1px solid rgba(243,217,164,.55);border-radius:999px;color:#F3D9A4;text-decoration:none;font-size:.92rem}
+.snsbtn:hover{background:rgba(243,217,164,.12)}
+.vcap{margin-top:.9rem;font-size:.92rem;color:#AFB8CC}
+.story p{max-width:720px}
+.cast{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:1.4rem}
+.cast div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:1.1rem 1.2rem;border-top:4px solid var(--c,var(--navy))}
+.cast b{display:block;font-family:var(--serif);font-size:1.08rem;margin-bottom:.3rem;color:var(--navy)}
+.cast span{font-size:.93rem;color:var(--mute);line-height:1.7;display:block}
+.motifs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:1.4rem}
+.motifs div{border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:1rem 1.05rem}
+.motifs b{display:block;font-family:var(--serif);font-size:1rem;margin-bottom:.3rem;color:#F3D9A4}
+.motifs span{font-size:.9rem;color:#C9D2E2;line-height:1.7;display:block}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:1.6rem}
+.gal img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}
+.lyr{white-space:pre-line;font-family:var(--serif);font-size:1.02rem;line-height:2;color:#DCE3F0;max-width:520px}
+footer{padding:2.4rem 0 3rem;text-align:center;font-size:.88rem;color:var(--mute);border-top:1px solid var(--line)}
+footer a{color:var(--navy)}
+@media (max-width:760px){ .gal{grid-template-columns:repeat(2,1fr)} .motifs{grid-template-columns:1fr} }
+@media (max-width:560px){ .cast{grid-template-columns:1fr} }
+html:lang(ja) body,html:lang(zh) body{word-break:normal}
+.shorts{display:grid;grid-template-columns:repeat(2,minmax(0,300px));gap:16px;margin-top:1.2rem}
+.shorts .vid{aspect-ratio:9/16}
+@media(max-width:640px){.shorts .snsbtn{padding:.5rem .75rem;font-size:.8rem;white-space:nowrap}}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:1.2rem}
+.facts div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem}
+.facts b{display:block;font-family:var(--serif);font-size:1.25rem;color:var(--navy)}
+.src{margin-top:1.4rem;font-size:.88rem;color:var(--mute)} .src li{margin-left:1.1rem}
+.navin{padding-right:min(132px,36vw)}
+.vid.first{background:#000 url(img/cover.jpg) center/cover}
+.slot{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#AFB8CC}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:1.4rem}
+.wide{margin-top:1.4rem}.wide img{width:100%;border-radius:12px}.wide+.cast{margin-top:14px}
+.vcap b{color:#F3D9A4;font-weight:500}
+.pair img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px}
+.cast.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cast.three+.pair,.pair+.cast.three{margin-top:14px}
+.spots{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin-top:1rem}
+.spots li{counter-increment:s;position:relative;padding:.85rem 0 .85rem 2.6rem;border-top:1px solid rgba(255,255,255,.16)}
+.spots li::before{content:counter(s);position:absolute;left:.2rem;top:.8rem;font-family:var(--serif);font-size:1.25rem;color:#F3C77A}
+.spots b{display:block;font-family:var(--serif);color:#F3D9A4}.spots span{display:block;font-size:.93rem;line-height:1.7;color:#C9D2E2}
+h3{font-size:1.15rem;margin-top:1.8rem}
+.faces{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;margin-top:1.4rem}
+.faces figure img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px}
+.faces figcaption{font-size:.86rem;line-height:1.45;margin-top:.4rem;text-align:center;color:var(--mute)}
+.cmp figcaption{margin-top:.4rem;font-size:.9rem;color:var(--mute)}
+.hero{display:block;min-height:0;background:var(--deep)}
+.hero img{position:static;height:auto;aspect-ratio:16/9;max-height:72svh;object-position:50% 60%}
+.hero::after{display:none}
+.hero .wrap{padding:2rem 0 2.6rem}
+@media (min-width:861px){html:lang(ko) .faces{display:none}}
+.shorts{grid-template-columns:repeat(3,minmax(0,300px))}.shorts.two{grid-template-columns:repeat(2,minmax(0,300px));margin-top:1.6rem}@media (max-width:760px){.shorts,.shorts.two{grid-template-columns:1fr 1fr}}
+.night .cast b{color:#1B2A4A}
+.note{margin-top:1rem;font-size:.9rem;color:var(--mute)}
+.askbtn{display:inline-block;margin-top:1.6rem;padding:.7rem 1.4rem;border-radius:999px;background:var(--navy);color:#fff;text-decoration:none}
+@media (max-width:860px){.faces{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:760px){.gal img:first-child{grid-column:span 2}}
+@media (max-width:640px){.navin{gap:.5rem}.logo{font-size:14px;letter-spacing:1px}.back{font-size:12.5px;white-space:nowrap}.cast.three,.spots,.pair{grid-template-columns:1fr}.faces{gap:8px}.faces figcaption{font-size:.78rem}}
+.dev{display:grid;grid-template-columns:1.25fr 1.1fr .9fr;gap:18px;align-items:end;margin-top:1.6rem}.dev figure{margin:0}.dev img{width:100%;border-radius:14px;display:block;box-shadow:0 10px 30px rgba(0,0,0,.28);border:5px solid #14161b}.dev figcaption b{display:block;font-family:var(--serif);color:#F3D9A4;margin-top:.8rem}.dev figcaption span{display:block;font-size:.93rem;line-height:1.7;color:#C9D2E2}@media (max-width:760px){.dev{grid-template-columns:1fr}.dev figure:last-child img{max-width:70%}}
+.shorts.one{grid-template-columns:minmax(0,320px)!important;justify-content:center}
+.trial{margin-top:22px}.trial a{display:inline-block;padding:14px 26px;background:#F3D9A4;color:#0F1B2E;font-weight:700;text-decoration:none;border-radius:3px}.trial a:hover{background:#fff}.trial small{display:block;margin-top:8px;font-size:.85rem;color:#C9D3E2}
+.whero{position:relative;isolation:isolate;overflow:hidden;background:#0F1B2E;color:#F4F6FA}.whero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;z-index:-2}.whero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,18,32,.9) 0%,rgba(10,18,32,.72) 55%,rgba(10,18,32,.5) 100%),linear-gradient(180deg,rgba(10,18,32,.25) 0%,rgba(10,18,32,.75) 100%)}.whero .one,.whero .eyebrow{text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.whero .wrap{padding:3.4rem 0 3rem}
+.whero h1{font-size:clamp(2.2rem,6.4vw,3.8rem);margin-bottom:.5rem}
+.whero .one{font-size:1.12rem;color:#E4EAF3;max-width:640px}
+.trial{margin-top:22px}.trial a{display:inline-block;padding:16px 30px;background:#F3D9A4;color:#0F1B2E;font-weight:700;font-size:1.08rem;text-decoration:none;border-radius:3px}.trial a:hover{background:#fff}.trial small{display:block;margin-top:9px;font-size:.88rem;color:#C9D3E2;max-width:640px}
+.wplaces{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:26px}
+.wplaces figure img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
+.wplaces figcaption b{display:block;font-family:var(--serif);font-size:1.25rem;margin:12px 0 4px;color:var(--navy)}
+.wplaces figcaption span{font-size:.96rem;color:var(--mute);display:block;line-height:1.75}
+.keys{width:100%;border-collapse:collapse;margin-top:1.2rem;font-size:.97rem}
+.keys th,.keys td{border-bottom:1px solid rgba(255,255,255,.14);padding:.75rem .6rem;text-align:left;vertical-align:top}
+.keys th{width:30%;color:#F3D9A4;font-weight:500;white-space:normal}
+.keys td small{display:block;color:#AFB8CC;font-size:.86rem;margin-top:.15rem}
+.wend{text-align:center}.wend .trial{margin-top:10px}.wend .trial a{background:var(--navy);color:#fff}.wend .trial a:hover{background:var(--deep)}.wend .trial small{margin-inline:auto;color:var(--mute)}
+.wlinks{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:2rem}
+.wlinks a{display:inline-block;padding:11px 20px;border:1px solid var(--navy);color:var(--navy);text-decoration:none;border-radius:3px}
+.wlinks a:hover{background:var(--navy);color:#fff}
+.kwrap{display:flex;flex-direction:column;gap:1.6rem;margin-top:.6rem}.kh{font-size:1.15rem;margin:0 0 .8rem;color:#F3D9A4}
+.kcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.kc{border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:1rem 1.1rem}
+.kc b{display:block;font-family:var(--serif);font-size:1.12rem;color:#fff;margin-bottom:.25rem}
+.kc span{display:block;font-size:1.02rem;color:#F3D9A4}
+.kc small{display:block;font-size:.86rem;color:#AFB8CC;margin-top:.2rem}
+.kmore{margin-top:12px;border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:.2rem 1.1rem}
+.kmore summary{cursor:pointer;padding:.8rem 0;color:#E4EAF3;font-size:.98rem}
+.kmore .keys{margin-top:0}
+.wplaces .ph{position:relative}
+.soon{position:absolute;left:12px;top:12px;background:var(--navy);color:#fff;font-style:normal;font-size:.85rem;padding:.3rem .7rem;border-radius:3px}
+.is-soon img{filter:saturate(.55) brightness(.9)}
+@media (max-width:760px){.kcards{grid-template-columns:repeat(2,minmax(0,1fr))}.kphone{order:-1}.whero::after{background:linear-gradient(180deg,rgba(10,18,32,.55) 0%,rgba(10,18,32,.86) 60%,rgba(10,18,32,.94) 100%)}}
+@media (max-width:760px){.wplaces{grid-template-columns:1fr}.keys th{width:36%}.whero .wrap{padding:2.4rem 0 2.4rem}}
+</style>
+<!-- jg-cardlock -->
+<script>window.JG_CARDLOCK={default:'public'}</script>
+<script src="/cardlock.js" defer></script>
+<!-- /jg-cardlock -->
+<script src="/yt-nocaptions.js" defer></script>
+<!-- jg-visit -->
+<script>(function(){try{var EP='https://script.google.com/macros/s/AKfycbwYW8zN_7UyGnbeYpf3A5hSeSp4GVTc3N3Rj3c28WgnOiAZHVDuovvn4WvN5zHE6_WV/exec';var t=new Date(),day=t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate(),f='0';try{if(localStorage.getItem('jg-vday')!==day){f='1';localStorage.setItem('jg-vday',day);}}catch(e){}var h='';try{h=document.referrer?(new URL(document.referrer).hostname):'';}catch(e){}var u=EP+(EP.indexOf('?')<0?'?':'&')+'mode=hit&u='+f+'&p='+encodeURIComponent(location.pathname)+'&r='+encodeURIComponent(h);try{new Image().src=u;}catch(e){}}catch(e){}})();</script>
+<!-- /jg-visit -->
+<!-- jg-seo -->
+<link rel="canonical" href="https://jejugrapher.com/story/jeju-game/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="JEJUGRAPHER 제주그래퍼"><meta property="og:locale" content="ko_KR"><meta property="og:url" content="https://jejugrapher.com/story/jeju-game/">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="고스란 제주 GOSRAN JEJU | 제주그래퍼"><meta name="twitter:description" content="제주를 실제와 똑같이 만든 게임입니다. 스마트폰, 태블릿, 메타 퀘스트 3용으로도 만들었습니다. 무대는 관덕정과 제주목 관아, 만장굴, 안덕계곡. 직접 플레이할 수 있는 게임으로 제작 중입니다. 제작 제주그래퍼.">
+<!-- /jg-seo -->
+<!-- jg-jsonld -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "제주그래퍼", "item": "https://jejugrapher.com/"}, {"@type": "ListItem", "position": 2, "name": "고스란 제주 GOSRAN JEJU", "item": "https://jejugrapher.com/story/jeju-game/"}]}</script>
+<!-- /jg-jsonld -->
+<style>.g4 .places{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;margin-top:28px}.g4 .places figure img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px}.g4 .places figcaption b{display:block;font-family:var(--serif);font-size:1.25rem;margin:12px 0 4px}.g4 .places figcaption span{color:inherit;opacity:.82;font-size:.95rem}.g4en p{max-width:46em}.glance dl{display:grid;grid-template-columns:9em 1fr;gap:12px 24px;margin-top:20px}.glance dt{font-weight:700;color:var(--navy)}.glance dd{margin:0}.glance dt small{display:block;font-weight:400;font-size:.78rem;opacity:.7;letter-spacing:.02em}.glance .btns a small{font-size:.78rem;opacity:.8;margin-left:4px}.glance .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.glance .btns a{display:inline-block;padding:12px 22px;border:1px solid var(--navy);border-radius:3px;text-decoration:none;font-weight:500}.glance .btns a.main{background:var(--navy);color:#fff}@media(max-width:640px){.glance dl{grid-template-columns:1fr}.glance dt{margin-top:8px}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"고스란 제주 GOSRAN JEJU","url":"https://jejugrapher.com/story/gosran-jeju-web/","description":"제주를 실제와 똑같이 만든 오픈월드 게임 고스란 제주. 관덕정·목관아, 안덕계곡, 만장굴, 민속자연사박물관을 웹에서 바로 걸어 봅니다.","creator":{"@type":"Organization","name":"제주그래퍼 JEJUGRAPHER","url":"https://jejugrapher.com/"},"gamePlatform":"Web browser","image":"https://jejugrapher.com/story/gosran-jeju-web/img/og.jpg"}</script>
+</head><body>
+<nav><div class="wrap navin"><a class="logo" href="/">JEJUGRAPHER</a><a class="back" href="/story/jeju-game/">← 고스란 제주</a></div></nav>
+<header class="whero"><img src="/story/jeju-game/img/hero.webp" alt="" fetchpriority="high"><div class="wrap"><p class="eyebrow">GOSRAN JEJU · WEB</p><h1>고스란 제주</h1><p class="one">제주를 실제와 똑같이 만든 오픈월드 게임</p><div class="trial"><a href="https://gosran-trial.jejugrapher.workers.dev/" target="_blank" rel="noopener">웹에서 바로 해 보기</a><small>체험판입니다. 실제 게임에 비해 화질 등이 떨어집니다. 인터넷 속도 등에 따라 로딩이 길어질 수 있습니다.</small></div></div></header>
+<section style="background:var(--paper)"><div class="wrap"><p class="kicker">PLAY NOW</p><h2>지금 해 볼 수 있는 곳</h2><div class="wplaces"><figure data-place="gwandeok"><div class="ph"><img src="img/gwandeok.webp" alt="관덕정 현판이 걸린 처마" loading="lazy"></div><figcaption><b>관덕정 · 제주목 관아</b><span>관덕정 앞마당과 제주목 관아를 걷습니다. 활터에서 활을 쏘고, 장터 왈패와 겨룹니다.</span></figcaption></figure><figure data-place="andeok"><div class="ph"><img src="img/andeok.webp" alt="안덕계곡 숲길에서 말을 쓰다듬는 게임 화면" loading="lazy"></div><figcaption><b>안덕계곡</b><span>물소리를 들으며 숲길을 걷고, 말을 쓰다듬고 먹이를 줍니다.</span></figcaption></figure><figure data-place="manjang"><div class="ph"><img src="img/manjang.webp" alt="손전등으로 만장굴 벽을 비추는 게임 화면" loading="lazy"></div><figcaption><b>만장굴</b><span>손전등으로 용암이 흘러내린 벽을 비추며 굴 안을 걷습니다.</span></figcaption></figure><figure data-place="museum"><div class="ph"><img src="img/museum.webp" alt="초가 전시물이 있는 박물관 전시실을 걷는 게임 화면" loading="lazy"></div><figcaption><b>민속자연사박물관</b><span>초가 옛집이 놓인 전시실을 둘러보고, 해설사를 만나 이야기를 듣습니다.</span></figcaption></figure><figure data-place="baengnok" class="is-soon"><div class="ph"><img src="img/baengnok.webp" alt="사슴이 되어 백록담 호수를 건너는 게임 화면" loading="lazy"><em class="soon">준비 중</em></div><figcaption><b>백록담</b><span>사슴이 되어 한라산 꼭대기 호수를 헤엄쳐 건넙니다.</span></figcaption></figure></div></div></section>
+<section class="story"><div class="wrap"><p class="kicker">REAL · GAME</p><h2>실제 사진과 게임 화면</h2><div class="pair cmp"><figure><img src="/story/jeju-game/img/cmp1_real_c.webp" alt="" loading="lazy"><figcaption>실제 사진</figcaption></figure><figure><img src="/story/jeju-game/img/cmp1_game_c.webp" alt="" loading="lazy"><figcaption>게임 화면</figcaption></figure></div><div class="pair cmp"><figure><img src="/story/jeju-game/img/cmp2_real_c.webp" alt="" loading="lazy"><figcaption>실제 사진</figcaption></figure><figure><img src="/story/jeju-game/img/cmp2_game_c.webp" alt="" loading="lazy"><figcaption>게임 화면</figcaption></figure></div><div class="pair cmp"><figure><img src="/story/jeju-game/img/cmp3_real_c.webp" alt="" loading="lazy"><figcaption>실제 사진</figcaption></figure><figure><img src="/story/jeju-game/img/cmp3_game_c.webp" alt="" loading="lazy"><figcaption>게임 화면</figcaption></figure></div></div></section>
+<section class="night"><div class="wrap"><p class="kicker">HOW TO PLAY</p><h2>조작 방법</h2><div class="kwrap"><div class="kpc"><h3 class="kh">컴퓨터</h3><div class="kcards"><div class="kc"><b>걷기</b><span>W A S D 또는 방향키</span></div><div class="kc"><b>달리기</b><span>Shift 를 누른 채 걷기</span></div><div class="kc"><b>점프</b><span>스페이스</span><small>공중에서 한 번 더 누르면 더블 점프</small></div><div class="kc"><b>둘러보기</b><span>마우스를 누른 채 끌기, 휠로 멀리·가까이</span></div><div class="kc"><b>대화·쓰다듬기·놀이</b><span>가까이 가서 E</span><small>다음 말은 스페이스</small></div><div class="kc"><b>메뉴</b><span>Esc</span></div></div><details class="kmore"><summary>다른 조작 더 보기</summary><table class="keys"><tr><th>1인칭·3인칭</th><td>V</td></tr><tr><th>먹이 주기</th><td>동물 가까이에서 T</td></tr><tr><th>귀찮게 하기·때리기</th><td>Q·R</td></tr><tr><th>결투</th><td>R 공격, E 잡기, Q 막기, 같은 방향 두 번 피하기</td></tr><tr><th>손전등</th><td>F<small>만장굴</small></td></tr><tr><th>활쏘기</th><td>마우스로 겨누고 원이 가장 작을 때 놓기<small>관덕정 앞 활터</small></td></tr><tr><th>지도</th><td>M</td></tr></table></details></div><div class="kphone"><h3 class="kh">휴대폰 · 태블릿</h3><div class="kcards"><div class="kc"><b>걷기</b><span>왼쪽 아래 둥근 막대</span></div><div class="kc"><b>점프</b><span>오른쪽 아래 둥근 단추</span></div><div class="kc"><b>둘러보기</b><span>화면을 끌기</span></div><div class="kc"><b>말 걸기·결투</b><span>화면에 나오는 단추</span></div></div></div></div></div></section>
+<section class="wend" style="background:var(--paper)"><div class="wrap"><h2>지금 바로 걸어 보세요</h2><div class="trial end"><a href="https://gosran-trial.jejugrapher.workers.dev/" target="_blank" rel="noopener">웹에서 바로 해 보기</a><small>체험판입니다. 실제 게임에 비해 화질 등이 떨어집니다. 인터넷 속도 등에 따라 로딩이 길어질 수 있습니다.</small></div><div class="wlinks"><a href="/story/jeju-game/">고스란 제주 자세히 보기</a><a href="/inquiry.html">문의하기</a></div></div></section>
+<footer>제작 제주그래퍼 JEJUGRAPHER<br><a href="/media.html#model">포트폴리오로 돌아가기</a></footer>
+<!-- jg-i18n -->
+<script src="/i18n_dict.js" defer></script>
+<script src="/i18n_dom.js" defer></script>
+<!-- /jg-i18n -->
+<!-- jg-copyright-notice -->
+<div id="jg-copyright" role="contentinfo" style="all:initial;display:block;box-sizing:border-box;width:100%;background:#14110F;color:#CFC6B8;border-top:3px solid #C97B5B;padding:22px 16px 26px;font:400 13px/1.75 'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all;text-align:center">
+<div style="max-width:880px;margin:0 auto">
+<strong style="display:block;color:#F3D9A4;font-size:14px;font-weight:700;margin-bottom:6px;letter-spacing:.02em">⚠ 무단 복제 · 도용 금지 — 저작권 경고</strong>
+이 사이트의 모든 사진 · 영상 · 글 · 음악 · 디자인 · 프로그램은 <b style="color:#fff">제주그래퍼(JEJUGRAPHER)</b>와 원저작자에게 저작권이 있으며 「저작권법」의 보호를 받습니다.
+저작권자의 <b style="color:#fff">사전 서면 동의 없이</b> 복제 · 다운로드 후 재배포 · 전송 · 게시 · 편집 · 2차 가공 · 캡처 사용 · 상업적 이용 · AI 학습 데이터로 사용하는 행위를 <b style="color:#fff">엄격히 금지</b>합니다.
+사진과 영상 속 인물의 초상권도 함께 보호됩니다.
+무단 도용이 확인되면 사전 경고 없이 「저작권법」 제136조(5년 이하의 징역 또는 5천만 원 이하의 벌금)에 따른 <b style="color:#fff">형사 고소와 민사상 손해배상 청구</b>를 진행합니다.
+<span style="display:block;margin-top:8px;color:#9E9488;font-size:12px">이용 문의 · 허락 요청 — <a href="https://jejugrapher.com/inquiry.html" style="color:#F3D9A4;text-decoration:underline">jejugrapher.com/inquiry.html</a> · © JEJUGRAPHER. All rights reserved.</span>
+</div></div>
+<!-- /jg-copyright-notice -->
+</body></html>
