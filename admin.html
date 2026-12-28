@@ -931,10 +931,16 @@ function sjAuthUI() {
 }
 async function loadBoardAdmin() {
   sjAuthUI();
-  const box = $('#sjList'); box.textContent = '불러오는 중…';
+  const box = $('#sjList'); box.textContent = sjCode ? '불러오는 중… 15초쯤 걸립니다.' : '불러오는 중…';
   let posts = [];
   try {
-    const j = sjCode ? await sjCall('adminAll', { adminPw: sjCode }) : await sjCall('board', {});
+    let j;
+    if (!sjCode) j = await sjCall('board', {});
+    else {
+      try { j = await sjCall('adminAll', { adminPw: sjCode }); }
+      catch (e) { if (e.code === 'wrong_password') throw e; j = await sjCall('adminAll', { adminPw: sjCode }); }   /* 끊기면 한 번 더 */
+      try { localStorage.setItem('sj_admin_cache', JSON.stringify({ posts: j.posts, states: j.states, pays: j.pays })); } catch (x) {}   /* 「열어보기」가 바로 열리게(shortjeju.html 과 같은 키) */
+    }
     posts = j.posts || [];
   } catch (e) {
     if (e.code === 'wrong_password') { sjCode = ''; try { localStorage.removeItem('sj_admin'); } catch (x) {} box.innerHTML = '<div class="hint" style="color:var(--warn)">관리자 코드가 맞지 않습니다. 코드를 다시 넣어 주세요.</div>'; sjAuthUI(); return; }
