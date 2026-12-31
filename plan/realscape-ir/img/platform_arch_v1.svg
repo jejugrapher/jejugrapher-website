@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" width="100%" role="img" aria-label="실경 플랫폼 중심 사업 구조와 주력 핸드헬드·보조 드론의 역할" font-family="'Apple SD Gothic Neo','Pretendard','Noto Sans KR',sans-serif" style="display:block;width:100%;height:auto">
+  <defs>
+    <marker id="arrCopper" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#e07b53"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#9fb3c2"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="300" rx="6" fill="#222528"/>
+
+  <!-- 좌측: 플랫폼을 위한 데이터 수집·보급 장치 -->
+  <rect x="22" y="20" width="336" height="260" rx="6" fill="#2b2e31" stroke="#6f8ea6" stroke-width="1.5"/>
+  <text x="38" y="46" font-size="13.5" font-weight="700" fill="#9fb3c2">플랫폼 사업을 위한 수집 · 보급 장치 (Enabler Devices)</text>
+
+  <!-- 메인 장비: 핸드헬드 -->
+  <rect x="36" y="58" width="308" height="128" rx="5" fill="#33373b" stroke="#e07b53" stroke-width="2.2"/>
+  <rect x="48" y="70" width="96" height="22" rx="3" fill="#e07b53"/>
+  <text x="96" y="85" font-size="12.5" font-weight="800" fill="#ffffff" text-anchor="middle">메인 주력 장비</text>
+  <text x="154" y="86" font-size="16" font-weight="800" fill="#ffffff">핸드헬드 스캐너 (11종)</text>
+  <text x="48" y="110" font-size="13" fill="#eef1f3">· 일반 실내외·시설·도로·유산 등 대부분의 현장 담당</text>
+  <text x="48" y="130" font-size="13" fill="#eef1f3">· 등 장착·손 촬영 겸용 / 플래그십~보급형 11단계</text>
+  <text x="48" y="150" font-size="13" fill="#ffd98a">· 시각동기 원본 저장 + 상태 모니터 + 현장 미리보기</text>
+  <text x="48" y="170" font-size="12.5" font-weight="700" fill="#9fb3c2">→ 5년차 950대 보급의 주력 · 플랫폼 구독 자동 유입</text>
+
+  <!-- 보조 장비: 특수 구간 드론 -->
+  <rect x="36" y="196" width="308" height="72" rx="5" fill="#292d30" stroke="#9fb3c2" stroke-width="1.2" stroke-dasharray="5 3"/>
+  <rect x="48" y="206" width="76" height="20" rx="3" fill="#4a5761"/>
+  <text x="86" y="220" font-size="11.5" font-weight="700" fill="#eef1f3" text-anchor="middle">보조 장비</text>
+  <text x="132" y="221" font-size="14.5" font-weight="700" fill="#c9d3da">특수 구간 드론 1·2·3안 (계획)</text>
+  <text x="48" y="242" font-size="12.2" fill="#c9d3da">· 사람·핸드헬드 진입 불가 비GPS 동굴·관로·수중 보완</text>
+  <text x="48" y="259" font-size="12.2" fill="#9fb3c2">· 야외는 상용 DJI 활용 / 사각지대 원본을 플랫폼에 통합</text>
+
+  <!-- 연결 화살표 -->
+  <line x1="364" y1="122" x2="412" y2="122" stroke="#e07b53" stroke-width="3" marker-end="url(#arrCopper)"/>
+  <line x1="364" y1="232" x2="412" y2="190" stroke="#9fb3c2" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrBlue)"/>
+  <text x="388" y="106" font-size="11.5" font-weight="700" fill="#ffd98a" text-anchor="middle">원본 업로드</text>
+  <text x="388" y="142" font-size="11" fill="#c9d3da" text-anchor="middle">구독 락인</text>
+
+  <!-- 중앙: 사업의 중심 = 실경 플랫폼 -->
+  <rect x="420" y="16" width="324" height="268" rx="6" fill="#2f353b" stroke="#e07b53" stroke-width="3"/>
+  <rect x="436" y="30" width="166" height="24" rx="3" fill="#e07b53"/>
+  <text x="519" y="46" font-size="13" font-weight="800" fill="#ffffff" text-anchor="middle">사업의 중심 (Core Business)</text>
+  <text x="436" y="78" font-size="21" font-weight="800" fill="#ffffff">실경 공간데이터·처리 플랫폼</text>
+  <text x="436" y="100" font-size="13" font-weight="700" fill="#ffd98a">정밀 처리는 장비가 아닌 플랫폼에서 완결됩니다</text>
+  <line x1="436" y1="112" x2="728" y2="112" stroke="rgba(238,241,243,0.22)" stroke-width="1"/>
+  <text x="436" y="134" font-size="13.2" fill="#eef1f3">01 · 다중 센서 자동 정렬·정합·0.7화소 오차 보정</text>
+  <text x="436" y="156" font-size="13.2" fill="#eef1f3">02 · 점군+CAD+3D 메시+3DGS 단일 좌표 통합</text>
+  <text x="436" y="178" font-size="13.2" fill="#eef1f3">03 · 반사 강도 실증 완료 + 열화상·다중분광 확장</text>
+  <text x="436" y="200" font-size="13.2" fill="#eef1f3">04 · 수일~20일 수작업 자동화 · 웹 3D 정밀 계측</text>
+  <text x="436" y="222" font-size="13.2" font-weight="700" fill="#ffd98a">05 · 오픈형 AI 실증 완료 → 폐쇄형 AI 전환 추진</text>
+  <rect x="436" y="236" width="292" height="36" rx="4" fill="#222528"/>
+  <text x="582" y="259" font-size="12.8" font-weight="700" fill="#e07b53" text-anchor="middle">핵심 기술 역설계 차단 + 해마다 쌓이는 반복 매출</text>
+
+  <!-- 우측: 기업가치 성장 엔진 -->
+  <line x1="750" y1="150" x2="790" y2="150" stroke="#e07b53" stroke-width="3" marker-end="url(#arrCopper)"/>
+  <rect x="798" y="20" width="180" height="260" rx="6" fill="#2b2e31" stroke="#e07b53" stroke-width="1.8"/>
+  <text x="888" y="46" font-size="13.5" font-weight="800" fill="#e07b53" text-anchor="middle">기업가치 성장 엔진</text>
+  <text x="812" y="74" font-size="13" font-weight="700" fill="#ffffff">플랫폼 구독 (배수 9.4×)</text>
+  <text x="812" y="92" font-size="12" fill="#c9d3da">5년차 26.3억 → 가치 247억</text>
+  <text x="812" y="120" font-size="13" font-weight="700" fill="#ffffff">데이터 판매 (배수 7.2×)</text>
+  <text x="812" y="138" font-size="12" fill="#c9d3da">Tier 1~3 분리 · 가치 429억</text>
+  <line x1="812" y1="154" x2="964" y2="154" stroke="rgba(238,241,243,0.22)" stroke-width="1"/>
+  <text x="888" y="178" font-size="12.5" font-weight="700" fill="#9fb3c2" text-anchor="middle">5년차 기업가치 1,111억 중</text>
+  <text x="888" y="206" font-size="26" font-weight="800" fill="#ffd98a" text-anchor="middle">61% (676억)</text>
+  <text x="888" y="232" font-size="12" fill="#eef1f3" text-anchor="middle">반복 비중 29% → 60~80%</text>
+  <text x="888" y="256" font-size="15" font-weight="800" fill="#e07b53" text-anchor="middle">10년차 1조 원 유니콘</text>
+</svg>
