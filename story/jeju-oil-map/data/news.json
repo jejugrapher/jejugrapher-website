@@ -1,0 +1,54 @@
+{"checked":"1월 2일 13시",
+"top":[
+["공식","1월 1일 18:47","제주도","방제구역을 성산읍 성산리까지 넓힙니다. 2일까지는 공무원, 해경, 소방이 맡고, 3일부터 날씨를 보며 자원봉사자와 민간 인력을 투입합니다. 성산에 물품 보급소를 하나 더 둡니다.","https://www.jeju.go.kr/news/bodo/list.htm?act=view&seq=2047486"],
+["공식","1월 1일 09:34","서귀포시","해안 방제 자원봉사자가 지켜야 할 안전수칙을 안내했습니다. 해양경찰청이 만든 자료입니다.","https://www.seogwipo.go.kr/info/news/notice.htm?act=view&seq=156354670"]],
+"topnote":"1월 2일에 새로 나온 공식 보도자료는 아직 찾지 못했습니다. 가장 최근 발표입니다.",
+"num":{"asof":"1월 1일 12시 기준, 제주해경 집계",
+"big":[["282.2㎘","거둔 기름(폐유)"],["675.4톤","기름 묻은 폐기물"]],
+"src":["보도","1월 2일 12:19","해사신문","http://www.haesanews.com/news/articleView.html?idxno=154315"],
+"note":"거둔 기름에는 바닷물 등이 섞일 수 있어, 새어 나온 양(약 422㎘ 추정)과 바로 견줄 수 없습니다.",
+"rows":[
+["12월 28일 16시","5.5㎘","1.2톤","공식","https://www.kcg.go.kr/jejucgh/na/ntt/selectNttInfo.do?nttSn=74610&mi=2712"],
+["12월 29일까지","135.1㎘","51톤","보도","https://www.newsjeju.net/news/articleView.html?idxno=430523"],
+["12월 30일까지","245㎘","438톤","보도","https://www.newsjeju.net/news/articleView.html?idxno=430618"],
+["12월 31일 18시","282.2㎘","660.2톤","보도","https://news.jkn.co.kr/post/1218737"],
+["1월 1일 12시","282.2㎘","675.4톤","보도","http://www.haesanews.com/news/articleView.html?idxno=154315"]],
+"rownote":"12월 31일은 바다와 해안에서 거둔 양을 더한 값입니다. 「940여 톤」이라는 보도는 기름과 폐기물을 합친 숫자입니다.",
+"men":[
+["12월 29일","해안 300여 명","선박 60여 척, 드론 10여 대","공식","https://www.jeju.go.kr/news/bodo/list.htm?act=view&seq=2047148"],
+["12월 30일","해안 1,200여 명","선박 약 59척, 드론 17대","공식","https://www.jeju.go.kr/news/bodo/list.htm?act=view&seq=2047148"],
+["12월 31일","해안 1,380여 명","함선 42척, 항공기 7대","보도","https://www.newsjeju.net/news/articleView.html?idxno=430618"],
+["1월 1일","해안 220여 명","높은 파도로 바다 방제 차질","보도","http://www.haesanews.com/news/articleView.html?idxno=154315"]],
+"mennote":"1월 1일은 해경 집계입니다. 세는 기관에 따라 숫자가 다릅니다. 제주시는 12월 30~31일 이틀 동안 모두 2,631명이 참여했다고 밝혔습니다.",
+"menlink":["공식","12월 31일 17:50","제주시","https://www.jejusi.go.kr/news/communite/cardNews.do?mode=detail&notice_id=8aea8219428141739292dc10539b77b0"]},
+"days":[
+["1월 1일(금)",[
+["보도","16:06","헤럴드경제","제주와 추자의 마을어장 15곳(2,894ha)에서 기름 유입이 확인됐습니다. 기름을 뒤집어쓴 가마우지와 청둥오리가 구조됐습니다.","https://biz.heraldcorp.com/article/10986020"],
+["보도","10:59","재경일보","하도리 해안 방제가 강풍으로 잠시 멈췄습니다.","https://news.jkn.co.kr/post/1218737"]]],
+["12월 31일(목)",[
+["공식","","행정안전부","김녕에서 성산까지의 앞바다와 우도 바다에서 기름 덩어리를 확인했습니다. 복구비 7억 원을 전남광주와 제주에 지원합니다.","https://www.korea.kr/briefing/pressReleaseView.do?newsId=156796249"],
+["공식","15:00","행정안전부","재난안전관리본부장이 구좌 해안의 방제 상황을 점검했습니다.","https://www.korea.kr/briefing/pressReleaseView.do?newsId=156796265"],
+["공식","11:33","제주도","어선 방제, 폐기물, 물품, 안전을 맡는 팀을 따로 둡니다. 어선은 하루 30척 규모입니다. 응급의료소와 쉼터도 마련합니다.","https://www.jeju.go.kr/news/bodo/list.htm?act=view&seq=2047328"],
+["공식","","해양수산부","장관이 행원리 해안 방제에 참여하고, 어업인 피해를 파악해 보상을 돕겠다고 밝혔습니다.","https://www.korea.kr/briefing/pressReleaseView.do?newsId=156796246"]]],
+["12월 30일(수)",[
+["공식","11:36","제주도","월정리와 행원리 해안을 5개 구역으로 나눠 치웁니다. 신촌리 가두리양식장 2곳에는 오일펜스 400m를 칩니다.","https://www.jeju.go.kr/news/bodo/list.htm?act=view&seq=2047148"],
+["공식","10:15","제주시","긴급 방제에 나섰다고 알렸습니다.","https://www.jejusi.go.kr/news/communite/report.do?mode=detail&notice_id=4207983e6aa44471b7f4b699cfda1b8f"],
+["공식","","행정안전부","자원봉사자 식사와 흡착포 등에 쓸 4천만 원을 지원합니다. 제주 3천만 원, 진도 1천만 원입니다.","https://www.korea.kr/briefing/pressReleaseView.do?newsId=156796056"],
+["공식","","해양수산부","차관이 29~30일 월정리와 행원리 해안을 점검했습니다.","https://www.korea.kr/briefing/pressReleaseView.do?newsId=156796044"]]],
+["12월 29일(화)",[
+["공식","14:30","제주도","아침에 월정리 해안과 행원포구에서 기름 덩어리가 발견됐습니다. 28일 추자도 해안에서는 타르 묻은 쓰레기 약 140kg을 치웠습니다.","https://www.jeju.go.kr/news/bodo/list.htm?act=view&seq=2046952"],
+["공식","","서해해경청","진도 쪽 일부 해안에서 기름 묻은 폐기물 약 1.5톤을 치웠습니다. 사고 해역에서 더 발견된 바다 오염은 없다고 밝혔습니다.","https://www.kcg.go.kr/seohaecgh/na/ntt/selectNttInfo.do?nttSn=74650&mi=2766"]]],
+["12월 28일(월)",[
+["공식","17:00","제주해경청","11:46 제주항 북동쪽 약 13km 바다에서 기름 덩어리를 다수 발견했습니다.","https://www.kcg.go.kr/jejucgh/na/ntt/selectNttInfo.do?nttSn=74610&mi=2712"],
+["공식","17:00","행정안전부","제주해양경찰서에서 관계기관과 확산 전망과 방제 상황을 논의했습니다.","https://www.korea.kr/briefing/pressReleaseView.do?newsId=156795642"]]],
+["12월 27일(일)",[
+["공식","18:00","서해해경청","26일 동거차도 동막 해안에서 주먹 크기 기름 덩어리 4개를 거뒀습니다. 유조선의 구멍은 임시로 막았습니다.","https://www.kcg.go.kr/seohaecgh/na/ntt/selectNttInfo.do?nttSn=74588&mi=2766"],
+["공식","17:40","제주해경청","15:49 화도 서쪽 약 7.4km 바다에서 기름띠 여러 개를 발견했습니다. 26일 추자도의 엷은 기름막은 저절로 사라졌습니다.","https://www.kcg.go.kr/jejucgh/na/ntt/selectNttInfo.do?nttSn=74608&mi=2712"],
+["공식","","해양수산부","제주 북부 해안으로 들어올 가능성에 대비해 점검했습니다.","https://www.korea.kr/briefing/pressReleaseView.do?newsId=156795487"]]]],
+"ask":[
+["자원봉사 종합상황실",[["064-710-8886","0647108886"]],"8886~8889번. 1월 4일부터는 064-728-3906, 3907, 3996번."],
+["제주도 사회재난과",[["064-710-3631","0647103631"]],"사고 대응 전체. 제주도 발표의 문의처입니다."],
+["제주도 해양산업과",[["064-710-3222","0647103222"]],"바다와 어업 쪽. 제주도 발표의 문의처입니다."]],
+"vol":["1365 자원봉사포털에 가입합니다.","상황실에 먼저 신청합니다.","안전교육을 받은 뒤 참여합니다. 현장 사무실은 월정리해수욕장 상황실 2층(구좌읍 월정리 648-2)입니다."],
+"volsrc":["보도","1월 2일 12:30","뉴스N제주(도지사 안내)","https://www.newsnjeju.com/news/articleView.html?idxno=308255"],
+"see":"기름 덩어리나 기름막을 보면 손대지 말고 바로 해양경찰에 신고합니다."}
