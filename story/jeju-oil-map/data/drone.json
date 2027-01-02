@@ -1,0 +1,4 @@
+{
+ "설명": "드론 정사영상 자리. items 에 {place, date, time, img, bounds:[[남,서],[북,동]], note, before:{img, bounds, label}} 를 넣으면 지역 창에 단추가 생깁니다. place: 추자도, 월정, 행원, 한동평대, 세화하도, 종달, 우도, 성산, 김녕, 사고",
+ "items": []
+}
